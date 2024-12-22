@@ -1,11 +1,13 @@
 import type { Config } from 'tailwindcss'
 import defaultTheme from 'tailwindcss/defaultTheme'
+import {nextui} from '@nextui-org/react'
 
 export default {
   content: [
     './index.html',
     './src/components/**/*.{mjs,js,ts,jsx,tsx}',
-    './src/pages/**/*.{mjs,js,ts,jsx,tsx}'
+    './src/pages/**/*.{mjs,js,ts,jsx,tsx}',
+    './node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
     extend: {
@@ -28,5 +30,6 @@ export default {
       }
     }
   },
-  plugins: []
+  darkMode: "class",
+  plugins: [nextui()],
 } satisfies Config
