@@ -1,0 +1,33 @@
+import { z } from 'zod'
+
+import { right } from 'utils/either'
+
+import { Api } from '../api'
+
+export const signInRequestCodeSchema = z.object({
+  email: z.string().email(),
+  mode: z.enum(['sms', 'email'])
+})
+
+interface SignInRequestCodeResponse {
+  access_token: string
+  refresh_token: string
+}
+
+export type SignInRequestCodeSchema = z.infer<typeof signInRequestCodeSchema>
+
+export class SignInRequestCode extends Api<
+  SignInRequestCodeSchema,
+  SignInRequestCodeResponse
+> {
+  protected schema = signInRequestCodeSchema
+
+  protected async request(parsed: SignInRequestCodeSchema) {
+    const { data } = await this.api.post<SignInRequestCodeResponse>(
+      '/sessions/request-code',
+      parsed
+    )
+
+    return right(data)
+  }
+}
