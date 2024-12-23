@@ -4,12 +4,15 @@ import { NextUIProvider } from '@nextui-org/react'
 
 import 'styles/index.css'
 
-import Pages from 'components/App'
+import { Router } from 'routes'
+import { AuthProvider } from 'context/auth'
 
 export function App() {
   return (
     <NextUIProvider>
-      <Pages />
+      <AuthProvider>
+        <Router />
+      </AuthProvider>
     </NextUIProvider>
   )
 }
