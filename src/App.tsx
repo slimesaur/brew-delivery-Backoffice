@@ -1,14 +1,15 @@
-import React from 'react'
-
 import { NextUIProvider } from '@nextui-org/react'
+import { useHref, useNavigate } from 'react-router-dom'
 import { ToastContainer, Bounce } from 'react-toastify'
 
 import { Router } from 'routes'
 import { AuthProvider } from 'context/auth'
 
 export function App() {
+  const navigate = useNavigate()
+
   return (
-    <NextUIProvider>
+    <NextUIProvider navigate={navigate} useHref={useHref}>
       <AuthProvider>
         <Router />
       </AuthProvider>
