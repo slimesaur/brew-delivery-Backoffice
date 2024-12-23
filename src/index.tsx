@@ -1,5 +1,9 @@
 import { createRoot } from 'react-dom/client'
+
 import 'tailwindcss/tailwind.css'
+import 'react-toastify/dist/ReactToastify.css'
+import 'styles/index.css'
+
 import { App } from './App'
 
 const container = document.getElementById('root') as HTMLDivElement
