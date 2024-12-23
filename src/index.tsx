@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router'
 
 import 'tailwindcss/tailwind.css'
 import 'react-toastify/dist/ReactToastify.css'
@@ -9,4 +10,8 @@ import { App } from './App'
 const container = document.getElementById('root') as HTMLDivElement
 const root = createRoot(container)
 
-root.render(<App />)
+root.render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
