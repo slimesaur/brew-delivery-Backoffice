@@ -352,6 +352,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@heroicons/react@npm:^2.2.0":
+  version: 2.2.0
+  resolution: "@heroicons/react@npm:2.2.0"
+  peerDependencies:
+    react: ">= 16 || ^19.0.0-rc"
+  checksum: ff4dbfa98dacc41f86db82be9102d0c2cd0b8652b428f0b49ffd2580bee8f36fca43937a3d3d5e8f209c7303f5317a32163c018dfa13a3730d79dec43addac93
+  languageName: node
+  linkType: hard
+
 "@humanwhocodes/config-array@npm:^0.13.0":
   version: 0.13.0
   resolution: "@humanwhocodes/config-array@npm:0.13.0"
@@ -1890,6 +1899,15 @@ __metadata:
   peerDependencies:
     react: ">=18 || >=19.0.0-rc.0"
   checksum: e5b5d7bf7b283a1ba548b5d0887ded491a52aadb2619584132ffb53f58820e4b9d713b4e468724c098aeeb1735ee48b3ba3fc8fc6a58efe576202d7a7a4c364d
+  languageName: node
+  linkType: hard
+
+"@nextui-org/use-theme@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "@nextui-org/use-theme@npm:2.1.1"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 32e92e16e7809e857e9daad15c4e94750aa0ab5f37cfda5388af778c0cbd4b2fd8940af82f6f0735645150ea147a8df2fdb0dba291a36d88b8f54f57749b0e03
   languageName: node
   linkType: hard
 
@@ -4113,7 +4131,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "backoffice@workspace:."
   dependencies:
+    "@heroicons/react": ^2.2.0
     "@nextui-org/react": ^2.6.8
+    "@nextui-org/use-theme": ^2.1.1
     "@testing-library/jest-dom": ^6.6.3
     "@testing-library/react": ^14.3.1
     "@types/node": ^20.17.9
