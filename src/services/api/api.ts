@@ -80,8 +80,6 @@ export abstract class Api<
 
       return right(parsed)
     } catch (error) {
-      console.log('error', error)
-
       return left(new ZodError({ originalError: error }))
     }
   }

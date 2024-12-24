@@ -1,30 +1,30 @@
-import { Link } from 'react-router-dom'
-import { useForm, Controller, SubmitHandler } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Fieldset, Legend } from '@headlessui/react'
+import { Link, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
+import { Form } from '@nextui-org/react'
 
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
 
-import { Input } from 'components/Inputs'
-import { Button } from 'components/Buttons'
+import { Input, Button } from 'components'
 
 import { useAuth } from 'context/auth'
+import { useForm } from 'hooks/useForm'
 
 import { SignInCodeSchema, signInCodeSchema } from 'services/api'
 
 export function SignInCode() {
-  const {
-    handleSubmit,
-    control,
-    formState: { errors }
-  } = useForm<SignInCodeSchema>({
-    resolver: zodResolver(signInCodeSchema)
-  })
-
   const { signIn } = useAuth()
 
-  const onSubmit: SubmitHandler<SignInCodeSchema> = async (data) => {
+  const { state } = useLocation()
+
+  const { errors, handleSubmit, onChange, values } = useForm({
+    schema: signInCodeSchema,
+    initialValues: {
+      code: '',
+      email: state?.email
+    }
+  })
+
+  const onSubmit = async (data: SignInCodeSchema) => {
     const id = toast.loading('Fazendo login...')
 
     const result = await signIn(data)
@@ -52,68 +52,53 @@ export function SignInCode() {
 
   return (
     <div className="flex h-full flex-1 justify-between overflow-hidden">
-      <form
+      <Form
+        className="flex w-1/2 items-center justify-center"
+        validationBehavior="native"
+        validationErrors={errors}
         onSubmit={handleSubmit(onSubmit)}
-        className="flex w-1/2 justify-center align-middle"
       >
-        <Fieldset className="mt-32">
-          <Legend className="text-lg font-bold">login</Legend>
+        <div className="flex w-96 flex-col gap-4">
+          <p className="text-lg font-bold">login</p>
           <div className="mt-8">
-            <Controller
-              control={control}
+            <Input
+              isRequired
+              readOnly={Boolean(state?.email)}
               name="email"
-              rules={{ required: 'Informe o e-mail' }}
-              render={({ field: { onChange, name } }) => (
-                <Input
-                  name={name}
-                  label="e-mail"
-                  placeholder="example@ex.com"
-                  autoCapitalize="none"
-                  onChange={onChange}
-                  error={errors[name]?.message}
-                />
-              )}
+              label="e-mail"
+              value={values.email}
+              onChange={onChange('email')}
+              description="informe um e-mail válido"
             />
 
-            <Controller
-              control={control}
+            <Input
+              isRequired
               name="code"
-              rules={{ required: 'Informe a senha' }}
-              render={({ field: { onChange, name } }) => (
-                <Input
-                  name={name}
-                  className="mt-5"
-                  label="código"
-                  placeholder="000 000"
-                  autoCapitalize="none"
-                  onChange={onChange}
-                  error={errors[name]?.message}
-                />
-              )}
+              label="código"
+              value={values.code}
+              onChange={onChange('code')}
+              description="informe o código recebido"
             />
 
             <span className="mt-5 text-xs font-semibold">
               fazer login com senha{' '}
-              <Link to="/solicitar-codigo" className="font-bold underline">
+              <Link to="/" className="font-bold underline">
                 clique aqui
               </Link>
               <br />
-              não tem uma conta ainda?{' '}
-              <Link to="/" className="font-bold underline">
-                faça aqui
-              </Link>
+              <Link to="/solicitar-codigo" className="font-bold underline">
+                clique aqui
+              </Link>{' '}
+              para solicitar um novo código
             </span>
           </div>
 
-          <Button
-            type="submit"
-            className="mt-20 flex h-16 w-full items-center justify-center text-lg font-bold"
-          >
+          <Button type="submit" size="md">
             avançar
             <ArrowRightIcon className="size-4" />
           </Button>
-        </Fieldset>
-      </form>
+        </div>
+      </Form>
       <div className="flex-1 bg-signin bg-cover bg-center bg-no-repeat" />
     </div>
   )

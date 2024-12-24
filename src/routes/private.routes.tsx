@@ -1,5 +1,5 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
-import { Root, Error } from 'components/global'
+import { Route, Routes, Navigate } from 'react-router-dom'
+import { Root, Error } from 'components/Layout'
 
 import {
   Admin,
@@ -12,21 +12,20 @@ import {
   Settings
 } from 'pages/private'
 
-export const privateRoutes = createBrowserRouter([
-  {
-    path: '/',
-    element: <Root />,
-    errorElement: <Error />,
-    children: [
-      { index: true, element: <Orders /> },
-      { path: 'produtos', element: <Products /> },
-      { path: 'banners', element: <Banners /> },
-      { path: 'cupons', element: <Coupons /> },
-      { path: 'administrator', element: <Admin /> },
-      { path: 'clientes', element: <Customers /> },
-      { path: 'lojas', element: <Stores /> },
-      { path: 'configuracoes', element: <Settings /> }
-    ]
-  },
-  { path: '*', element: <Navigate replace to="/" /> }
-])
+export function PrivateRoutes() {
+  return (
+    <Routes>
+      <Route errorElement={<Error />} element={<Root />}>
+        <Route element={<Orders />} index />
+        <Route element={<Products />} path="produtos" />
+        <Route element={<Banners />} path="banners" />
+        <Route element={<Coupons />} path="cupons" />
+        <Route element={<Admin />} path="administrator" />
+        <Route element={<Customers />} path="clientes" />
+        <Route element={<Stores />} path="lojas" />
+        <Route element={<Settings />} path="configuracoes" />
+      </Route>
+      <Route path="*" element={<Navigate replace to="/" />} />
+    </Routes>
+  )
+}

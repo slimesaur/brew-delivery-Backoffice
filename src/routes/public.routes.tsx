@@ -1,19 +1,18 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { Route, Routes, Navigate } from 'react-router-dom'
 
-import { Root, Error } from 'components/global'
+import { Root, Error } from 'components/Layout'
 
-import { Stores } from 'pages/public'
+import { SignInCode, SignInPassword, SignInRequestCode } from 'pages/public'
 
-export const publicRoutes = createBrowserRouter([
-  {
-    path: '/',
-    element: <Root />,
-    errorElement: <Error />,
-    children: [
-      { index: true, element: <Stores /> },
-      { path: 'solicitar-codigo', element: <Stores /> },
-      { path: 'codigo', element: <Stores /> }
-    ]
-  },
-  { path: '*', element: <Navigate replace to="/" /> }
-])
+export function PublicRoutes() {
+  return (
+    <Routes>
+      <Route errorElement={<Error />} element={<Root />}>
+        <Route element={<SignInPassword />} index />
+        <Route element={<SignInRequestCode />} path="solicitar-codigo" />
+        <Route element={<SignInCode />} path="codigo" />
+      </Route>
+      <Route path="*" element={<Navigate replace to="/" />} />
+    </Routes>
+  )
+}
