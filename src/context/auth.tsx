@@ -1,5 +1,12 @@
+import { User } from 'dtos'
 import { AppError } from 'errors'
-import React, { useEffect } from 'react'
+import {
+  useEffect,
+  createContext,
+  useContext,
+  ReactNode,
+  useState
+} from 'react'
 
 import {
   SignInCode,
@@ -15,11 +22,13 @@ import { Either, left, right } from 'utils/either'
 interface Token {
   access_token: string
   refresh_token: string
+  user: User
 }
 
 interface AuthContextType {
   loading: boolean
   token: Token | null
+  user?: User
   loggedIn: boolean
   signIn: (
     data: SignInCodeSchema | SignInPasswordSchema
@@ -27,12 +36,12 @@ interface AuthContextType {
   signOut: () => Promise<void>
 }
 
-const AuthContext = React.createContext<AuthContextType>(null!)
+const AuthContext = createContext<AuthContextType>(null!)
 const AuthKey = '__auth__'
 
-function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = React.useState<any>(null)
-  const [loading, setLoading] = React.useState(true)
+function AuthProvider({ children }: { children: ReactNode }) {
+  const [token, setToken] = useState<Token | null>(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function loadToken() {
@@ -88,6 +97,7 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
   const value: AuthContextType = {
     loading,
     token,
+    user: token?.user,
     loggedIn: Boolean(token),
     signIn,
     signOut
@@ -97,13 +107,13 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
 }
 
 function useAuth(ignoreError?: boolean) {
-  const context = React.useContext(AuthContext)
+  const context = useContext(AuthContext)
 
   if (!context && !ignoreError) {
     throw new Error('useAuth must be used within an AuthProvider')
   }
 
-  return React.useContext(AuthContext)
+  return useContext(AuthContext)
 }
 
 export { AuthProvider, useAuth }
