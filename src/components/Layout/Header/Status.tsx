@@ -7,7 +7,7 @@ interface StatusIndicatorProps {
 export function StatusIndicator({ isOnline }: StatusIndicatorProps) {
   return (
     <Tooltip content="Status da loja">
-      <div className="flex items-center space-x-2">
+      <button className="flex items-center space-x-2 border-none bg-none">
         <div className="flex items-center space-x-2 rounded-md px-3 py-2 hover:bg-gray-800">
           <span className="text-sm text-white">
             {isOnline ? 'Aberta' : 'Fechada'}
@@ -18,7 +18,7 @@ export function StatusIndicator({ isOnline }: StatusIndicatorProps) {
             }`}
           />
         </div>
-      </div>
+      </button>
     </Tooltip>
   )
 }
