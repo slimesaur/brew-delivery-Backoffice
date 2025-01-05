@@ -1428,6 +1428,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nextui-org/shared-utils@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@nextui-org/shared-utils@npm:2.1.2"
+  checksum: 14b22bc1919b108e84be45cd5d5cf0c8c762ffd72dc725bcd9d2683755da2fbf015d527c44f8e4ae0c36732203baa2fd072deeca9cc8659c2fe31fb2fc267906
+  languageName: node
+  linkType: hard
+
 "@nextui-org/skeleton@npm:2.2.3":
   version: 2.2.3
   resolution: "@nextui-org/skeleton@npm:2.2.3"
@@ -1826,6 +1833,17 @@ __metadata:
   peerDependencies:
     react: ">=18 || >=19.0.0-rc.0"
   checksum: f9e515c0a2c9cbb090a225d78ba6cc332469d2d764f16ff5379916f39b8da697735c3b7d70d13c473f3549c54c08681805c80523234b3d46561e323cd3bf75e1
+  languageName: node
+  linkType: hard
+
+"@nextui-org/use-infinite-scroll@npm:^2.2.2":
+  version: 2.2.2
+  resolution: "@nextui-org/use-infinite-scroll@npm:2.2.2"
+  dependencies:
+    "@nextui-org/shared-utils": 2.1.2
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 364a1644add4701ce2bda1e7f0350a022d8e0d5efeebef4ed11ef19438ae54697c2dea3dc0677863b53ea66a388ec44cb8761bc0e59fc1c916ae5f62dc358c6f
   languageName: node
   linkType: hard
 
@@ -4133,6 +4151,7 @@ __metadata:
   dependencies:
     "@heroicons/react": ^2.2.0
     "@nextui-org/react": ^2.6.8
+    "@nextui-org/use-infinite-scroll": ^2.2.2
     "@nextui-org/use-theme": ^2.1.1
     "@testing-library/jest-dom": ^6.6.3
     "@testing-library/react": ^14.3.1

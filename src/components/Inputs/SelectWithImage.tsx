@@ -5,19 +5,22 @@ import {
   Avatar
 } from '@nextui-org/react'
 
-interface Props extends Omit<AutocompleteProps, 'children'> {
-  options: Array<{
-    key: string
-    label: string
-    image: string
-    description?: string
-  }>
+interface Option {
+  key: string
+  label: string
+  image: string
+  description?: string
+}
+
+interface Props extends Omit<AutocompleteProps, 'children' | 'defaultItems'> {
+  options: Option[]
+  defaultItems: Option[] | undefined
 }
 
 export function SelectWithImage({ options, ...props }: Props) {
   return (
-    <Autocomplete autoComplete="off" defaultItems={options} {...props}>
-      {options.map((option) => (
+    <Autocomplete autoComplete="off" {...props} items={options}>
+      {(option) => (
         <AutocompleteItem key={option.key} textValue={option.key}>
           <div className="flex items-center gap-2">
             <Avatar
@@ -34,7 +37,7 @@ export function SelectWithImage({ options, ...props }: Props) {
             </div>
           </div>
         </AutocompleteItem>
-      ))}
+      )}
     </Autocomplete>
   )
 }

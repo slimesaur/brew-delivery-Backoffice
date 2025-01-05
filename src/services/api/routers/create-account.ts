@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from '../api'
+import { User } from 'dtos'
 
 export const createAccountSchema = z.object({
   name: z.string(),
@@ -13,16 +14,9 @@ export const createAccountSchema = z.object({
   is_admin: z.boolean().optional()
 })
 
-interface CreateAccountResponse {
-  id: string
-  name: string
-  email: string
-  document: string
-  phone: string
-  is_admin: boolean
-  is_employee: boolean
-  created_at: string
-}
+type CreateAccountResponse = User
+
+type RequestType = Api<CreateAccountSchema, CreateAccountResponse>['request']
 
 export type CreateAccountSchema = z.infer<typeof createAccountSchema>
 
@@ -32,7 +26,7 @@ export class CreateAccount extends Api<
 > {
   protected schema = createAccountSchema
 
-  protected async request(parsed: CreateAccountSchema) {
+  protected request: RequestType = async (parsed) => {
     const { data } = await this.api.post<CreateAccountResponse>(
       '/accounts',
       parsed

@@ -1,35 +1,20 @@
-import { z } from 'zod'
-
 import { Token } from 'dtos'
 
-import { right } from 'utils/either'
+import { left, right } from 'utils/either'
 
 import { Api } from '../api'
+import { TokenExpiredError } from 'errors/apis'
 
-export const refreshTokenSchema = z.object({
-  access_token: z.string(),
-  refresh_token: z.string()
-})
+type RequestType = Api<undefined, Token>['request']
 
-interface RefreshTokenResponse extends Token {}
+export class RefreshToken extends Api<undefined, Token> {
+  protected schema = undefined
 
-export type RefreshTokenSchema = z.infer<typeof refreshTokenSchema>
+  protected request: RequestType = async () => {
+    await this.auth.restore()
 
-export class RefreshToken extends Api<
-  RefreshTokenSchema,
-  RefreshTokenResponse
-> {
-  protected schema = refreshTokenSchema
+    if (!this.token) return left(new TokenExpiredError({}))
 
-  protected async request(parsed: RefreshTokenSchema) {
-    const { data } = await this.api.post<RefreshTokenResponse>(
-      '/sessions/refresh-token',
-      parsed
-    )
-
-    this.token = data.access_token
-    this.refreshToken = data.refresh_token
-
-    return right(data)
+    return right(this.token)
   }
 }

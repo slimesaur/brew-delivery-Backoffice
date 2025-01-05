@@ -16,13 +16,18 @@ interface SignInRequestCodeResponse {
 
 export type SignInRequestCodeSchema = z.infer<typeof signInRequestCodeSchema>
 
+type RequestType = Api<
+  SignInRequestCodeSchema,
+  SignInRequestCodeResponse
+>['request']
+
 export class SignInRequestCode extends Api<
   SignInRequestCodeSchema,
   SignInRequestCodeResponse
 > {
   protected schema = signInRequestCodeSchema
 
-  protected async request(parsed: SignInRequestCodeSchema) {
+  protected request: RequestType = async (parsed) => {
     const { data } = await this.api.post<SignInRequestCodeResponse>(
       '/sessions/request-code',
       parsed

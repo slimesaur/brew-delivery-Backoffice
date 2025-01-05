@@ -4,7 +4,7 @@ import { Form } from '@nextui-org/react'
 
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
 
-import { Input, Button } from 'components'
+import { Input, InputOtp, Button } from 'components'
 
 import { useAuth } from 'context/auth'
 import { useForm } from 'hooks/useForm'
@@ -71,8 +71,9 @@ export function SignInCode() {
               description="informe um e-mail válido"
             />
 
-            <Input
+            <InputOtp
               isRequired
+              length={6}
               name="code"
               label="código"
               value={values.code}

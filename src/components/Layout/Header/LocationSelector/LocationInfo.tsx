@@ -1,15 +1,15 @@
 interface LocationInfoProps {
   name: string
   address: string
-  id: string
+  cnpj?: string
 }
 
-export function LocationInfo({ name, address, id }: LocationInfoProps) {
+export function LocationInfo({ name, address, cnpj }: LocationInfoProps) {
   return (
-    <div className="ml-2 text-white">
+    <div className="ml-2">
       <div className="flex items-center space-x-2">
         <span className="text-sm font-medium">{name}</span>
-        <span className="text-xs">ID: {id}</span>
+        {cnpj && <span className="text-xs">{cnpj}</span>}
       </div>
       <p className="text-xs">{address}</p>
     </div>

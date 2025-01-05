@@ -13,52 +13,39 @@ import {
   SignInPassword,
   SignInCodeSchema,
   SignInPasswordSchema,
-  RefreshToken
+  UpdateAccount,
+  UpdateAccountSchema,
+  RefreshToken,
+  SignOut
 } from 'services/api'
 
-import { Cache } from 'services/cache'
 import { Either, left, right } from 'utils/either'
-
-interface Token {
-  access_token: string
-  refresh_token: string
-  user: User
-}
 
 interface AuthContextType {
   loading: boolean
-  token: Token | null
-  user?: User
+  user: User | null
   loggedIn: boolean
   signIn: (
     data: SignInCodeSchema | SignInPasswordSchema
   ) => Promise<Either<AppError, null>>
   signOut: () => Promise<void>
+  update: (data: UpdateAccountSchema) => Promise<Either<AppError, null>>
 }
 
 const AuthContext = createContext<AuthContextType>(null!)
-const AuthKey = '__auth__'
 
 function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<Token | null>(null)
+  const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function loadToken() {
-      const cache = new Cache()
-
-      const token = await cache.get<Token>(AuthKey)
-
-      if (!token) return
-
-      const service = new RefreshToken(token)
+      const service = new RefreshToken()
 
       const response = await service.execute()
 
-      if (response.isLeft()) {
-        await cache.delete(AuthKey)
-      } else {
-        setToken(response.value)
+      if (response.isRight()) {
+        setUser(response.value.user)
       }
     }
 
@@ -74,33 +61,49 @@ function AuthProvider({ children }: { children: ReactNode }) {
       service = new SignInPassword(data)
     }
 
-    const user = await service.execute()
+    const response = await service.execute()
 
-    if (user.isLeft()) return left(user.value)
+    if (response.isLeft()) return left(response.value)
 
-    const cache = new Cache()
-
-    setToken(user.value)
-    await cache.set(AuthKey, user.value)
+    setUser(response.value.user)
 
     return right(null)
   }
 
-  const signOut: AuthContextType['signOut'] = () => {
-    setToken(null)
+  const signOut: AuthContextType['signOut'] = async () => {
+    setUser(null)
+    const service = new SignOut()
 
-    const cache = new Cache()
+    await service.execute()
+  }
 
-    return cache.delete(AuthKey)
+  const update: AuthContextType['update'] = async (data) => {
+    const service = new UpdateAccount(data)
+
+    const user = await service.execute()
+
+    if (user.isLeft()) return left(user.value)
+
+    if (!user) return right(null)
+
+    const refresh = new RefreshToken()
+
+    const newToken = await refresh.execute()
+
+    if (newToken.isLeft()) return left(newToken.value)
+
+    setUser(newToken.value.user)
+
+    return right(null)
   }
 
   const value: AuthContextType = {
     loading,
-    token,
-    user: token?.user,
-    loggedIn: Boolean(token),
+    user: user,
+    loggedIn: Boolean(user),
     signIn,
-    signOut
+    signOut,
+    update
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

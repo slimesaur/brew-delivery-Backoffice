@@ -1,15 +1,59 @@
-import { ChevronDownIcon } from '@heroicons/react/24/outline'
-import { UserAvatar } from './UserAvatar'
+import { Key } from 'react'
+import {
+  Dropdown,
+  DropdownTrigger,
+  DropdownMenu,
+  DropdownItem,
+  DropdownSection
+} from '@nextui-org/react'
+import { ChevronDownIcon, PlusIcon } from '@heroicons/react/24/outline'
+
 import { useAuth } from 'context/auth'
 
+import { UserAvatar } from './UserAvatar'
+
 export function UserProfile() {
-  const { user } = useAuth()
+  const { user, signOut } = useAuth()
+
+  const onAction = (key: Key) => {
+    if (key === 'logout') return signOut()
+  }
 
   return (
-    <button className="flex items-center space-x-2 rounded-md px-3 py-2 transition-colors hover:bg-gray-800">
-      <UserAvatar name={user?.name || 'Sem nome'} isAdmin={user?.is_admin} />
-      <span className="text-sm text-white">{user?.name}</span>
-      <ChevronDownIcon className="size-4 text-gray-400" />
-    </button>
+    <Dropdown placement="bottom-start">
+      <DropdownTrigger>
+        <div className="flex items-center space-x-2 rounded-md px-3 py-2 transition-colors hover:bg-gray-800">
+          <UserAvatar
+            name={user?.name || 'Sem nome'}
+            isAdmin={user?.is_admin}
+          />
+          <span className="text-sm">{user?.name}</span>
+          <ChevronDownIcon className="size-4" />
+        </div>
+      </DropdownTrigger>
+      <DropdownMenu
+        aria-label="Ações do usuário"
+        variant="flat"
+        onAction={onAction}
+      >
+        <DropdownSection showDivider aria-label="Profile & Actions">
+          <DropdownItem key="dashboard">Dashboard</DropdownItem>
+          <DropdownItem key="settings">Configurações</DropdownItem>
+          <DropdownItem
+            key="new_order"
+            endContent={<PlusIcon className="size-4" />}
+          >
+            Novo Pedido
+          </DropdownItem>
+        </DropdownSection>
+
+        <DropdownSection aria-label="Help & Feedback">
+          <DropdownItem key="help_and_feedback">Ajuda & Feedback</DropdownItem>
+          <DropdownItem key="logout" color="danger">
+            Log Out
+          </DropdownItem>
+        </DropdownSection>
+      </DropdownMenu>
+    </Dropdown>
   )
 }

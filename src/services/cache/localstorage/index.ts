@@ -25,6 +25,7 @@ export class LocalStorage extends CacheRepository {
 
     if (expiry !== 0 && expiry < Date.now()) {
       localStorage.removeItem(key)
+
       return null
     }
 
@@ -33,5 +34,13 @@ export class LocalStorage extends CacheRepository {
 
   async delete(key: string): Promise<void> {
     localStorage.removeItem(key)
+  }
+
+  async deletePrefix(prefix: string): Promise<void> {
+    const allKeys = Object.keys(localStorage)
+
+    const keysToDelete = allKeys.filter((key) => key.startsWith(prefix))
+
+    await Promise.all(keysToDelete.map(this.delete))
   }
 }

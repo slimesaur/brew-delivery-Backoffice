@@ -2,12 +2,13 @@ import { right } from 'utils/either'
 
 import { Api } from '../api'
 
+type RequestType = Api<null, null>['request']
+
 export class SignOut extends Api<null, null> {
   protected schema = undefined
 
-  protected async request() {
-    this.token = ''
-    this.refreshToken = ''
+  protected request: RequestType = async () => {
+    this.token = null
 
     return right(null)
   }

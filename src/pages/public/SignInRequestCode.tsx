@@ -81,7 +81,6 @@ export function SignInRequestCode() {
               description="informe um e-mail válido"
               fullWidth
             />
-
             <Select
               isRequired
               name="mode"

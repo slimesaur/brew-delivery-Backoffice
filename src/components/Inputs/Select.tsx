@@ -4,23 +4,26 @@ import {
   AutocompleteProps
 } from '@nextui-org/react'
 
-interface Props extends Omit<AutocompleteProps, 'children' | 'items'> {
-  options: Array<{ key: string; label: string; description?: string }>
+interface Option {
+  key: string
+  label: string
+  image?: string
+  description?: string
+}
+
+interface Props extends Omit<AutocompleteProps, 'children' | 'defaultItems'> {
+  options: Option[]
+  defaultItems?: Option[] | undefined
 }
 
 export function Select({ options, ...props }: Props) {
   return (
-    <Autocomplete
-      autoComplete="off"
-      defaultItems={options}
-      items={options}
-      {...props}
-    >
-      {options.map((option) => (
-        <AutocompleteItem key={option.key} textValue={option.label}>
-          {option.label}
+    <Autocomplete autoComplete="off" {...props} items={options}>
+      {(item) => (
+        <AutocompleteItem key={item.key} textValue={item.label}>
+          {item.label}
         </AutocompleteItem>
-      ))}
+      )}
     </Autocomplete>
   )
 }

@@ -14,7 +14,7 @@ export function UserAvatar({ name, image, isAdmin }: UserAvatarProps) {
       src={image}
       name={name}
       icon={<AvatarIcon />}
-      className={`text-black ${!isAdmin ? 'bg-red-500' : 'bg-amber-500'}`}
+      className={`text-foreground ${isAdmin ? 'bg-red-500' : 'bg-amber-500'}`}
     />
     // <div
     //   className={`flex size-8 items-center justify-center rounded-full ${

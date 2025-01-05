@@ -1,0 +1,36 @@
+import { z } from 'zod'
+
+import { Company } from 'dtos'
+import {
+  Pagination,
+  PaginationParams,
+  paginationParamsSchema
+} from '../pagination'
+
+export const getCompaniesSchema = paginationParamsSchema.extend({
+  filter: z
+    .object({
+      name: z.string().optional(),
+      cnpj: z.string().optional(),
+      id: z.string().optional()
+    })
+    .optional()
+})
+
+export type GetCompaniesSchema = z.infer<typeof getCompaniesSchema>
+
+export class GetCompanies extends Pagination<
+  Company,
+  GetCompaniesSchema['filter']
+> {
+  protected schema = getCompaniesSchema
+
+  protected mount(params: PaginationParams<GetCompaniesSchema['filter']>) {
+    const parsed = super.mount(params)
+
+    return {
+      ...parsed,
+      uri: '/companies'
+    }
+  }
+}

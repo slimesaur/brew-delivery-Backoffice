@@ -31,7 +31,7 @@ export function Theme() {
           </VisuallyHidden>
           <div
             {...getWrapperProps()}
-            className="flex size-10 items-center justify-center rounded-md p-2 text-white hover:bg-gray-800"
+            className="flex size-10 items-center justify-center rounded-md p-2 hover:bg-gray-800"
           >
             {isSelected ? <MoonIcon /> : <SunIcon />}
           </div>

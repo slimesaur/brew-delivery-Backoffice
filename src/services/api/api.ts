@@ -4,7 +4,10 @@ import { ZodSchema, ZodError as ZodErrorBase } from 'zod'
 import { Cache } from 'services/cache'
 import { Either, left, right } from 'utils/either'
 import { AppError, InternalError, ZodError } from 'errors/index'
+import { Token } from 'dtos'
+
 import { Parser } from './api-errors'
+import { Auth } from './auth'
 
 export abstract class Api<
   Data,
@@ -13,45 +16,34 @@ export abstract class Api<
 > {
   protected readonly cache: Cache
   protected schema?: ZodSchema<Data>
-  protected data?: Data
+  public data?: Data
 
-  private static axios = axios.create({
-    baseURL: 'http://localhost:3333', //import.meta.env.API_URL,
-    withCredentials: true
-  })
+  private static auth = Auth.getInstance()
 
-  private static token: string = ''
-  private static refreshToken: string = ''
-
-  constructor(data: Data) {
+  constructor(data?: Data) {
     this.cache = new Cache()
-    this.data = data
+    this.data = (data || null) as Data
   }
 
   protected get api() {
-    return Api.axios
+    return Api.auth.api
+  }
+
+  protected get auth() {
+    return Api.auth
   }
 
   protected get token() {
-    return Api.token
+    return Api.auth.token
   }
 
-  protected set token(token: string) {
-    Api.token = token
-    this.api.defaults.headers.Authorization = `Bearer ${token}`
-  }
-
-  protected get refreshToken() {
-    return Api.refreshToken
-  }
-
-  protected set refreshToken(token: string) {
-    Api.refreshToken = token
+  protected set token(token: Token | null) {
+    Api.auth.token = token
   }
 
   protected abstract request(
-    parsed: Data | null
-  ): Promise<Either<unknown, SuccessResult>>
+    parsed: Data
+  ): Promise<Either<ErrorResult, SuccessResult>>
 
   public async execute(): Promise<
     Either<ErrorResult | ZodError | AppError, SuccessResult>
@@ -72,8 +64,8 @@ export abstract class Api<
     }
   }
 
-  public async validate(): Promise<Either<ZodError, Data | null>> {
-    if (!this.schema) return right(null)
+  public async validate(): Promise<Either<ZodError, Data>> {
+    if (!this.schema) return right(null as Data)
 
     try {
       const parsed = await this.schema.parse(this.data)
