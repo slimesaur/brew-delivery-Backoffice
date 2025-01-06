@@ -6,7 +6,7 @@ import { Theme } from './Theme'
 
 export function Header() {
   return (
-    <header className="border-b border-gray-800 bg-background text-foreground dark">
+    <header className="bg-background text-foreground dark">
       <div className="mx-auto max-w-full px-4">
         <div className="flex h-14 items-center justify-between">
           <div className="flex items-center space-x-6">

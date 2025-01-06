@@ -44,18 +44,18 @@ export function LocationSelector() {
   const textDebounce = useDebounce(text, 1000)
 
   const onAction = useCallback(
-    async (key: Key | null) => {
+    async (key: Key | null, acceptNull = false) => {
       setDropdown(false)
 
       if (!user?.is_admin) return
 
-      if (!key) return
+      if (!key && !acceptNull) return
 
       const id = toast.loading('Trocando de loja...')
 
       const result = await update({
         id: user.id,
-        company_id: String(key)
+        company_id: key ? String(key) : null
       })
 
       toast.dismiss(id)
@@ -144,6 +144,7 @@ export function LocationSelector() {
           color="danger"
           description="Remove o vinculo com a loja atual"
           shortcut="⌘⇧D"
+          onAction={() => onAction(null, true)}
           startContent={
             <TrashIcon className="pointer-events-none ml-2 size-7 text-danger" />
           }

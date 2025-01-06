@@ -1,9 +1,11 @@
 import { Outlet } from 'react-router-dom'
+import { Divider } from '@nextui-org/react'
 
-import { useTheme } from 'context/theme'
+import { useTheme, ThemeProps } from 'context/theme'
 import { useAuth } from 'context/auth'
 
 import { Header } from './Header'
+import { Navbar } from './Navbar'
 
 export function Root() {
   const { theme } = useTheme()
@@ -12,7 +14,14 @@ export function Root() {
   return (
     <div className="flex h-screen flex-col">
       <main className={`${theme} flex-1 bg-background text-foreground`}>
-        {loggedIn && <Header />}
+        {loggedIn && (
+          <>
+            <Header />
+            <Divider />
+            <Navbar />
+            {theme === ThemeProps.DARK && <Divider />}
+          </>
+        )}
         <Outlet />
       </main>
     </div>

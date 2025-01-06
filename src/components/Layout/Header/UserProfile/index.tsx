@@ -37,11 +37,16 @@ export function UserProfile() {
         onAction={onAction}
       >
         <DropdownSection showDivider aria-label="Profile & Actions">
-          <DropdownItem key="dashboard">Dashboard</DropdownItem>
-          <DropdownItem key="settings">Configurações</DropdownItem>
+          <DropdownItem key="dashboard" href="/administrar">
+            Dashboard
+          </DropdownItem>
+          <DropdownItem key="settings" href="/configuracoes">
+            Configurações
+          </DropdownItem>
           <DropdownItem
             key="new_order"
             endContent={<PlusIcon className="size-4" />}
+            href="/?new"
           >
             Novo Pedido
           </DropdownItem>
