@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom'
-import { Divider } from '@nextui-org/react'
+import { Divider } from '@heroui/react'
 
 import { useTheme, ThemeProps } from 'context/theme'
 import { useAuth } from 'context/auth'
@@ -14,15 +14,19 @@ export function Root() {
   return (
     <div className="flex h-screen flex-col">
       <main className={`${theme} flex-1 bg-background text-foreground`}>
-        {loggedIn && (
+        {loggedIn ? (
           <>
             <Header />
             <Divider />
             <Navbar />
             {theme === ThemeProps.DARK && <Divider />}
+            <div className="mt-4 px-4">
+              <Outlet />
+            </div>
           </>
+        ) : (
+          <Outlet />
         )}
-        <Outlet />
       </main>
     </div>
   )

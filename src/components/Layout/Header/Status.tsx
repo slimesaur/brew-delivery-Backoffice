@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { Tooltip } from '@nextui-org/react'
+import { Tooltip } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { useData } from 'context/data'

@@ -1,0 +1,337 @@
+import { Key, useCallback, useMemo, useState } from 'react'
+import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
+
+import {
+  Table as TableLib,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+  Input,
+  Chip,
+  User,
+  Selection,
+  Select,
+  ChipProps,
+  SortDescriptor,
+  Spinner,
+  Tooltip,
+  SelectItem
+} from '@heroui/react'
+
+import {
+  PlusIcon,
+  MagnifyingGlassIcon,
+  EyeIcon,
+  TrashIcon,
+  PencilSquareIcon
+} from '@heroicons/react/24/solid'
+
+import { Button } from 'components'
+
+import { Amount, formatDate, formatDocument } from 'utils'
+import { useDebounce, useEffectIgnoreFirst } from 'hooks'
+
+type Status = 'active' | 'deleted' | 'warn'
+
+const statusColorMap: Record<
+  Status,
+  { color: ChipProps['color']; text: string }
+> = {
+  active: { color: 'success', text: 'Ativo' },
+  deleted: { color: 'danger', text: 'Desativado' },
+  warn: { color: 'warning', text: 'Atenção' }
+}
+
+export interface Column<T> {
+  uid: T | 'actions'
+  name: string
+  sortable?: boolean
+}
+
+type Row = Record<string, any> & {
+  id: string
+}
+
+export type FormatRow<Data> = {
+  [KeyProp in keyof Data | 'actions']?: (
+    value: KeyProp extends keyof Data ? Data[KeyProp] : never
+  ) => JSX.Element | string | number
+}
+
+interface TableProps<
+  Data extends Record<string, any>,
+  Keys extends string = keyof Data & 'actions'
+> {
+  columns: Column<Keys>[]
+  initialColumns: Array<Keys>
+  format?: FormatRow<Data>
+  items: Data[]
+  onSearchChange: (value?: string) => void
+  initialSort?: { column: string; direction: 'ascending' | 'descending' }
+  onLoadMore?: () => void
+  hasMore?: boolean
+  total?: number
+  isLoading?: boolean
+  searchPlaceholder?: string
+  ariaLabel?: string
+  emptyContent?: string
+  onEdit?: (item: Data) => void
+  onDelete?: (item: Data) => void
+  onView?: (item: Data) => void
+}
+
+export function Table<
+  Data extends Row,
+  Keys extends string = keyof Data & 'actions'
+>({
+  columns,
+  items,
+  hasMore,
+  isLoading,
+  onLoadMore,
+  total,
+  onSearchChange,
+  initialColumns,
+  initialSort,
+  format = {},
+  searchPlaceholder = 'Pesquise pelo nome',
+  ariaLabel = 'Listagem de dados',
+  emptyContent = 'Dado não encontrado',
+  onDelete,
+  onEdit,
+  onView
+}: TableProps<Data, Keys>) {
+  const [visibleColumns, setVisibleColumns] = useState<Selection>(
+    new Set(initialColumns)
+  )
+  const [filterValue, setFilterValue] = useState('')
+  const textDebounce = useDebounce(filterValue, 1000)
+
+  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]))
+
+  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
+    column: initialSort?.column || 'id',
+    direction: initialSort?.direction || 'descending'
+  })
+
+  const [loaderRef, scrollerRef] = useInfiniteScroll({
+    hasMore,
+    onLoadMore
+  })
+
+  const headerColumns = useMemo(() => {
+    if (visibleColumns === 'all') return columns
+
+    return columns.filter((column) =>
+      Array.from(visibleColumns).includes(column.uid)
+    )
+  }, [columns, visibleColumns])
+
+  useEffectIgnoreFirst(() => {
+    onSearchChange(textDebounce)
+  }, [textDebounce, onSearchChange])
+
+  const renderCell = useCallback(
+    (data: Data, columnKey: Key) => {
+      const cellValue = data[columnKey as keyof Data]
+
+      const customFormat = format[columnKey as keyof Data]
+
+      if (customFormat) return customFormat(cellValue)
+
+      if (columnKey === 'user')
+        return (
+          <User
+            avatarProps={{ radius: 'lg' }}
+            description={String(data.email)}
+            name={String(data.name)}
+          >
+            {String(data.email)}
+          </User>
+        )
+
+      if (columnKey === 'status') {
+        const status =
+          statusColorMap[(cellValue || 'active') as Status] ||
+          statusColorMap.active
+
+        return (
+          <Chip
+            className="capitalize"
+            color={status.color}
+            size="sm"
+            variant="flat"
+          >
+            {status.text}
+          </Chip>
+        )
+      }
+
+      if (columnKey === 'actions')
+        return (
+          <div className="relative flex items-center justify-center gap-2">
+            {onView && (
+              <button onClick={() => onView(data)}>
+                <Tooltip content="Detalhes" color="primary">
+                  <span className="size-4 cursor-pointer text-lg text-primary-400 active:opacity-50">
+                    <EyeIcon className="size-4" />
+                  </span>
+                </Tooltip>
+              </button>
+            )}
+            {onEdit && (
+              <button onClick={() => onEdit(data)}>
+                <Tooltip content="Editar" color="warning">
+                  <span className="size-4 cursor-pointer text-lg text-warning-400 active:opacity-50">
+                    <PencilSquareIcon className="size-4" />
+                  </span>
+                </Tooltip>
+              </button>
+            )}
+            {onDelete && (
+              <button onClick={() => onDelete(data)}>
+                <Tooltip content="Deletar" color="danger">
+                  <span className="size-4 cursor-pointer text-lg text-danger active:opacity-50">
+                    <TrashIcon className="size-4" />
+                  </span>
+                </Tooltip>
+              </button>
+            )}
+          </div>
+        )
+
+      if (typeof cellValue === 'undefined' || cellValue === null) {
+        return null
+      }
+
+      if (cellValue && typeof cellValue === 'object') {
+        if ((cellValue as Date) instanceof Date) {
+          return formatDate(cellValue)
+        }
+
+        if ((cellValue as Amount) instanceof Amount) {
+          return cellValue.formatted
+        }
+
+        return String(cellValue)
+      }
+
+      if (String(columnKey).endsWith('_at') && cellValue) {
+        return formatDate(cellValue)
+      }
+
+      if (
+        ['cnpj', 'cpf', 'document'].includes(String(columnKey)) &&
+        cellValue
+      ) {
+        return formatDocument(cellValue)
+      }
+
+      if (typeof cellValue === 'number') return cellValue
+
+      return String(cellValue)
+    },
+    [format, onDelete, onEdit, onView]
+  )
+
+  const topContent = useMemo(() => {
+    return (
+      <div className="flex flex-col gap-4">
+        <div className="flex items-end justify-between gap-3">
+          <Input
+            isClearable
+            className="w-full sm:max-w-[44%]"
+            placeholder={searchPlaceholder}
+            startContent={<MagnifyingGlassIcon className="size-4" />}
+            value={filterValue}
+            onClear={() => setFilterValue('')}
+            onValueChange={setFilterValue}
+          />
+          <div className="flex gap-4">
+            <Select
+              size="sm"
+              variant="bordered"
+              label="Colunas"
+              selectionMode="multiple"
+              placeholder=""
+              items={columns}
+              onSelectionChange={setVisibleColumns}
+              selectedKeys={visibleColumns}
+              className="w-60"
+            >
+              {(item) => <SelectItem key={item.uid}>{item.name}</SelectItem>}
+            </Select>
+            <Button
+              size="lg"
+              variant="ghost"
+              color="primary"
+              endContent={<PlusIcon className="size-4" />}
+            >
+              Novo
+            </Button>
+          </div>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-small text-default-400">
+            Total: {total || 0} itens
+          </span>
+        </div>
+      </div>
+    )
+  }, [searchPlaceholder, filterValue, columns, visibleColumns, total])
+
+  return (
+    <TableLib
+      baseRef={scrollerRef}
+      isHeaderSticky
+      aria-label={ariaLabel}
+      bottomContentPlacement="outside"
+      selectedKeys={selectedKeys}
+      selectionBehavior="replace"
+      selectionMode="none"
+      sortDescriptor={sortDescriptor}
+      topContent={topContent}
+      topContentPlacement="outside"
+      onSelectionChange={setSelectedKeys}
+      onSortChange={setSortDescriptor}
+      bottomContent={
+        hasMore ? (
+          <div className="flex w-full justify-center">
+            <Spinner ref={loaderRef} color="white" />
+          </div>
+        ) : null
+      }
+    >
+      <TableHeader columns={headerColumns}>
+        {(column) => (
+          <TableColumn
+            key={column.uid}
+            align={column.uid === 'actions' ? 'center' : 'start'}
+            allowsSorting={column.sortable}
+            className="uppercase"
+          >
+            {String(column.name)}
+          </TableColumn>
+        )}
+      </TableHeader>
+      <TableBody
+        emptyContent={emptyContent}
+        items={items}
+        isLoading={isLoading}
+        loadingContent={<Spinner color="white" />}
+      >
+        {(item) => (
+          <TableRow key={item.id}>
+            {(columnKey) => (
+              <TableCell className="text-nowrap">
+                {renderCell(item, columnKey)}
+              </TableCell>
+            )}
+          </TableRow>
+        )}
+      </TableBody>
+    </TableLib>
+  )
+}

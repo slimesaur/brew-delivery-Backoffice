@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
-import { Form } from '@nextui-org/react'
+import { Form } from '@heroui/react'
 
 import { ArrowRightIcon } from '@heroicons/react/20/solid'
 

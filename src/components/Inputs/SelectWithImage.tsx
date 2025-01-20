@@ -3,7 +3,7 @@ import {
   AutocompleteItem,
   AutocompleteProps,
   Avatar
-} from '@nextui-org/react'
+} from '@heroui/react'
 
 interface Option {
   key: string

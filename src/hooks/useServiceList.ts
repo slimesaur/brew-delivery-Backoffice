@@ -6,6 +6,7 @@ import {
   Pagination,
   FilterExtends
 } from 'services/api/pagination'
+import { isEqual } from 'utils'
 
 export type UseServiceListProps<
   Item,
@@ -15,19 +16,38 @@ export type UseServiceListProps<
   initialData?: Item[]
   params?: PaginationParams<Filter>
   loadOnStart?: boolean
+  mode?: 'page' | 'infinity'
+  filter?: (prev: Item[], update: Item[]) => Item[]
 }
 
 const defaultPagination = { limit: 40, page: 0 }
+
+function defaultFilter<Item>(prev: Item[], update: Item[]): Item[] {
+  if (!update.length) return prev
+
+  if (!prev.length) return update
+
+  update.forEach((item) => {
+    const index = prev.findIndex((element) => isEqual(item, element, 'id'))
+
+    if (index >= 0) prev[index] = item
+    else prev.push(item)
+  })
+
+  return prev
+}
 
 export function useServiceList<Item, Filter extends FilterExtends | undefined>({
   klass: Klass,
   initialData = [],
   params,
-  loadOnStart
+  loadOnStart,
+  mode = 'infinity',
+  filter = defaultFilter
 }: UseServiceListProps<Item, Filter>) {
   const [data, setData] = useState(initialData)
   const [error, setError] = useState<AppError | null>(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [total, setTotal] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
   const isFirst = useRef(true)
@@ -58,7 +78,11 @@ export function useServiceList<Item, Filter extends FilterExtends | undefined>({
         } else {
           const { data, total, total_pages } = result.value
 
-          setData(data)
+          setData((prev) => {
+            if (mode === 'infinity') return filter(prev, data)
+
+            return data
+          })
           setTotal(total)
           setTotalPages(total_pages)
         }
@@ -79,6 +103,7 @@ export function useServiceList<Item, Filter extends FilterExtends | undefined>({
 
   const updateParams = useCallback(
     (values: Parameters<typeof setPagination>[0]) => {
+      setData([])
       setPagination(values)
     },
     []

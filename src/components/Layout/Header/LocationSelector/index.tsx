@@ -6,8 +6,8 @@ import {
   DropdownItem,
   Autocomplete,
   AutocompleteItem
-} from '@nextui-org/react'
-import { useInfiniteScroll } from '@nextui-org/use-infinite-scroll'
+} from '@heroui/react'
+import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 import { toast } from 'react-toastify'
 
 import { ChevronDownIcon } from '@heroicons/react/24/outline'

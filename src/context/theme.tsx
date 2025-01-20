@@ -6,11 +6,7 @@ import {
   ReactNode
 } from 'react'
 
-import {
-  useTheme as useThemeNext,
-  ThemeProps,
-  Theme
-} from '@nextui-org/use-theme'
+import { useTheme as useThemeHero, ThemeProps, Theme } from '@heroui/use-theme'
 
 interface ThemeContextType {
   theme: Theme
@@ -21,7 +17,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>(null!)
 
 function ThemeProvider({ children }: { children: ReactNode }) {
-  const { setTheme: setThemeNext, theme } = useThemeNext(ThemeProps.LIGHT)
+  const { setTheme: setThemeHero, theme } = useThemeHero(ThemeProps.LIGHT)
   const [state, setState] = useState<Theme>(theme)
 
   const toggle: ThemeContextType['toggle'] = () => {
@@ -35,7 +31,7 @@ function ThemeProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    setThemeNext(state)
+    setThemeHero(state)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state])
 

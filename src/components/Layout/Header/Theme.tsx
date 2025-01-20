@@ -1,6 +1,6 @@
 import { SunIcon, MoonIcon } from '@heroicons/react/24/solid'
 
-import { Tooltip, useSwitch, VisuallyHidden } from '@nextui-org/react'
+import { Tooltip, useSwitch, VisuallyHidden } from '@heroui/react'
 import { useTheme, ThemeProps } from 'context/theme'
 import { useEffect } from 'react'
 

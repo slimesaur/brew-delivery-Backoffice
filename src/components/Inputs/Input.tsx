@@ -1,4 +1,4 @@
-import { Input as Base, InputProps } from '@nextui-org/react'
+import { Input as Base, InputProps } from '@heroui/react'
 
 export function Input(props: InputProps) {
   return <Base autoComplete="off" {...props} />

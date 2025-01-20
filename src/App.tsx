@@ -1,4 +1,4 @@
-import { NextUIProvider } from '@nextui-org/react'
+import { HeroUIProvider } from '@heroui/react'
 import { useHref, useNavigate } from 'react-router-dom'
 import { ToastContainer, Bounce } from 'react-toastify'
 
@@ -9,7 +9,7 @@ export function App() {
   const navigate = useNavigate()
 
   return (
-    <NextUIProvider navigate={navigate} useHref={useHref}>
+    <HeroUIProvider navigate={navigate} useHref={useHref}>
       <Provider>
         <Router />
       </Provider>
@@ -27,6 +27,6 @@ export function App() {
         theme="dark"
         transition={Bounce}
       />
-    </NextUIProvider>
+    </HeroUIProvider>
   )
 }

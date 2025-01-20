@@ -1,4 +1,4 @@
-import { Avatar, AvatarIcon } from '@nextui-org/react'
+import { Avatar, AvatarIcon } from '@heroui/react'
 
 interface UserAvatarProps {
   name: string
@@ -16,12 +16,5 @@ export function UserAvatar({ name, image, isAdmin }: UserAvatarProps) {
       icon={<AvatarIcon />}
       className={`text-foreground ${isAdmin ? 'bg-red-500' : 'bg-amber-500'}`}
     />
-    // <div
-    //   className={`flex size-8 items-center justify-center rounded-full ${
-    //     !isAdmin ? 'bg-red-500' : 'bg-amber-500'
-    //   }`}
-    // >
-    //   <span className="font-medium text-white">{name[0].toUpperCase()}</span>
-    // </div>
   )
 }

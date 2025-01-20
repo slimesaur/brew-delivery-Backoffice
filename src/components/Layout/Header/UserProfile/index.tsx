@@ -5,7 +5,7 @@ import {
   DropdownMenu,
   DropdownItem,
   DropdownSection
-} from '@nextui-org/react'
+} from '@heroui/react'
 import { ChevronDownIcon, PlusIcon } from '@heroicons/react/24/outline'
 
 import { useAuth } from 'context/auth'

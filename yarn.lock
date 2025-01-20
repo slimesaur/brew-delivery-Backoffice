@@ -361,6 +361,1458 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@heroui/accordion@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/accordion@npm:2.2.8"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/divider": 2.2.6
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-accordion": 2.2.3
+    "@react-aria/button": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-stately/tree": 3.8.6
+    "@react-types/accordion": 3.0.0-alpha.25
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: a0bd4bde01d18e4711b1102560026903addffa16d70cb257a0490e0381a20c9b4bf7ef17b3374938d25cf94c183e87ba242b8a44feef62020663608f3a7c30fd
+  languageName: node
+  linkType: hard
+
+"@heroui/alert@npm:2.2.10":
+  version: 2.2.10
+  resolution: "@heroui/alert@npm:2.2.10"
+  dependencies:
+    "@heroui/button": 2.2.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/utils": 3.26.0
+    "@react-stately/utils": 3.10.5
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 403dd9765a634d17356828ddc0de124bfb11873cf8344653ab7dbf1c167025b73efe2a93e515d38e21da870541b5031ec89ef4c12c47f9f0bc0c23189bad650d
+  languageName: node
+  linkType: hard
+
+"@heroui/aria-utils@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/aria-utils@npm:2.2.8"
+  dependencies:
+    "@heroui/react-rsc-utils": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system": 2.4.7
+    "@react-aria/utils": 3.26.0
+    "@react-stately/collections": 3.12.0
+    "@react-stately/overlays": 3.6.12
+    "@react-types/overlays": 3.8.11
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 5f876df1cd38d5338d9bae674c5a7dd78cdad228b8f24ba2734539b758f76928c33af4d3be6cba02750449dbbfe34b275cee28ef83b4b12bd83d05ff002ad665
+  languageName: node
+  linkType: hard
+
+"@heroui/autocomplete@npm:2.3.11":
+  version: 2.3.11
+  resolution: "@heroui/autocomplete@npm:2.3.11"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/button": 2.2.10
+    "@heroui/form": 2.1.9
+    "@heroui/input": 2.4.10
+    "@heroui/listbox": 2.3.10
+    "@heroui/popover": 2.3.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/scroll-shadow": 2.3.6
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/spinner": 2.2.7
+    "@heroui/use-aria-button": 2.2.5
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/combobox": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/combobox": 3.10.1
+    "@react-types/combobox": 3.13.1
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 30d294965f4fdd3dbb6f62b78622be5374af5ab571df244fbf6a69c6f542bf746af3f8cb49d2c600f999ae0becae6d17c1f6a79ee589b9a6ae204be80991601e
+  languageName: node
+  linkType: hard
+
+"@heroui/avatar@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/avatar@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-image": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: e5200cb9b42c66e553d7aa2d97ffd008831b1370ad808534c7201777f0b2f30979890b4ad812fdb21c75a762c45f50718bc2e41141c37b7ab3f1a40480f8b161
+  languageName: node
+  linkType: hard
+
+"@heroui/badge@npm:2.2.6":
+  version: 2.2.6
+  resolution: "@heroui/badge@npm:2.2.6"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: bd2332447b573605239c059a8ef96ecb06284b72c54f98d5b3dc2a6bbe35d8c5baf4c595a0c398c09c44729e11bf8e7387f23afc68b01e7713c06b1032318a10
+  languageName: node
+  linkType: hard
+
+"@heroui/breadcrumbs@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/breadcrumbs@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/breadcrumbs": 3.5.19
+    "@react-aria/focus": 3.19.0
+    "@react-aria/utils": 3.26.0
+    "@react-types/breadcrumbs": 3.7.9
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: de72230d0213b8dd5bfdb5cec3215fb756e949ed253c694e3904ebb4728083f0c77f9647727a6e35f69ab44cd367307aada2b2ecb0691246670eaf0557c38abf
+  languageName: node
+  linkType: hard
+
+"@heroui/button@npm:2.2.10":
+  version: 2.2.10
+  resolution: "@heroui/button@npm:2.2.10"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/ripple": 2.2.8
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/spinner": 2.2.7
+    "@heroui/use-aria-button": 2.2.5
+    "@react-aria/button": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-types/button": 3.10.1
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: c5df95d2d05fb1d46cf4c220b1ed0ff6f9b547d1e4630ba48172cca276ee20fd909975cc65a156e08668f2f2ed7d03cd75ac21bbd05e247c7c9b8888846d57a8
+  languageName: node
+  linkType: hard
+
+"@heroui/calendar@npm:2.2.10":
+  version: 2.2.10
+  resolution: "@heroui/calendar@npm:2.2.10"
+  dependencies:
+    "@heroui/button": 2.2.10
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-button": 2.2.5
+    "@internationalized/date": 3.6.0
+    "@react-aria/calendar": 3.6.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/calendar": 3.6.0
+    "@react-stately/utils": 3.10.5
+    "@react-types/button": 3.10.1
+    "@react-types/calendar": 3.5.0
+    "@react-types/shared": 3.26.0
+    "@types/lodash.debounce": ^4.0.7
+    scroll-into-view-if-needed: 3.0.10
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 1186786d08fe0025b0b21e79c7a3681a0f50af1586ae4ea8aa5673cb2f0ab662e2ee5c36d832762df8ce8540e5bc7d43b967f5e6dcfb82e11326f53cec71cd70
+  languageName: node
+  linkType: hard
+
+"@heroui/card@npm:2.2.10":
+  version: 2.2.10
+  resolution: "@heroui/card@npm:2.2.10"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/ripple": 2.2.8
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-button": 2.2.5
+    "@react-aria/button": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: c5b5b22ba995b6dc051b0d4e59ab78e7376f5bb05b3f1e0815d1fa6e027494d8b2b140a703e6b43aa99d967350245890c10aa7db9fd3e70d5d615f800170215b
+  languageName: node
+  linkType: hard
+
+"@heroui/checkbox@npm:2.3.9":
+  version: 2.3.9
+  resolution: "@heroui/checkbox@npm:2.3.9"
+  dependencies:
+    "@heroui/form": 2.1.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-callback-ref": 2.1.2
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/checkbox": 3.15.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/checkbox": 3.6.10
+    "@react-stately/toggle": 3.8.0
+    "@react-types/checkbox": 3.9.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.3"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: bae0acd5ebcd39adca5109852b7d7cb1eb668d50e1dd2e0fafffef846cc1bf72741e437730bf6903b8c2f3f07e4d998c9a57dc27108f8a798e5b998d79f84cc7
+  languageName: node
+  linkType: hard
+
+"@heroui/chip@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/chip@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-types/checkbox": 3.9.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 37cc968001a04c4edf6ad65efa12a69204ce9bac682a4fca25451c55de4238f1bd3a15022d4bd8a80a2fe88995c38007b8c9ee3cbab161e437e78fc058c681cc
+  languageName: node
+  linkType: hard
+
+"@heroui/code@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/code@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system-rsc": 2.3.6
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 40bba2582421e9bf3295f2cbccfec56fb78c21c1c65c5f9377c1d195c8e7b19493fa23990c179084bdf35c7850b6b18e8ab17124d6131cce97676efb27095f91
+  languageName: node
+  linkType: hard
+
+"@heroui/date-input@npm:2.3.9":
+  version: 2.3.9
+  resolution: "@heroui/date-input@npm:2.3.9"
+  dependencies:
+    "@heroui/form": 2.1.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@internationalized/date": 3.6.0
+    "@react-aria/datepicker": 3.12.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/utils": 3.26.0
+    "@react-stately/datepicker": 3.11.0
+    "@react-types/datepicker": 3.9.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 4d1be5f08d745234fbac8ee4936a7b6b7bc8e7395b806b3e462a097d98bfcd297da7c25e11628c3f7c50faded942b53540962e77b7f1c59c0b59ea653c8b52b4
+  languageName: node
+  linkType: hard
+
+"@heroui/date-picker@npm:2.3.10":
+  version: 2.3.10
+  resolution: "@heroui/date-picker@npm:2.3.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/button": 2.2.10
+    "@heroui/calendar": 2.2.10
+    "@heroui/date-input": 2.3.9
+    "@heroui/form": 2.1.9
+    "@heroui/popover": 2.3.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@internationalized/date": 3.6.0
+    "@react-aria/datepicker": 3.12.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/utils": 3.26.0
+    "@react-stately/datepicker": 3.11.0
+    "@react-stately/overlays": 3.6.12
+    "@react-stately/utils": 3.10.5
+    "@react-types/datepicker": 3.9.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: d13f5c77b3ff6a969f9b235d3d6a9fe8db3a1234697e5cdf55e48ea781efc0fef6108778fdde0c901d488ebbb0172839221b3fbdcb5e07068b94ede9cc891440
+  languageName: node
+  linkType: hard
+
+"@heroui/divider@npm:2.2.6":
+  version: 2.2.6
+  resolution: "@heroui/divider@npm:2.2.6"
+  dependencies:
+    "@heroui/react-rsc-utils": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system-rsc": 2.3.6
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 6e5efbac997fd6de97d1a7fbc2e60383f1bb3291cc237b448f913c98bad6e77ad05daec49ae1c1fc8971aafbd47a6db8ad0bb78bf215a977922544a200eb4eda
+  languageName: node
+  linkType: hard
+
+"@heroui/dom-animation@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/dom-animation@npm:2.1.2"
+  peerDependencies:
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+  checksum: b9144e128b8a90a9682f4847d7c54e6b888956670e2ab7633199cf8042d54382b07918ecc9425f06aeb498cd518e1889a869c084da0aef6715a09cb468c37928
+  languageName: node
+  linkType: hard
+
+"@heroui/drawer@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/drawer@npm:2.2.8"
+  dependencies:
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/modal": 2.2.8
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 7207ffd5433d3baed010e4163c054622f1fb560c77579ee092356091d7015e24848ee69ea78ab9daa0e618fab6f51f8130f6bbc8cd913fbe7fee1080c156cdcf
+  languageName: node
+  linkType: hard
+
+"@heroui/dropdown@npm:2.3.10":
+  version: 2.3.10
+  resolution: "@heroui/dropdown@npm:2.3.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/menu": 2.2.10
+    "@heroui/popover": 2.3.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/menu": 3.16.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/menu": 3.9.0
+    "@react-types/menu": 3.9.13
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 86fb45be853ae9aa43c5ba865ff96975f4513a28f01d07ab57df77612ba0af4230bb4d10925c7349fe20a2c4e375fa188b9a8d033a1e3fd91a8cb6aa242e22f2
+  languageName: node
+  linkType: hard
+
+"@heroui/form@npm:2.1.9":
+  version: 2.1.9
+  resolution: "@heroui/form@npm:2.1.9"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system": 2.4.7
+    "@heroui/theme": 2.4.6
+    "@react-aria/utils": 3.26.0
+    "@react-stately/form": 3.1.0
+    "@react-types/form": 3.7.8
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18"
+    react-dom: ">=18"
+  checksum: 66a274599e06b18c291406a42f6af36710ed856bb39f20ce614e855fc865b5ca9df8a4c7f426f73a983c2713aac4350c6a4a3f97b538dab0aa6b85a195050ef8
+  languageName: node
+  linkType: hard
+
+"@heroui/framer-utils@npm:2.1.7":
+  version: 2.1.7
+  resolution: "@heroui/framer-utils@npm:2.1.7"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system": 2.4.7
+    "@heroui/use-measure": 2.1.2
+  peerDependencies:
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 762925b09f0f230a8bc395b5628d51113aa38a065cf5f0825374fda2cceb1b315c104395ed4dc251fa4ecd5a88ae6b17f80d082620a7f8da844b31f22ffcd1cf
+  languageName: node
+  linkType: hard
+
+"@heroui/image@npm:2.2.6":
+  version: 2.2.6
+  resolution: "@heroui/image@npm:2.2.6"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-image": 2.1.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 8849a728d9b9c659a0f41b0724d7204d02433cb81d9cd31e32d4d2481b26c8a8da8342fe76c4d0f1509fc93d9e5982badc0aeb2882d45f544844b17c7cb5746f
+  languageName: node
+  linkType: hard
+
+"@heroui/input-otp@npm:2.1.9":
+  version: 2.1.9
+  resolution: "@heroui/input-otp@npm:2.1.9"
+  dependencies:
+    "@heroui/form": 2.1.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/form": 3.0.11
+    "@react-aria/utils": 3.26.0
+    "@react-stately/form": 3.1.0
+    "@react-stately/utils": 3.10.5
+    "@react-types/textfield": 3.10.0
+    input-otp: 1.4.1
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18"
+    react-dom: ">=18"
+  checksum: f8c1c31a8f21086acde8e4bdefea79e35d71271f61e421b49e45da8007f9f96d2e5f6f4b4a709ff8a35075ca97fc6f07377eb6eb09762ec9fe472423e3e1c4b5
+  languageName: node
+  linkType: hard
+
+"@heroui/input@npm:2.4.10":
+  version: 2.4.10
+  resolution: "@heroui/input@npm:2.4.10"
+  dependencies:
+    "@heroui/form": 2.1.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/textfield": 3.15.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/utils": 3.10.5
+    "@react-types/shared": 3.26.0
+    "@react-types/textfield": 3.10.0
+    react-textarea-autosize: ^8.5.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: a54539e6342379f7b7f5b476a935fdcc0dbc9c656b127af459f603bac85a876a570862f765862fc039aafd9430f22144f765c07e6459c7a26326c759b41fceaa
+  languageName: node
+  linkType: hard
+
+"@heroui/kbd@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/kbd@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system-rsc": 2.3.6
+    "@react-aria/utils": 3.26.0
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: e3fd646561b26cc8f0a66b69907a6c3a0a3bcbec015f4d571b7f8f9a99f7d5a973a8f44af2a37f9b2707d51a610eff77d7473dc87c97e293c20cc4a22438c1f7
+  languageName: node
+  linkType: hard
+
+"@heroui/link@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/link@npm:2.2.8"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-link": 2.2.6
+    "@react-aria/focus": 3.19.0
+    "@react-aria/link": 3.7.7
+    "@react-aria/utils": 3.26.0
+    "@react-types/link": 3.5.9
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 7efc8f07ecceb9be7235d2f2ec624b2bfd7ce71ec9c468306176b5360e44048d4021ce28726944738487a429deccb4708316fd2023320b56f2ff2999d63dac85
+  languageName: node
+  linkType: hard
+
+"@heroui/listbox@npm:2.3.10":
+  version: 2.3.10
+  resolution: "@heroui/listbox@npm:2.3.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/divider": 2.2.6
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-is-mobile": 2.2.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/listbox": 3.13.6
+    "@react-aria/utils": 3.26.0
+    "@react-stately/list": 3.11.1
+    "@react-types/menu": 3.9.13
+    "@react-types/shared": 3.26.0
+    "@tanstack/react-virtual": 3.11.2
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 053948bf90fdfc48cb94d3591e1dbb49d8b8aee117843af7e0fd2681fe9130e193fa49e61276e5e9c2b3af236e62ce4d84d196dd3de215677326c7ef888d0064
+  languageName: node
+  linkType: hard
+
+"@heroui/menu@npm:2.2.10":
+  version: 2.2.10
+  resolution: "@heroui/menu@npm:2.2.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/divider": 2.2.6
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-is-mobile": 2.2.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/menu": 3.16.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/menu": 3.9.0
+    "@react-stately/tree": 3.8.6
+    "@react-types/menu": 3.9.13
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: dfcf0b5fc951cbb30de0be0b805b252360a8adf3005987f4c5f6f3a3cb15b0bdab83b26d83494b056f340efd5150415b5f63dfb1790a324deeb0690d4672492d
+  languageName: node
+  linkType: hard
+
+"@heroui/modal@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/modal@npm:2.2.8"
+  dependencies:
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-button": 2.2.5
+    "@heroui/use-aria-modal-overlay": 2.2.4
+    "@heroui/use-disclosure": 2.2.3
+    "@heroui/use-draggable": 2.1.3
+    "@react-aria/dialog": 3.5.20
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/overlays": 3.6.12
+    "@react-types/overlays": 3.8.11
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: b30c49e073fd30fae941c2a32f587bb9968e60b777db42916a2e750ec4bd2df194305948e010d42c08f71048cac5cd8a856fa67147b883ab4ea3a0dd88bf0649
+  languageName: node
+  linkType: hard
+
+"@heroui/navbar@npm:2.2.9":
+  version: 2.2.9
+  resolution: "@heroui/navbar@npm:2.2.9"
+  dependencies:
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-scroll-position": 2.1.2
+    "@react-aria/button": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/toggle": 3.8.0
+    "@react-stately/utils": 3.10.5
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: c42b4614f99618ea3d5fa6eef0467698408e66b7a0f50de99c88b7f1267d7e5a57cf5c05e1c050294fdb06a9bb3c3f5d62585eed164f555cc3c6dfbe7953f221
+  languageName: node
+  linkType: hard
+
+"@heroui/pagination@npm:2.2.9":
+  version: 2.2.9
+  resolution: "@heroui/pagination@npm:2.2.9"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-intersection-observer": 2.2.3
+    "@heroui/use-pagination": 2.2.4
+    "@react-aria/focus": 3.19.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    scroll-into-view-if-needed: 3.0.10
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 4560b6b2e86a309189a847a64475b367683e9eb2446215d1d32f5d5bd9745aa1a487ee8c89eddbbc1f9e28e3f14df31c0fedad68b43b7f4c81f673be904e2547
+  languageName: node
+  linkType: hard
+
+"@heroui/popover@npm:2.3.10":
+  version: 2.3.10
+  resolution: "@heroui/popover@npm:2.3.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/button": 2.2.10
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-aria-button": 2.2.5
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/dialog": 3.5.20
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/overlays": 3.6.12
+    "@react-types/button": 3.10.1
+    "@react-types/overlays": 3.8.11
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 2b7c4ca4d87197253e1f06f44ba6a606d71222ec1f0896efc751a00d856229f82209ec533c9a38d975a44624199bad58614ecddf6820d59961f98f94af368135
+  languageName: node
+  linkType: hard
+
+"@heroui/progress@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/progress@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-is-mounted": 2.1.2
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/progress": 3.4.18
+    "@react-aria/utils": 3.26.0
+    "@react-types/progress": 3.5.8
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: db2517ba8b34060e36f34e14ccbc9cfbc5cfb7f8e358f37961678e27c75e38d5433ba083cfbe1824d38e73f0077bf3b364a7be8654833ff587aedb3e97118cd8
+  languageName: node
+  linkType: hard
+
+"@heroui/radio@npm:2.3.9":
+  version: 2.3.9
+  resolution: "@heroui/radio@npm:2.3.9"
+  dependencies:
+    "@heroui/form": 2.1.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/radio": 3.10.10
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/radio": 3.10.9
+    "@react-types/radio": 3.8.5
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.3"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 57eaeedd3c927dcb6da916dcba0285939371ebffc252669e2c1b2b1fd3c9a3597fe88e76f37e8c91db490117c6f78010bdc862aecc53ef6ec02c153a05624d52
+  languageName: node
+  linkType: hard
+
+"@heroui/react-rsc-utils@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/react-rsc-utils@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 880c608c5016e45f48cf187eb0add8c2e06991c23ea17514900e91f37769f669d98772dbc9a1fcbb75a3130073e8cc8276850cf13cc685a17939ab851a559f41
+  languageName: node
+  linkType: hard
+
+"@heroui/react-utils@npm:2.1.4":
+  version: 2.1.4
+  resolution: "@heroui/react-utils@npm:2.1.4"
+  dependencies:
+    "@heroui/react-rsc-utils": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: d85e398bb24616c2776f1be39ba59ee9ec61ff748201083fde2d790a95cf36fd31662df4dcc166e3941e90dc5bce26fc5d44d4c3a0b0a325f2e297e08e498362
+  languageName: node
+  linkType: hard
+
+"@heroui/react@npm:^2.6.14":
+  version: 2.6.14
+  resolution: "@heroui/react@npm:2.6.14"
+  dependencies:
+    "@heroui/accordion": 2.2.8
+    "@heroui/alert": 2.2.10
+    "@heroui/autocomplete": 2.3.11
+    "@heroui/avatar": 2.2.7
+    "@heroui/badge": 2.2.6
+    "@heroui/breadcrumbs": 2.2.7
+    "@heroui/button": 2.2.10
+    "@heroui/calendar": 2.2.10
+    "@heroui/card": 2.2.10
+    "@heroui/checkbox": 2.3.9
+    "@heroui/chip": 2.2.7
+    "@heroui/code": 2.2.7
+    "@heroui/date-input": 2.3.9
+    "@heroui/date-picker": 2.3.10
+    "@heroui/divider": 2.2.6
+    "@heroui/drawer": 2.2.8
+    "@heroui/dropdown": 2.3.10
+    "@heroui/form": 2.1.9
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/image": 2.2.6
+    "@heroui/input": 2.4.10
+    "@heroui/input-otp": 2.1.9
+    "@heroui/kbd": 2.2.7
+    "@heroui/link": 2.2.8
+    "@heroui/listbox": 2.3.10
+    "@heroui/menu": 2.2.10
+    "@heroui/modal": 2.2.8
+    "@heroui/navbar": 2.2.9
+    "@heroui/pagination": 2.2.9
+    "@heroui/popover": 2.3.10
+    "@heroui/progress": 2.2.7
+    "@heroui/radio": 2.3.9
+    "@heroui/ripple": 2.2.8
+    "@heroui/scroll-shadow": 2.3.6
+    "@heroui/select": 2.4.10
+    "@heroui/skeleton": 2.2.6
+    "@heroui/slider": 2.4.8
+    "@heroui/snippet": 2.2.11
+    "@heroui/spacer": 2.2.7
+    "@heroui/spinner": 2.2.7
+    "@heroui/switch": 2.2.9
+    "@heroui/system": 2.4.7
+    "@heroui/table": 2.2.9
+    "@heroui/tabs": 2.2.8
+    "@heroui/theme": 2.4.6
+    "@heroui/tooltip": 2.2.8
+    "@heroui/user": 2.2.7
+    "@react-aria/visually-hidden": 3.8.18
+  peerDependencies:
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: f8851ce8eaedc1c653b253ec42dcd9450087bc1c0cac947543b2ac07d7e59ba6b824a049aaf59d7156cbbb5651294019d582197ed01c452f2017de5629be5cfd
+  languageName: node
+  linkType: hard
+
+"@heroui/ripple@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/ripple@npm:2.2.8"
+  dependencies:
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 20c3d57d0dd04779ecf73cff01d568aedfbfd542d1b9fc031fe294b8fc8a487c09859c6de8595484a44e9ed97f7975919579d05cd7e620cd21e6814e42ac8730
+  languageName: node
+  linkType: hard
+
+"@heroui/scroll-shadow@npm:2.3.6":
+  version: 2.3.6
+  resolution: "@heroui/scroll-shadow@npm:2.3.6"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-data-scroll-overflow": 2.2.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 8dbca2f815f93529fa9c12fadbbef97e6634dbdb3ab62945896c59db44201432e83f21a1f5f28731a469bf4dd6b33401ff9270b3149f3c5264646712d4bdae8a
+  languageName: node
+  linkType: hard
+
+"@heroui/select@npm:2.4.10":
+  version: 2.4.10
+  resolution: "@heroui/select@npm:2.4.10"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/form": 2.1.9
+    "@heroui/listbox": 2.3.10
+    "@heroui/popover": 2.3.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/scroll-shadow": 2.3.6
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/spinner": 2.2.7
+    "@heroui/use-aria-button": 2.2.5
+    "@heroui/use-aria-multiselect": 2.4.4
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/focus": 3.19.0
+    "@react-aria/form": 3.0.11
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-types/shared": 3.26.0
+    "@tanstack/react-virtual": 3.11.2
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 2b2042b708b30b12ca0aea8165e96d3d397241c65b5f298271f5ecd80ad066821c7ad05a1217cc82a7358b469f78b8a2d7375f3bde224eae528b38f0ddd66ae0
+  languageName: node
+  linkType: hard
+
+"@heroui/shared-icons@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/shared-icons@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: a282cd839d74cc0fd3151d367bf8f9bd8fd79036893dbf3772fe1a6172cd2ad070a7c33bb591974d9260ab2c9b61f7a07aec8e06ffe9c65707bebcf31ec1595f
+  languageName: node
+  linkType: hard
+
+"@heroui/shared-utils@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@heroui/shared-utils@npm:2.1.3"
+  checksum: 87bd43eed47fe423fd8876834febcf908e30c6d1ff15e9172e5799964b9062990f932955472c66df2ac22ad5bc6344dd9e3090fd3615beab58fc1045bce21cd9
+  languageName: node
+  linkType: hard
+
+"@heroui/skeleton@npm:2.2.6":
+  version: 2.2.6
+  resolution: "@heroui/skeleton@npm:2.2.6"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 13531bd4d3a6ab9df93e4ee172eb0c973d2b6766fc93f1013c4c0bed6cd1502f0234f119ed9905b91259356da2abda10710dbd355aff1aa412b14cb9b1ef3d73
+  languageName: node
+  linkType: hard
+
+"@heroui/slider@npm:2.4.8":
+  version: 2.4.8
+  resolution: "@heroui/slider@npm:2.4.8"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/tooltip": 2.2.8
+    "@react-aria/focus": 3.19.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/slider": 3.7.14
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/slider": 3.6.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 6fa0e02c7d7d3caecbe49e0f6ece6528ebf4d76b2848017136c403025b344c0ae16cefe84714e74dbe16afa7a84f5a92094a9605dfa501dd423d7b8705185aa1
+  languageName: node
+  linkType: hard
+
+"@heroui/snippet@npm:2.2.11":
+  version: 2.2.11
+  resolution: "@heroui/snippet@npm:2.2.11"
+  dependencies:
+    "@heroui/button": 2.2.10
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/tooltip": 2.2.8
+    "@heroui/use-clipboard": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/utils": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 6294e7e848aefdb9c4f294bc0bae1ab2037b9be0ded49af0779cd0178f338ff1ff39396da4d4aadde98974970f808541500cbf1197af3ead98b350e790300862
+  languageName: node
+  linkType: hard
+
+"@heroui/spacer@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/spacer@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system-rsc": 2.3.6
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: f62fdc6c76cb4c3a2dfbffe33397dd8866d22df11af7042ecba2c22b3f597f5205fb790a8da3b40eccf6fe6331bc360eb40ec4cf8b774592800ec5831df3900d
+  languageName: node
+  linkType: hard
+
+"@heroui/spinner@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/spinner@npm:2.2.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/system-rsc": 2.3.6
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 91d9cb40d2dd1ebc62c7d08d365ae168ac4ed7b8cb3c2a9e600b444c483c321eb63854e7dc0c7cb2aaf03613df7dc7e92bc9b3a4a7e1dce19a5a3bc3c7cfcf9d
+  languageName: node
+  linkType: hard
+
+"@heroui/switch@npm:2.2.9":
+  version: 2.2.9
+  resolution: "@heroui/switch@npm:2.2.9"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/switch": 3.6.10
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/toggle": 3.8.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.3"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: c06867fe7b71ad4a6ecb73a1e8f918cafb2124151293eb024dca5032dde39abb87128e438670275cde31668004a0395206f8d10ed1e69b0af1f18bf9930afad0
+  languageName: node
+  linkType: hard
+
+"@heroui/system-rsc@npm:2.3.6":
+  version: 2.3.6
+  resolution: "@heroui/system-rsc@npm:2.3.6"
+  dependencies:
+    "@react-types/shared": 3.26.0
+    clsx: ^1.2.1
+  peerDependencies:
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: dec29644e89b420938b312e4604d6352bce9600a0dbd28899fa6c181291f4074174a3d270c537d2ac88b0b8316194d8c006cfc07c0d413472c81ac748537fb74
+  languageName: node
+  linkType: hard
+
+"@heroui/system@npm:2.4.7":
+  version: 2.4.7
+  resolution: "@heroui/system@npm:2.4.7"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/system-rsc": 2.3.6
+    "@internationalized/date": 3.6.0
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/utils": 3.10.5
+    "@react-types/datepicker": 3.9.0
+  peerDependencies:
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 3fc8c672b4dbe594cd50871dba7776304c498ebb15524e13a7d257f18581aedc51188db553653d635d5f2450e511fc2998864b767d20884385b71a8c93862cbb
+  languageName: node
+  linkType: hard
+
+"@heroui/table@npm:2.2.9":
+  version: 2.2.9
+  resolution: "@heroui/table@npm:2.2.9"
+  dependencies:
+    "@heroui/checkbox": 2.3.9
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-icons": 2.1.2
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/spacer": 2.2.7
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/table": 3.16.0
+    "@react-aria/utils": 3.26.0
+    "@react-aria/visually-hidden": 3.8.18
+    "@react-stately/table": 3.13.0
+    "@react-stately/virtualizer": 4.2.0
+    "@react-types/grid": 3.2.10
+    "@react-types/table": 3.10.3
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 79d75e3322b9d5cb820083578707f7db2af71189d2ad3d4b2a571bfb3945922a2af2d9b3239706570299efa3b2a3e8996a67626982d46d64695c1d0c647052c6
+  languageName: node
+  linkType: hard
+
+"@heroui/tabs@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/tabs@npm:2.2.8"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-is-mounted": 2.1.2
+    "@heroui/use-update-effect": 2.1.2
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/tabs": 3.9.8
+    "@react-aria/utils": 3.26.0
+    "@react-stately/tabs": 3.7.0
+    "@react-types/shared": 3.26.0
+    "@react-types/tabs": 3.3.11
+    scroll-into-view-if-needed: 3.0.10
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: ea605bc6ed1b187710c73303ddb07cebd6bbae1b30fef969ce9f4528bcd3ac302c8730defc23d930a1ba3d4d2071ac554c483d39f0f1ed086a6a8f5444ff44e7
+  languageName: node
+  linkType: hard
+
+"@heroui/theme@npm:2.4.6":
+  version: 2.4.6
+  resolution: "@heroui/theme@npm:2.4.6"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+    clsx: ^1.2.1
+    color: ^4.2.3
+    color2k: ^2.0.2
+    deepmerge: 4.3.1
+    flat: ^5.0.2
+    tailwind-merge: ^2.5.2
+    tailwind-variants: ^0.1.20
+  peerDependencies:
+    tailwindcss: ">=3.4.0"
+  checksum: 36dc74b3c1828c01565c6c1cd478cab37280b4a754266ef615e0ca6b448348cc23d48a20def5cc75d513007fc9c73edd548483ea9ebaa1d19c59f929505616a3
+  languageName: node
+  linkType: hard
+
+"@heroui/tooltip@npm:2.2.8":
+  version: 2.2.8
+  resolution: "@heroui/tooltip@npm:2.2.8"
+  dependencies:
+    "@heroui/aria-utils": 2.2.8
+    "@heroui/dom-animation": 2.1.2
+    "@heroui/framer-utils": 2.1.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@heroui/use-safe-layout-effect": 2.1.2
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/tooltip": 3.7.10
+    "@react-aria/utils": 3.26.0
+    "@react-stately/tooltip": 3.5.0
+    "@react-types/overlays": 3.8.11
+    "@react-types/tooltip": 3.4.13
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 1dc825f95de25959c1926c8d2e01024e2d8091815fc17001c9796e2082215369e46ec81855907889ebb94341219ec450ac26b17f0e4a9be6eeac9992bfe31863
+  languageName: node
+  linkType: hard
+
+"@heroui/use-aria-accordion@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-aria-accordion@npm:2.2.3"
+  dependencies:
+    "@react-aria/button": 3.11.0
+    "@react-aria/focus": 3.19.0
+    "@react-aria/selection": 3.21.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/tree": 3.8.6
+    "@react-types/accordion": 3.0.0-alpha.25
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 6795166f485cabcba6b3e5012e772e66a242e23b07a797769fea278f96a3bdffe0f6fb3f76ffd5903f078f1addee98c8455680f2d2e31065c74e9563d171d2b0
+  languageName: node
+  linkType: hard
+
+"@heroui/use-aria-button@npm:2.2.5":
+  version: 2.2.5
+  resolution: "@heroui/use-aria-button@npm:2.2.5"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-types/button": 3.10.1
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 7d0de3b3c679ebd1e6caa8425368c10d5e8f6ce002290133161d9a3c89f2ef2903054f326d11123ca7da056c7f81c9fba5f7cfb29df2ed84129348095e7cc454
+  languageName: node
+  linkType: hard
+
+"@heroui/use-aria-link@npm:2.2.6":
+  version: 2.2.6
+  resolution: "@heroui/use-aria-link@npm:2.2.6"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/utils": 3.26.0
+    "@react-types/link": 3.5.9
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: a1174a681fa0172b312ab9c4229b8c7e2c57aff058bd5e6ff96dc5d217c670c5c9f92554e4400a3e7b4e716bfe5c49125b98e8f981e6fafd30a8ee44b6301998
+  languageName: node
+  linkType: hard
+
+"@heroui/use-aria-modal-overlay@npm:2.2.4":
+  version: 2.2.4
+  resolution: "@heroui/use-aria-modal-overlay@npm:2.2.4"
+  dependencies:
+    "@react-aria/overlays": 3.24.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/overlays": 3.6.12
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: 3f98c4826fa8c71c3f28b60c670449d4f750264a5dec55717bca91527598bb4f13cf11d29fd3dccfd75cd203f61cce35a74144e2bb3caeaa976fc90c960fea94
+  languageName: node
+  linkType: hard
+
+"@heroui/use-aria-multiselect@npm:2.4.4":
+  version: 2.4.4
+  resolution: "@heroui/use-aria-multiselect@npm:2.4.4"
+  dependencies:
+    "@react-aria/i18n": 3.12.4
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/label": 3.7.13
+    "@react-aria/listbox": 3.13.6
+    "@react-aria/menu": 3.16.0
+    "@react-aria/selection": 3.21.0
+    "@react-aria/utils": 3.26.0
+    "@react-stately/form": 3.1.0
+    "@react-stately/list": 3.11.1
+    "@react-stately/menu": 3.9.0
+    "@react-types/button": 3.10.1
+    "@react-types/overlays": 3.8.11
+    "@react-types/select": 3.9.8
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: ea4db7ebb55a606b12c905c811a823dc16c0a5bad6e89b2c425d1c0d4e800ede267a10b89ffcfa20e96adc2c66d131649d132c5d480cc8287e0e553272e89c69
+  languageName: node
+  linkType: hard
+
+"@heroui/use-callback-ref@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-callback-ref@npm:2.1.2"
+  dependencies:
+    "@heroui/use-safe-layout-effect": 2.1.2
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 7571a4192c8289cc6e358a419ee62b17e8707fd164c7167da00f45c98f8cbec1151292dbcf74e5f92d8efd23277f70cb9abf2eb1050a7d048ce816383d3bc49e
+  languageName: node
+  linkType: hard
+
+"@heroui/use-clipboard@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@heroui/use-clipboard@npm:2.1.3"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: dac52f8c1cfbd2722fb54e1213a4f76721bd23859dba61476c0249e481603d893d8c239240d545ea25863ce8307fc5c3607fcc823313ab22d94cd334e431f7e2
+  languageName: node
+  linkType: hard
+
+"@heroui/use-data-scroll-overflow@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-data-scroll-overflow@npm:2.2.3"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 33120517b916b68d244d930720b0b3b18f2253d1c11da653f47e5dcac2d25091ad05e5d9aef8a7834056a7f244da4f9828860ab637ea0739ae165192ad43db46
+  languageName: node
+  linkType: hard
+
+"@heroui/use-disclosure@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-disclosure@npm:2.2.3"
+  dependencies:
+    "@heroui/use-callback-ref": 2.1.2
+    "@react-aria/utils": 3.26.0
+    "@react-stately/utils": 3.10.5
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 50213488d0560f77098377b81ce1cde6ddcb1e6bfa9c243abc34dfab4acf9dd248947348090bc477b41be20c1eca4caeda5dee32d7791fcdafc8094e784d6e13
+  languageName: node
+  linkType: hard
+
+"@heroui/use-draggable@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@heroui/use-draggable@npm:2.1.3"
+  dependencies:
+    "@react-aria/interactions": 3.22.5
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: a369345b71ae629f3637a15fc297cffbc1bd2337003c285bed931527ba26fe966a50e4f8f767b1f6ca52e7d1e271ba4e11fd5dd01ed1fe716893bc37053c8c86
+  languageName: node
+  linkType: hard
+
+"@heroui/use-image@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@heroui/use-image@npm:2.1.3"
+  dependencies:
+    "@heroui/react-utils": 2.1.4
+    "@heroui/use-safe-layout-effect": 2.1.2
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: f376a798cf5d95e49774773aacb84cfefe2f1afc84fa5694f4119b635002b69aff9a02cee5339523aceffba471167b41b2f6669157d5fec3d2c118f7ac73e8e1
+  languageName: node
+  linkType: hard
+
+"@heroui/use-infinite-scroll@npm:^2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-infinite-scroll@npm:2.2.3"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 27fb1b80c3c68648247b27dad65696b91f210f136dc6d0badfd41857bca0bbd01b191767160ae82862b24603b586af8ab8963ce08cbc2eda63fe180e0bf758ed
+  languageName: node
+  linkType: hard
+
+"@heroui/use-intersection-observer@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-intersection-observer@npm:2.2.3"
+  dependencies:
+    "@react-aria/interactions": 3.22.5
+    "@react-aria/ssr": 3.9.7
+    "@react-aria/utils": 3.26.0
+    "@react-types/shared": 3.26.0
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 086347fdfe7c1acfe817cac00bcdddd69790c2c2cae74c8ed322fa7efeb95aa9291481bae6dd96d64392d45f8f8691dfb62cbbae895f45cb3ed2bff636c953ed
+  languageName: node
+  linkType: hard
+
+"@heroui/use-is-mobile@npm:2.2.3":
+  version: 2.2.3
+  resolution: "@heroui/use-is-mobile@npm:2.2.3"
+  dependencies:
+    "@react-aria/ssr": 3.9.7
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: efec9e2e06533627eeeca5542693b5c4ef1a2daa71cbc14639b314d33c5f8fca09c85420bed71a0ce45655ca316d0198422e39037d555d5856d5384edb9373ef
+  languageName: node
+  linkType: hard
+
+"@heroui/use-is-mounted@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-is-mounted@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 8c3c2ec8e106597accccd85821245c3608e321657f7d12d27d906a5ce68e88b7a01c614c114f565fb8c7253c9911c1e7fae8f7c1b7ddbda77da2189c5f18bc39
+  languageName: node
+  linkType: hard
+
+"@heroui/use-measure@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-measure@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 874a45b2a81fef61ecb240071da818d2c301d17d7875b5da2eaa97188f6fb9740096761ec2aaf8d868458fd057d880f8ba4ddcdd79e8392d739d1547ec47a2cc
+  languageName: node
+  linkType: hard
+
+"@heroui/use-pagination@npm:2.2.4":
+  version: 2.2.4
+  resolution: "@heroui/use-pagination@npm:2.2.4"
+  dependencies:
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/i18n": 3.12.4
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 620440e92dd342e6367f4417cfaf60179168c0af25ff88b037d5aa840b235f029fcac545b0ed8e0a0e50adc6551a7d6567da969b1fce4cd642a72d3f163104cd
+  languageName: node
+  linkType: hard
+
+"@heroui/use-safe-layout-effect@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-safe-layout-effect@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 989c2ba938746030e7121e391d94890eab40701091ecc9d5bbace723250ded2341ba01288875307261d5c53d87e5e30dfdf2d2e82f2c66aee26da1321cdb3733
+  languageName: node
+  linkType: hard
+
+"@heroui/use-scroll-position@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-scroll-position@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 25efadcf7bb4400854735390a0f68a5bc797bfb1be320a22213647e07fc4025c07e5a07e57b3b419082f9393676c5d42720db420a48ad0301cc76343b40334d0
+  languageName: node
+  linkType: hard
+
+"@heroui/use-theme@npm:^2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-theme@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 83f97c5c84ba3ea241579572b6d3aef9937f60a9200cdc83a5d9f4ba65393fb22687a32928bb2fa6553d42cd4199e0ba18aa720f56f1662b9f87533cd7738c76
+  languageName: node
+  linkType: hard
+
+"@heroui/use-update-effect@npm:2.1.2":
+  version: 2.1.2
+  resolution: "@heroui/use-update-effect@npm:2.1.2"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 11ba72e332d1558a28f7f648ac5c455763fa694548a47515b8b9b5892fdbcf65bb5879bea76b54a29014d2b37b4082c746b9b175f9e752f1053985c9c19acf94
+  languageName: node
+  linkType: hard
+
+"@heroui/user@npm:2.2.7":
+  version: 2.2.7
+  resolution: "@heroui/user@npm:2.2.7"
+  dependencies:
+    "@heroui/avatar": 2.2.7
+    "@heroui/react-utils": 2.1.4
+    "@heroui/shared-utils": 2.1.3
+    "@react-aria/focus": 3.19.0
+    "@react-aria/utils": 3.26.0
+  peerDependencies:
+    "@heroui/system": ">=2.4.0"
+    "@heroui/theme": ">=2.4.0"
+    react: ">=18 || >=19.0.0-rc.0"
+    react-dom: ">=18 || >=19.0.0-rc.0"
+  checksum: b3545a1a2014ccfd3d75f7a530200ea02ff0af013a9d08cb2de790c818326aa71a6585d2e2d5dc0bde2e15ba75243795a49a5b6fadc011a5d8e693632af1c410
+  languageName: node
+  linkType: hard
+
 "@humanwhocodes/config-array@npm:^0.13.0":
   version: 0.13.0
   resolution: "@humanwhocodes/config-array@npm:0.13.0"
@@ -494,1465 +1946,6 @@ __metadata:
     "@jridgewell/resolve-uri": ^3.1.0
     "@jridgewell/sourcemap-codec": ^1.4.14
   checksum: 9d3c40d225e139987b50c48988f8717a54a8c994d8a948ee42e1412e08988761d0754d7d10b803061cc3aebf35f92a5dbbab493bd0e1a9ef9e89a2130e83ba34
-  languageName: node
-  linkType: hard
-
-"@nextui-org/accordion@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/accordion@npm:2.2.5"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/divider": 2.2.4
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-accordion": 2.2.2
-    "@react-aria/button": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-stately/tree": 3.8.6
-    "@react-types/accordion": 3.0.0-alpha.25
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 42c75ebea989bd2bd6725a99e03fe56840229cb49e8d384feb4e5b11b1f2ce60782f73a423624a5c7b2545de71c5a1a8c9df39c9fe1aa1879d3e754cc38aed3e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/alert@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@nextui-org/alert@npm:2.2.7"
-  dependencies:
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/utils": 3.26.0
-    "@react-stately/utils": 3.10.5
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 244d907a8fd14e83065f4dfa5e69e452405f8259d18f5f0ba3b80e4cdabc3b5d5af2bca0b81f86171bdd65d9ea6a0cca2c166817f377ba723eb0365f6cf21a09
-  languageName: node
-  linkType: hard
-
-"@nextui-org/aria-utils@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/aria-utils@npm:2.2.5"
-  dependencies:
-    "@nextui-org/react-rsc-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system": 2.4.4
-    "@react-aria/utils": 3.26.0
-    "@react-stately/collections": 3.12.0
-    "@react-stately/overlays": 3.6.12
-    "@react-types/overlays": 3.8.11
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 9c5bd3af3717c0cb84165948fa00cd74d4cfa00c3536d3d449a27281040f642a4507dc33208f474c5f8a424ee0a4a46edbd7b5184a34f226244914247f561d62
-  languageName: node
-  linkType: hard
-
-"@nextui-org/autocomplete@npm:2.3.7":
-  version: 2.3.7
-  resolution: "@nextui-org/autocomplete@npm:2.3.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/input": 2.4.6
-    "@nextui-org/listbox": 2.3.7
-    "@nextui-org/popover": 2.3.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/scroll-shadow": 2.3.3
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/spinner": 2.2.4
-    "@nextui-org/use-aria-button": 2.2.3
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/combobox": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/combobox": 3.10.1
-    "@react-types/combobox": 3.13.1
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 0d669a5a740990ae395400f7e38b44933e491a22945aca39079281d1b44f01c1586a1c639bd7506cb40a88b26919b6e7c99b3a339262c72f2827e505ae79c25d
-  languageName: node
-  linkType: hard
-
-"@nextui-org/avatar@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/avatar@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-image": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 07f2b3ef68ec04b1ed9981db853b26e6103dadffa92e949c1e0b58c202134ac0f5ae9815f4644cd68baabcba5ac9a90ddf306e268da6e6df9a4af206b85fab7d
-  languageName: node
-  linkType: hard
-
-"@nextui-org/badge@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/badge@npm:2.2.3"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: bdb4f848d042e82c843c0bf177d0e5bd0d31294c5f367e3450551b0437b289a3d614ec0b9a6ad394f34e6a27778007541eca6471227f30568877f8330f82733e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/breadcrumbs@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/breadcrumbs@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/breadcrumbs": 3.5.19
-    "@react-aria/focus": 3.19.0
-    "@react-aria/utils": 3.26.0
-    "@react-types/breadcrumbs": 3.7.9
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 7ad875df8fbd52c48832695a5db46521bf6eecddfd3bb3c8fe143221e3e8255f373c60d3cc176a03688c5482a57aa360451808d452591602058459a69ea2ed25
-  languageName: node
-  linkType: hard
-
-"@nextui-org/button@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@nextui-org/button@npm:2.2.7"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/ripple": 2.2.5
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/spinner": 2.2.4
-    "@nextui-org/use-aria-button": 2.2.3
-    "@react-aria/button": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-types/button": 3.10.1
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 4ade290d32000423e791d151f4ab95295fab2d7e664c26fb801cdc7be025bc19ec06eadd532d9ac4b4fda897212afc24aa7d07a66ef93cb52685228b85b735d2
-  languageName: node
-  linkType: hard
-
-"@nextui-org/calendar@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@nextui-org/calendar@npm:2.2.7"
-  dependencies:
-    "@internationalized/date": 3.6.0
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-button": 2.2.3
-    "@react-aria/calendar": 3.6.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/calendar": 3.6.0
-    "@react-stately/utils": 3.10.5
-    "@react-types/button": 3.10.1
-    "@react-types/calendar": 3.5.0
-    "@react-types/shared": 3.26.0
-    "@types/lodash.debounce": ^4.0.7
-    scroll-into-view-if-needed: 3.0.10
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: d473448eab0ebe174a627ebe301aaaea675cf04b0e32cef10a29c55e000fcd7603036a3525ee9db8b0a9aadc398d28f1597b2d58d99b4119cf2ac94535919dd4
-  languageName: node
-  linkType: hard
-
-"@nextui-org/card@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@nextui-org/card@npm:2.2.7"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/ripple": 2.2.5
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-button": 2.2.3
-    "@react-aria/button": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 8690d2b25f16cffa6ad66d4fc60acb0d8a885e194b89ebb501ca436bf3b4fca94c659913b812478a3e666f1ef38b22704bd0e3be4f1fe0b13fd8d8d599381f57
-  languageName: node
-  linkType: hard
-
-"@nextui-org/checkbox@npm:2.3.6":
-  version: 2.3.6
-  resolution: "@nextui-org/checkbox@npm:2.3.6"
-  dependencies:
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-callback-ref": 2.1.1
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/checkbox": 3.15.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/checkbox": 3.6.10
-    "@react-stately/toggle": 3.8.0
-    "@react-types/checkbox": 3.9.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: aed052cc85b84328adae53e28dce1ef763dd25cccf6e0e243a7f7009a539617788ea320a683874478cf055bf6337d05ec5754170fc60d7888e48e9ed05307360
-  languageName: node
-  linkType: hard
-
-"@nextui-org/chip@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/chip@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-types/checkbox": 3.9.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: bc0c79c0660a0de36e8e36baec051c1aa6a619b714ba68c686af2f7e00eed7dbee5d24a41722bace38293e8a7c987ce3dfb80e4198505ca12eb1bf36e4bbd365
-  languageName: node
-  linkType: hard
-
-"@nextui-org/code@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/code@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 5b2df67438d5df2264223a824cf6ba4ec4c3f1d8a9c6c67ea4f4c63def4bfe12a367144c30a2036ce9e3aad5cdf82f28c0286c4eb76cf446d127435898ed00b7
-  languageName: node
-  linkType: hard
-
-"@nextui-org/date-input@npm:2.3.6":
-  version: 2.3.6
-  resolution: "@nextui-org/date-input@npm:2.3.6"
-  dependencies:
-    "@internationalized/date": 3.6.0
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/datepicker": 3.12.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/utils": 3.26.0
-    "@react-stately/datepicker": 3.11.0
-    "@react-types/datepicker": 3.9.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 9eeef56adddea686d40641426c77a1ef203a3e66b330130ff0fab423b72cb9284cb87df6c5c9f3b80aefc54648d58c83d3cd96bb6410994f480c32e442c0ceba
-  languageName: node
-  linkType: hard
-
-"@nextui-org/date-picker@npm:2.3.7":
-  version: 2.3.7
-  resolution: "@nextui-org/date-picker@npm:2.3.7"
-  dependencies:
-    "@internationalized/date": 3.6.0
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/calendar": 2.2.7
-    "@nextui-org/date-input": 2.3.6
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/popover": 2.3.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/datepicker": 3.12.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/utils": 3.26.0
-    "@react-stately/datepicker": 3.11.0
-    "@react-stately/overlays": 3.6.12
-    "@react-stately/utils": 3.10.5
-    "@react-types/datepicker": 3.9.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 70704e307d5bf272844df16c633ef53f10240fcf6f716db2d999e1a7974c67899c85d8c6a4ad50d3f8ccd262fcbb472f117ba822cc286838e533178ae5bc9ff0
-  languageName: node
-  linkType: hard
-
-"@nextui-org/divider@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/divider@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-rsc-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: f0e32cd7f87d834a67eb1664b1cf85ea41bc513795343b5a176507ea46375290fdaf6fa329d93320b8177149474ae0ddb1cbfb3d098bb54f9543322516e475d9
-  languageName: node
-  linkType: hard
-
-"@nextui-org/dom-animation@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/dom-animation@npm:2.1.1"
-  peerDependencies:
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-  checksum: 74fa1f760b426ebfa2415c142f340e7a214fb60e0c2ece6d1b5022146fd0867b7c873b9a1c8a8b482411d4add43d2c15c2148bddfa525533de6a641a66e2cc7e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/drawer@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/drawer@npm:2.2.5"
-  dependencies:
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/modal": 2.2.5
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 9bcb53a6ae948a6c0518b9f2512abe11ea7b01d2c284ba47a8c62b8178948b0571287769a7244ebc00440f01cbac75b359539ebedf1ed74417980ec4cd1df5be
-  languageName: node
-  linkType: hard
-
-"@nextui-org/dropdown@npm:2.3.7":
-  version: 2.3.7
-  resolution: "@nextui-org/dropdown@npm:2.3.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/menu": 2.2.7
-    "@nextui-org/popover": 2.3.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/menu": 3.16.0
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/menu": 3.9.0
-    "@react-types/menu": 3.9.13
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: ce37d2d81cb61cba36f54e6fcac7a80683d747312e39c26f964203cd5a0ff19faba2e9d7170870005e7f6b6ee3b4d8aefd431226db19fe274ac87a533864dc55
-  languageName: node
-  linkType: hard
-
-"@nextui-org/form@npm:2.1.6":
-  version: 2.1.6
-  resolution: "@nextui-org/form@npm:2.1.6"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system": 2.4.4
-    "@nextui-org/theme": 2.4.3
-    "@react-aria/utils": 3.26.0
-    "@react-stately/form": 3.1.0
-    "@react-types/form": 3.7.8
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18"
-    react-dom: ">=18"
-  checksum: 203860bd2935ca78f5e1e5798f9296fefa36704c612c20055b02eafc8e5cece88d7c445ecd77c8c13c7f0fb94c92fe6f14da073442050a164757e2093ca0cc67
-  languageName: node
-  linkType: hard
-
-"@nextui-org/framer-utils@npm:2.1.4":
-  version: 2.1.4
-  resolution: "@nextui-org/framer-utils@npm:2.1.4"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system": 2.4.4
-    "@nextui-org/use-measure": 2.1.1
-  peerDependencies:
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: ae42356b36825b0f9620c0818da6940a29208aac45889a8793532a97f40467724127bbad13dde05b5dffefa5debafe5f99f65dc8682cb270ec1f001573e793a3
-  languageName: node
-  linkType: hard
-
-"@nextui-org/image@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/image@npm:2.2.3"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-image": 2.1.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: a78e8e15af2c2c6276047d0b2eace1c41f23ec8f324383893ee3fd639d30b8cad4cc0ba80ac8a05027105e4d1ffa19bb53094e6887815834aaed0a50a89753cd
-  languageName: node
-  linkType: hard
-
-"@nextui-org/input-otp@npm:2.1.6":
-  version: 2.1.6
-  resolution: "@nextui-org/input-otp@npm:2.1.6"
-  dependencies:
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/form": 3.0.11
-    "@react-aria/utils": 3.26.0
-    "@react-stately/form": 3.1.0
-    "@react-stately/utils": 3.10.5
-    "@react-types/textfield": 3.10.0
-    input-otp: 1.4.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18"
-    react-dom: ">=18"
-  checksum: c4588dfe473e0288bd99ac0452e42178a7b75997c961619a269c843ed185e53cf304a96653c730d6bd5a3a2cb195bff2482216818a3118ded3d4be8fe178c961
-  languageName: node
-  linkType: hard
-
-"@nextui-org/input@npm:2.4.6":
-  version: 2.4.6
-  resolution: "@nextui-org/input@npm:2.4.6"
-  dependencies:
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/textfield": 3.15.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/utils": 3.10.5
-    "@react-types/shared": 3.26.0
-    "@react-types/textfield": 3.10.0
-    react-textarea-autosize: ^8.5.3
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: a6afe266806efc36fe097cece529676cf8221a4eeec59dcdfc042b06b1d6f48c603b3d672525dfdc6b65844fd88f1c22aded68f82af1b5d4466c74df719416e6
-  languageName: node
-  linkType: hard
-
-"@nextui-org/kbd@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/kbd@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-    "@react-aria/utils": 3.26.0
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: a76373a330ecc1cc3c37ddde259c5ec4ced0e385763a53a40799b13349889b413c043079ebcd63ed87197f926b7b402f87bbcaf8e2300702c8805e824aee798e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/link@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/link@npm:2.2.5"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-link": 2.2.3
-    "@react-aria/focus": 3.19.0
-    "@react-aria/link": 3.7.7
-    "@react-aria/utils": 3.26.0
-    "@react-types/link": 3.5.9
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 09cee5f81e93fd64e35c07fb39ec36a4f7f5256fb9fe45452cd10b371f80c2361ba8b6451ebf7512f90e8facc27d631da2f005fbcd29f6d6c82809aef0c1ab4a
-  languageName: node
-  linkType: hard
-
-"@nextui-org/listbox@npm:2.3.7":
-  version: 2.3.7
-  resolution: "@nextui-org/listbox@npm:2.3.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/divider": 2.2.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-is-mobile": 2.2.2
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/listbox": 3.13.6
-    "@react-aria/utils": 3.26.0
-    "@react-stately/list": 3.11.1
-    "@react-types/menu": 3.9.13
-    "@react-types/shared": 3.26.0
-    "@tanstack/react-virtual": 3.10.9
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 93f8efdbbc15927f73607e95aeb5aabe8f9aa02622cdde0487c1a44b0ecfa9975eb1ce3c323c0a8a864c0e081e90d48cf67d1c34efb7b1f16af9e896e0730997
-  languageName: node
-  linkType: hard
-
-"@nextui-org/menu@npm:2.2.7":
-  version: 2.2.7
-  resolution: "@nextui-org/menu@npm:2.2.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/divider": 2.2.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-is-mobile": 2.2.2
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/menu": 3.16.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/menu": 3.9.0
-    "@react-stately/tree": 3.8.6
-    "@react-types/menu": 3.9.13
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 65f02b3aa927c8d954793b55f71f8901598e8ea26746b29010b653a8fa49e8cd57f9b9213f90570d14278d79d15314520317a0c7305bae7560c538d91121ece6
-  languageName: node
-  linkType: hard
-
-"@nextui-org/modal@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/modal@npm:2.2.5"
-  dependencies:
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-button": 2.2.3
-    "@nextui-org/use-aria-modal-overlay": 2.2.3
-    "@nextui-org/use-disclosure": 2.2.2
-    "@nextui-org/use-draggable": 2.1.2
-    "@react-aria/dialog": 3.5.20
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/overlays": 3.6.12
-    "@react-types/overlays": 3.8.11
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 54be1f0cc346f16f5bda527dc9170baa459f873f15436c17a41312e235ee43ec50cada62d8c564fdc6a887bcd713cf1b94d7078f51797b93c9a406587c2f57f5
-  languageName: node
-  linkType: hard
-
-"@nextui-org/navbar@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/navbar@npm:2.2.5"
-  dependencies:
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-scroll-position": 2.1.1
-    "@react-aria/button": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/toggle": 3.8.0
-    "@react-stately/utils": 3.10.5
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 3d484034196054d1904f14c3940c0f4ae246de6bbc86eb4b553d60f5cb1ecb3f212ceac413a12459702c82fc9c71f22ad081fc1b7ce13448c604b058ae37ab38
-  languageName: node
-  linkType: hard
-
-"@nextui-org/pagination@npm:2.2.6":
-  version: 2.2.6
-  resolution: "@nextui-org/pagination@npm:2.2.6"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-intersection-observer": 2.2.2
-    "@nextui-org/use-pagination": 2.2.2
-    "@react-aria/focus": 3.19.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    scroll-into-view-if-needed: 3.0.10
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 1c0b25f3aac7f507f69a1c43f6be788efdf084175e34d92852897040f842c652e43b1613523f71cf7c2f3441ea6bc82834870cdf5876eeb122a824244824586f
-  languageName: node
-  linkType: hard
-
-"@nextui-org/popover@npm:2.3.7":
-  version: 2.3.7
-  resolution: "@nextui-org/popover@npm:2.3.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-aria-button": 2.2.3
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/dialog": 3.5.20
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/overlays": 3.6.12
-    "@react-types/button": 3.10.1
-    "@react-types/overlays": 3.8.11
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: b6685073fb3b341ad34cebacf79613834aa86d8222a49f11d178a1f2fcba2d6aada48745154ab429fb7109965748f1e57f2250ab39a5fac5f73e44052a84f69e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/progress@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/progress@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-is-mounted": 2.1.1
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/progress": 3.4.18
-    "@react-aria/utils": 3.26.0
-    "@react-types/progress": 3.5.8
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 86a8284d1e2c2e8227edd5b900186cc39db953014eecb96c7cced41f1ee9923de668d6c5bf86ee88a6b2a03d4df5c76e99c3bfd5ed352ca922634b0cb7c2a396
-  languageName: node
-  linkType: hard
-
-"@nextui-org/radio@npm:2.3.6":
-  version: 2.3.6
-  resolution: "@nextui-org/radio@npm:2.3.6"
-  dependencies:
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/radio": 3.10.10
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/radio": 3.10.9
-    "@react-types/radio": 3.8.5
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: b13e784eba6bb4f9f5042027ee6516c48dc6aa270ae0f3ccdfb2f15c15519209c9f8d996d84249b55edb21decec77cea428133a2262ecf3c77942b5b78652722
-  languageName: node
-  linkType: hard
-
-"@nextui-org/react-rsc-utils@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/react-rsc-utils@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 54e144fca19e10e72090ee0e496c04373ac368e98eb9142ef9949302bf4f5cd36d927b32f73395e2337417372b68d00a2ec088a9bde7a2d66eab63da24976a6c
-  languageName: node
-  linkType: hard
-
-"@nextui-org/react-utils@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/react-utils@npm:2.1.1"
-  dependencies:
-    "@nextui-org/react-rsc-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: f10030616926b98c9f11540cdf29e365621a409597ea682c4ca459d247230cd769c051a5d1aed1fcd14eae1bdf21979afdfe25748c890ad452252ccb32457da4
-  languageName: node
-  linkType: hard
-
-"@nextui-org/react@npm:^2.6.8":
-  version: 2.6.8
-  resolution: "@nextui-org/react@npm:2.6.8"
-  dependencies:
-    "@nextui-org/accordion": 2.2.5
-    "@nextui-org/alert": 2.2.7
-    "@nextui-org/autocomplete": 2.3.7
-    "@nextui-org/avatar": 2.2.4
-    "@nextui-org/badge": 2.2.3
-    "@nextui-org/breadcrumbs": 2.2.4
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/calendar": 2.2.7
-    "@nextui-org/card": 2.2.7
-    "@nextui-org/checkbox": 2.3.6
-    "@nextui-org/chip": 2.2.4
-    "@nextui-org/code": 2.2.4
-    "@nextui-org/date-input": 2.3.6
-    "@nextui-org/date-picker": 2.3.7
-    "@nextui-org/divider": 2.2.4
-    "@nextui-org/drawer": 2.2.5
-    "@nextui-org/dropdown": 2.3.7
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/image": 2.2.3
-    "@nextui-org/input": 2.4.6
-    "@nextui-org/input-otp": 2.1.6
-    "@nextui-org/kbd": 2.2.4
-    "@nextui-org/link": 2.2.5
-    "@nextui-org/listbox": 2.3.7
-    "@nextui-org/menu": 2.2.7
-    "@nextui-org/modal": 2.2.5
-    "@nextui-org/navbar": 2.2.5
-    "@nextui-org/pagination": 2.2.6
-    "@nextui-org/popover": 2.3.7
-    "@nextui-org/progress": 2.2.4
-    "@nextui-org/radio": 2.3.6
-    "@nextui-org/ripple": 2.2.5
-    "@nextui-org/scroll-shadow": 2.3.3
-    "@nextui-org/select": 2.4.7
-    "@nextui-org/skeleton": 2.2.3
-    "@nextui-org/slider": 2.4.5
-    "@nextui-org/snippet": 2.2.8
-    "@nextui-org/spacer": 2.2.4
-    "@nextui-org/spinner": 2.2.4
-    "@nextui-org/switch": 2.2.6
-    "@nextui-org/system": 2.4.4
-    "@nextui-org/table": 2.2.6
-    "@nextui-org/tabs": 2.2.5
-    "@nextui-org/theme": 2.4.3
-    "@nextui-org/tooltip": 2.2.5
-    "@nextui-org/user": 2.2.4
-    "@react-aria/visually-hidden": 3.8.18
-  peerDependencies:
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 02422ddf84e93fa5f37031d68b4fe4a6a9e8c6a365916d20afc6efd6464a3606838c3d5c9c1e5fca9779f5b895346ca9ed99e5995e4fc0ff9adb877d7877628e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/ripple@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/ripple@npm:2.2.5"
-  dependencies:
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 83ae4805b201de9e11c1fafced6abc54f9311672c5fe4836b7364a0b3023e088067b8ef4337dbea1a257287049506f303ec9822e3fbd4f00dffec4cba59c3b35
-  languageName: node
-  linkType: hard
-
-"@nextui-org/scroll-shadow@npm:2.3.3":
-  version: 2.3.3
-  resolution: "@nextui-org/scroll-shadow@npm:2.3.3"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-data-scroll-overflow": 2.2.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 17db1c3bf2c84c74d501840278c49754c16fa6d230d06c5ea4fa866b28ce5dfeb5c04d9fab2171a7e0f6765b3eba201603ee5a0231bfbfcbe12ef960550e6ddd
-  languageName: node
-  linkType: hard
-
-"@nextui-org/select@npm:2.4.7":
-  version: 2.4.7
-  resolution: "@nextui-org/select@npm:2.4.7"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/form": 2.1.6
-    "@nextui-org/listbox": 2.3.7
-    "@nextui-org/popover": 2.3.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/scroll-shadow": 2.3.3
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/spinner": 2.2.4
-    "@nextui-org/use-aria-button": 2.2.3
-    "@nextui-org/use-aria-multiselect": 2.4.2
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/form": 3.0.11
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-types/shared": 3.26.0
-    "@tanstack/react-virtual": 3.10.9
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: edb8e9a5e84df8e70e3348d30c8abfdc53fcf470049583825dc58cda7af1305b88a9bac51008bd07343a02ffdf197910b84c01e411d31541f3e268a211627e4f
-  languageName: node
-  linkType: hard
-
-"@nextui-org/shared-icons@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/shared-icons@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: ecd539e254b333a710d629fd601ebbe62f545eebc19e5f4a51ac226ccb2c9618fcb8f54c1fdcd54c12e7ff7b44259d9fa95a3d23fcaa64b7fbd3beca91c45798
-  languageName: node
-  linkType: hard
-
-"@nextui-org/shared-utils@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/shared-utils@npm:2.1.1"
-  checksum: 9c38c15922777902f1e386cbd17d6d9855c3ed21179b59810cbd1fed69235dcc92e6d37998d58ce51f8bbe037f9271357732b1fde04af87287dabd8c911ef316
-  languageName: node
-  linkType: hard
-
-"@nextui-org/shared-utils@npm:2.1.2":
-  version: 2.1.2
-  resolution: "@nextui-org/shared-utils@npm:2.1.2"
-  checksum: 14b22bc1919b108e84be45cd5d5cf0c8c762ffd72dc725bcd9d2683755da2fbf015d527c44f8e4ae0c36732203baa2fd072deeca9cc8659c2fe31fb2fc267906
-  languageName: node
-  linkType: hard
-
-"@nextui-org/skeleton@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/skeleton@npm:2.2.3"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: d868ef4ec627e6c03de9046de8389419006af361a1f9072b1635bdb91af5b68ed070654a76d753933ffae06a35f7e2d51721256027f3cc975223ae02168b688b
-  languageName: node
-  linkType: hard
-
-"@nextui-org/slider@npm:2.4.5":
-  version: 2.4.5
-  resolution: "@nextui-org/slider@npm:2.4.5"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/tooltip": 2.2.5
-    "@react-aria/focus": 3.19.0
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/slider": 3.7.14
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/slider": 3.6.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: dedce1faeb9320bd1703e50488f36b206462f9c2ad399d30c9f903ef5664e5c2a3deabbcd2bf2a8192afee0563e3005a20dd1e5cc916dedb5405a300a9c3a8aa
-  languageName: node
-  linkType: hard
-
-"@nextui-org/snippet@npm:2.2.8":
-  version: 2.2.8
-  resolution: "@nextui-org/snippet@npm:2.2.8"
-  dependencies:
-    "@nextui-org/button": 2.2.7
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/tooltip": 2.2.5
-    "@nextui-org/use-clipboard": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/utils": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: cc1049a6543cf5c31bad82c6ee5766c50e9ed76f1fa39166a3447b25f7576bf5d45acdf758cfe08c52cc208387d92545fe33b902eea47a187b3423c54210a3ab
-  languageName: node
-  linkType: hard
-
-"@nextui-org/spacer@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/spacer@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: fc0f76c8797b2ff80a6e0383e2114fd872fa115959fe5a6ac752a108ea3710bf199938446d03427acc08e444e73f76d676210c5434bee0b061ddd37b31b2d5a3
-  languageName: node
-  linkType: hard
-
-"@nextui-org/spinner@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/spinner@npm:2.2.4"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 239ed5f7af3a68a58b91d0e47396d762337c3a4a455e4471cec8fd2ceac5533d0ab413755ccede7ff1a9d09536f9415b9aad87f8493b84d55f96a68ff4249906
-  languageName: node
-  linkType: hard
-
-"@nextui-org/switch@npm:2.2.6":
-  version: 2.2.6
-  resolution: "@nextui-org/switch@npm:2.2.6"
-  dependencies:
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/switch": 3.6.10
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/toggle": 3.8.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: f359f28b795036be45185a5b8465f8f613053a224f6c30d27fd0b5a2e9bf29229a296a58eafda0a0133949d00f46c4be942db7bda8909fb2ce37b6e3fda451e3
-  languageName: node
-  linkType: hard
-
-"@nextui-org/system-rsc@npm:2.3.4":
-  version: 2.3.4
-  resolution: "@nextui-org/system-rsc@npm:2.3.4"
-  dependencies:
-    "@react-types/shared": 3.26.0
-    clsx: ^1.2.1
-  peerDependencies:
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 39b4a3616e24fee89047ddbdc1cf91e06fdfe6b96e2c8839ddb2eee06d4a55502578caa2d565a191d91dda31b2ca7de06c7638c8a48972dc0b1d871a20c0165e
-  languageName: node
-  linkType: hard
-
-"@nextui-org/system@npm:2.4.4":
-  version: 2.4.4
-  resolution: "@nextui-org/system@npm:2.4.4"
-  dependencies:
-    "@internationalized/date": 3.6.0
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/system-rsc": 2.3.4
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/utils": 3.10.5
-    "@react-types/datepicker": 3.9.0
-  peerDependencies:
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: f01a72e09f6db7b028b2eddbb311961b65d0fc6bae6388825b1d2dfcc2a4f0ab04082a2a4f731bb73005621026ab0ae60c18096d3365b44f86a598e046e92814
-  languageName: node
-  linkType: hard
-
-"@nextui-org/table@npm:2.2.6":
-  version: 2.2.6
-  resolution: "@nextui-org/table@npm:2.2.6"
-  dependencies:
-    "@nextui-org/checkbox": 2.3.6
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-icons": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/spacer": 2.2.4
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/table": 3.16.0
-    "@react-aria/utils": 3.26.0
-    "@react-aria/visually-hidden": 3.8.18
-    "@react-stately/table": 3.13.0
-    "@react-stately/virtualizer": 4.2.0
-    "@react-types/grid": 3.2.10
-    "@react-types/table": 3.10.3
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: e92d40325ba7a7d436169cd521d6c4e587c6db5d81ff47b58ee24e63d45abdedc3278ff2b8183be6e2e46035d1ba323ceca7511f52e0067b964342d8c8fbb66b
-  languageName: node
-  linkType: hard
-
-"@nextui-org/tabs@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/tabs@npm:2.2.5"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-is-mounted": 2.1.1
-    "@nextui-org/use-update-effect": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/tabs": 3.9.8
-    "@react-aria/utils": 3.26.0
-    "@react-stately/tabs": 3.7.0
-    "@react-types/shared": 3.26.0
-    "@react-types/tabs": 3.3.11
-    scroll-into-view-if-needed: 3.0.10
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 16d3ade7a832afdede7f3bf35960b373d153883f1cae8771691c3d40591b18740d158ac4cb306d72f7252b34c3521c151798282d1414d0e89e3d843d09c0d5a0
-  languageName: node
-  linkType: hard
-
-"@nextui-org/theme@npm:2.4.3":
-  version: 2.4.3
-  resolution: "@nextui-org/theme@npm:2.4.3"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-    clsx: ^1.2.1
-    color: ^4.2.3
-    color2k: ^2.0.2
-    deepmerge: 4.3.1
-    flat: ^5.0.2
-    tailwind-merge: ^2.5.2
-    tailwind-variants: ^0.1.20
-  peerDependencies:
-    tailwindcss: ">=3.4.0"
-  checksum: 0fe91d1a084a62d5ad7dbb4b3848ebc0b5020e720d8715409bcb8ccc51c90c601c16ae990aab9d74ff1a82644c5a8930ae53cba02147f40a0c341d833d6ff168
-  languageName: node
-  linkType: hard
-
-"@nextui-org/tooltip@npm:2.2.5":
-  version: 2.2.5
-  resolution: "@nextui-org/tooltip@npm:2.2.5"
-  dependencies:
-    "@nextui-org/aria-utils": 2.2.5
-    "@nextui-org/dom-animation": 2.1.1
-    "@nextui-org/framer-utils": 2.1.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/tooltip": 3.7.10
-    "@react-aria/utils": 3.26.0
-    "@react-stately/tooltip": 3.5.0
-    "@react-types/overlays": 3.8.11
-    "@react-types/tooltip": 3.4.13
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    framer-motion: ">=11.5.6 || >=12.0.0-alpha.1"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 7fbaa36e39144a55450f2f0603b2271d0a551a0ae72db7d7bc35522d9d709293f52e1a3b698df266aa1f51130136d65cfbdbfc9bc014845401ec211b03658471
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-aria-accordion@npm:2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-aria-accordion@npm:2.2.2"
-  dependencies:
-    "@react-aria/button": 3.11.0
-    "@react-aria/focus": 3.19.0
-    "@react-aria/selection": 3.21.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/tree": 3.8.6
-    "@react-types/accordion": 3.0.0-alpha.25
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: cda4b93b5e48ea73284af8b1673adf3244403cb874590b234d52dc6198c7ebfc598f11181fd212a1b5784fd9c5ba767806c2145e8698ebcd493d1acadc532902
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-aria-button@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/use-aria-button@npm:2.2.3"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-types/button": 3.10.1
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 8cfee47efb2820151d8da2deb1a19d0f9b3f35c4e23eee630e452d164b9912f42055afb06c966e183f1bb57a3f683f1679a3c18f8001b8f96f4ab5b5db844ed9
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-aria-link@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/use-aria-link@npm:2.2.3"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/utils": 3.26.0
-    "@react-types/link": 3.5.9
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 605d2f4cc8ac479690809b13dab4e5cac4811bf8a53418ca35c2f10cb7622d19e35b22aaf8515c5551f9696af842643ed9e17182254f16d240df673db985c846
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-aria-modal-overlay@npm:2.2.3":
-  version: 2.2.3
-  resolution: "@nextui-org/use-aria-modal-overlay@npm:2.2.3"
-  dependencies:
-    "@react-aria/overlays": 3.24.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/overlays": 3.6.12
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 71bda933f316c2ae1b0b01ef5b77e02344e7e529349cb6d8b987741b711208b7e9dc6cd540ea5d40152a6b9fc4ecef8cf9c9b5e847e9bbaeb2955a044f2c7072
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-aria-multiselect@npm:2.4.2":
-  version: 2.4.2
-  resolution: "@nextui-org/use-aria-multiselect@npm:2.4.2"
-  dependencies:
-    "@react-aria/i18n": 3.12.4
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/label": 3.7.13
-    "@react-aria/listbox": 3.13.6
-    "@react-aria/menu": 3.16.0
-    "@react-aria/selection": 3.21.0
-    "@react-aria/utils": 3.26.0
-    "@react-stately/form": 3.1.0
-    "@react-stately/list": 3.11.1
-    "@react-stately/menu": 3.9.0
-    "@react-types/button": 3.10.1
-    "@react-types/overlays": 3.8.11
-    "@react-types/select": 3.9.8
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 3d2c4347d5ec703b4b8928acf6b2e07272b0d9794a0724e93509ea3e0207ecef58b8097c3e2607f020bb2f02d47ec700a929da1167552237eb03fd2f6f11742b
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-callback-ref@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-callback-ref@npm:2.1.1"
-  dependencies:
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: cd99b4d110dae648c87f9e535c7e22283fcad284f64beebfdd589486610dd948c30b70fe7b9de2948e4084fe0d9a61276e364c61396d69cd339d9669b744a3a6
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-clipboard@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-clipboard@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: df85e11453369c9dd7939f91af2ba9ae3b4287af71fdec5683655a708882b769bf2c270ce21af2e99252d1818a480c3acb8fa738ff83de389c171253fa15a89c
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-data-scroll-overflow@npm:2.2.1":
-  version: 2.2.1
-  resolution: "@nextui-org/use-data-scroll-overflow@npm:2.2.1"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 1dadbe52b20112b1c0e9198a08e5fbf5bc72daddb53f70e3ffd2acc693c7576d1283efbc5ca697132295e2498655b96a828e098dba46b62fc77a79f445dcb6af
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-disclosure@npm:2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-disclosure@npm:2.2.2"
-  dependencies:
-    "@nextui-org/use-callback-ref": 2.1.1
-    "@react-aria/utils": 3.26.0
-    "@react-stately/utils": 3.10.5
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 181b62bdaca678cb01d4b2ebaab88a7ad179d82dbee8e4a8d313d78393875b996fb8c0a1a3eebefd2b7df1764709081c691fb34f788e80778e1ce418865740db
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-draggable@npm:2.1.2":
-  version: 2.1.2
-  resolution: "@nextui-org/use-draggable@npm:2.1.2"
-  dependencies:
-    "@react-aria/interactions": 3.22.5
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 0d2e6acafc865fdab784e27ff23e0efbf6730cc04f4da68539bfe93678de288bd335495f7872dd878d58ddf3aaa9067d84cddec5890a914c99334df2277da32d
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-image@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-image@npm:2.1.1"
-  dependencies:
-    "@nextui-org/use-safe-layout-effect": 2.1.1
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: f9e515c0a2c9cbb090a225d78ba6cc332469d2d764f16ff5379916f39b8da697735c3b7d70d13c473f3549c54c08681805c80523234b3d46561e323cd3bf75e1
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-infinite-scroll@npm:^2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-infinite-scroll@npm:2.2.2"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.2
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 364a1644add4701ce2bda1e7f0350a022d8e0d5efeebef4ed11ef19438ae54697c2dea3dc0677863b53ea66a388ec44cb8761bc0e59fc1c916ae5f62dc358c6f
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-intersection-observer@npm:2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-intersection-observer@npm:2.2.2"
-  dependencies:
-    "@react-aria/interactions": 3.22.5
-    "@react-aria/ssr": 3.9.7
-    "@react-aria/utils": 3.26.0
-    "@react-types/shared": 3.26.0
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 7fb678f4f64a20e5d8fedefee8aeb63e83a054822e6c26039c30f7a9cc493706d90035edccc7b854dd3dde9e536723d9ef45fb3c9094696fc938ba3748562a10
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-is-mobile@npm:2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-is-mobile@npm:2.2.2"
-  dependencies:
-    "@react-aria/ssr": 3.9.7
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 7507f0ffec740441813cfff4f5d929db437701bba7d4053aafaca2b03bdbebf1c8b879ba5770d1e8bd8b1f2a93c0ca53e595c80a1e45419c908e6097e0392555
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-is-mounted@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-is-mounted@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 9afa85b9d13a921b13cca0565244473ca9be85be56485e68e9db62f701760bb616f8923076707733b84cf78cf20b24b4064241e2ccd6e1e2d1ab5a2b0f0d54e8
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-measure@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-measure@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 9573a3c30f9b2e894170ef7e51c6c850e93fc5afbfe13758b9f44fa35fe7f96a9b46e04e607fc8c621b772ef6574b9e1783f54609fde154160d6b06b462f7cdf
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-pagination@npm:2.2.2":
-  version: 2.2.2
-  resolution: "@nextui-org/use-pagination@npm:2.2.2"
-  dependencies:
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/i18n": 3.12.4
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 821692858edb02a7d8eda9e09c709b0e75bd9451fa31656b9348466bc467cbf0cd7747b668d7bb629d486b158447fa16158e2a1304f9451610107766e3f958d7
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-safe-layout-effect@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-safe-layout-effect@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 63c31f5d4879f7a335961bdc0f95ccf6551a9b4e3a29c474c89578c7e39f8356fb7252fd90ac255967ce87e00e655b029694c90702198fb25796b6f03df8f7f9
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-scroll-position@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-scroll-position@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: e5b5d7bf7b283a1ba548b5d0887ded491a52aadb2619584132ffb53f58820e4b9d713b4e468724c098aeeb1735ee48b3ba3fc8fc6a58efe576202d7a7a4c364d
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-theme@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-theme@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 32e92e16e7809e857e9daad15c4e94750aa0ab5f37cfda5388af778c0cbd4b2fd8940af82f6f0735645150ea147a8df2fdb0dba291a36d88b8f54f57749b0e03
-  languageName: node
-  linkType: hard
-
-"@nextui-org/use-update-effect@npm:2.1.1":
-  version: 2.1.1
-  resolution: "@nextui-org/use-update-effect@npm:2.1.1"
-  peerDependencies:
-    react: ">=18 || >=19.0.0-rc.0"
-  checksum: 815b368df1f2ea7a4913b4e45fc11f5f34e3d05a7d49b71367967d29fbfaf4ef090d23492c5b92f7115da1432769a5d03b11924a801c51e26d5b819431c5dceb
-  languageName: node
-  linkType: hard
-
-"@nextui-org/user@npm:2.2.4":
-  version: 2.2.4
-  resolution: "@nextui-org/user@npm:2.2.4"
-  dependencies:
-    "@nextui-org/avatar": 2.2.4
-    "@nextui-org/react-utils": 2.1.1
-    "@nextui-org/shared-utils": 2.1.1
-    "@react-aria/focus": 3.19.0
-    "@react-aria/utils": 3.26.0
-  peerDependencies:
-    "@nextui-org/system": ">=2.4.0"
-    "@nextui-org/theme": ">=2.4.0"
-    react: ">=18 || >=19.0.0-rc.0"
-    react-dom: ">=18 || >=19.0.0-rc.0"
-  checksum: 14bba79d458b389730feabf25eaedb44da6aec939f1533c0a45038846186313239bc647949ef0f47db1bde5e07ba4a4d58f5b51491e24a284bf4de6f1c4f3f18
   languageName: node
   linkType: hard
 
@@ -3497,22 +3490,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/react-virtual@npm:3.10.9":
-  version: 3.10.9
-  resolution: "@tanstack/react-virtual@npm:3.10.9"
+"@tanstack/react-virtual@npm:3.11.2":
+  version: 3.11.2
+  resolution: "@tanstack/react-virtual@npm:3.11.2"
   dependencies:
-    "@tanstack/virtual-core": 3.10.9
+    "@tanstack/virtual-core": 3.11.2
   peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0
-    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0
-  checksum: a6c90118d0b084aedf0a2b02bc718df5cc1e594fb60d1dededf8a393d3e519e574e2ba67bb7adcaf8b4d6b206f6a10b37166f006bc7e50ad566475323d545b8c
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: a1136da0ec4c2ecbd4f996d8b84f228f0b8d851b15806e01049a160ad1d9b2eef0e0a491035fe017c6f84a0e125334f69ea23b32c180df23614ea4a8eeb7490c
   languageName: node
   linkType: hard
 
-"@tanstack/virtual-core@npm:3.10.9":
-  version: 3.10.9
-  resolution: "@tanstack/virtual-core@npm:3.10.9"
-  checksum: df1c673040e3700ba12774ef1fec775f84342e80fb5f1586096a1ed347ee9d35b6db6829e665fed86fa3f08e86235a68bbd331fd5aedec4314c2a565384199ba
+"@tanstack/virtual-core@npm:3.11.2":
+  version: 3.11.2
+  resolution: "@tanstack/virtual-core@npm:3.11.2"
+  checksum: b5c91662461e3edd1cba0efbaa89e1d061c8bb605bb78d1e87e2a687335c740a731c96a81798b05491df4882ff2fbd27b312f5e7440e4f9d553a81fb2283156a
   languageName: node
   linkType: hard
 
@@ -4150,9 +4143,9 @@ __metadata:
   resolution: "backoffice@workspace:."
   dependencies:
     "@heroicons/react": ^2.2.0
-    "@nextui-org/react": ^2.6.8
-    "@nextui-org/use-infinite-scroll": ^2.2.2
-    "@nextui-org/use-theme": ^2.1.1
+    "@heroui/react": ^2.6.14
+    "@heroui/use-infinite-scroll": ^2.2.3
+    "@heroui/use-theme": ^2.1.2
     "@testing-library/jest-dom": ^6.6.3
     "@testing-library/react": ^14.3.1
     "@types/node": ^20.17.9
