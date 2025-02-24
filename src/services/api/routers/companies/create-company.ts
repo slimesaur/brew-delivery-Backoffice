@@ -1,0 +1,45 @@
+import { z } from 'zod'
+import { right } from 'utils/either'
+
+import { Api } from 'services/api/api'
+import { Company } from 'dtos'
+
+export const createCompanySchema = z.object({
+  name: z.string(),
+  cnpj: z.string(),
+  phone: z.string(),
+  email: z.string().email(),
+  address: z.string(),
+  address_number: z.string(),
+  neighborhood: z.string(),
+  city: z.string(),
+  state: z.string(),
+  country: z.string(),
+  postal_code: z.string(),
+  latitude: z.number(),
+  longitude: z.number(),
+  tax: z.number(),
+  foody_token: z.string().optional()
+})
+
+type CreateCompanyResponse = Company
+
+type RequestType = Api<CreateCompanySchema, CreateCompanyResponse>['request']
+
+export type CreateCompanySchema = z.infer<typeof createCompanySchema>
+
+export class CreateCompany extends Api<
+  CreateCompanySchema,
+  CreateCompanyResponse
+> {
+  protected schema = createCompanySchema
+
+  protected request: RequestType = async (parsed) => {
+    const { data } = await this.api.post<CreateCompanyResponse>(
+      '/companies',
+      parsed
+    )
+
+    return right(data)
+  }
+}

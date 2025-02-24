@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { Form } from '@heroui/react'
 
-import { ArrowRightIcon } from '@heroicons/react/20/solid'
+import { ArrowRightIcon } from '@heroicons/react/24/solid'
 
 import { Input, InputOtp, Button } from 'components'
 

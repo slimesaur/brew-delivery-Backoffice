@@ -1,5 +1,3 @@
-import { Amount } from 'utils/amount'
-
 export interface Company {
   id: string
   name: string
@@ -15,7 +13,7 @@ export interface Company {
   postal_code: string
   latitude: number
   longitude: number
-  tax: Amount
+  tax: number
   is_open?: boolean
   created_at: Date
   updated_at?: Date | null

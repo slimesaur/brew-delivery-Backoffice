@@ -10,8 +10,7 @@ import {
 import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 import { toast } from 'react-toastify'
 
-import { ChevronDownIcon } from '@heroicons/react/24/outline'
-import { TrashIcon } from '@heroicons/react/24/outline'
+import { ChevronDownIcon, TrashIcon } from '@heroicons/react/24/solid'
 
 import { useAuth } from 'context/auth'
 import { useData } from 'context/data'

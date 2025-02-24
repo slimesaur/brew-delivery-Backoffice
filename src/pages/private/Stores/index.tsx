@@ -1,9 +1,16 @@
-import { Chip } from '@heroui/react'
-import { Table, Column, FormatRow } from 'components/Table'
+import { useCallback, useMemo, useState } from 'react'
+import { Chip, useDisclosure } from '@heroui/react'
+import { toast } from 'react-toastify'
+
 import { Company } from 'dtos'
+
+import { Table, Column, FormatRow } from 'components/Table'
+import { ModalDelete } from 'components/Modal'
 import { useServiceList } from 'hooks'
-import { useCallback, useMemo } from 'react'
-import { GetCompanies } from 'services/api'
+
+import { GetCompanies, ToggleCompany } from 'services/api'
+
+import { StoreForm } from './StoreForm'
 
 export const columns: Column<keyof Company>[] = [
   { name: 'UID', uid: 'id' },
@@ -33,10 +40,32 @@ export const columns: Column<keyof Company>[] = [
 ]
 
 export function Stores() {
-  const { data, hasMore, total, loading, onLoadMore, updateParams } =
-    useServiceList({
-      klass: GetCompanies
-    })
+  const {
+    data,
+    updateItem,
+    hasMore,
+    total,
+    loading,
+    onLoadMore,
+    updateParams
+  } = useServiceList({
+    klass: GetCompanies
+  })
+
+  const [modal, setModal] = useState<'edit' | 'delete'>('edit')
+  const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure()
+
+  const [item, setItem] = useState<{
+    item: Company | undefined
+    previous: number
+    next: number
+    total: number
+  }>({
+    item: undefined,
+    previous: 0,
+    next: 0,
+    total: data.length
+  })
 
   const onSearchChange = useCallback(
     (text?: string) => {
@@ -48,11 +77,72 @@ export function Stores() {
     [updateParams]
   )
 
-  const onHandle = useCallback((action: 'edit' | 'view' | 'delete') => {
-    return (item: Company) => {
-      console.log(action, item)
+  const onDelete = useCallback(async () => {
+    if (!item.item) return
+
+    const id = toast.loading('Atualizando empresa...')
+
+    const service = new ToggleCompany({
+      company_id: item.item.id
+    })
+
+    const result = await service.execute()
+
+    toast.dismiss(id)
+
+    if (result.isRight()) {
+      updateItem(result.value, item.next - 1)
+      toast.success('Empresa atualizada com sucesso!')
+      onClose()
+    } else if (result.isLeft()) {
+      const [message, ...infos] = result.value.toFormattedToast()
+
+      toast.error(message, {
+        data: result.value,
+        onClick: () => {
+          navigator.clipboard.writeText(result.value.toFormattedJSON())
+          toast.info('Erro copiado para a área de transferência')
+        }
+      })
+
+      infos.forEach((info) => {
+        toast.error(info)
+      })
     }
-  }, [])
+  }, [item.item, item.next, onClose, updateItem])
+
+  const onHandle = useCallback(
+    (action: 'edit' | 'view' | 'delete') => {
+      return (item: Company) => {
+        const index = data.findIndex((c) => c.id === item.id)
+        setItem({
+          item,
+          previous: index - 1,
+          next: index + 1,
+          total: data.length
+        })
+        setModal(action === 'delete' ? 'delete' : 'edit')
+        onOpen()
+      }
+    },
+    [data, onOpen]
+  )
+
+  const handleNew = () => {
+    setItem({ item: undefined, total: 0, next: 0, previous: 0 })
+    onOpen()
+  }
+
+  const onSubmit = useCallback(
+    (company?: Company) => {
+      if (company) {
+        console.log(company, item.item ? item.next - 1 : -1)
+        updateItem(company, item.item ? item.next - 1 : -1)
+      }
+      onClose()
+    },
+    [item.item, item.next, onClose, updateItem]
+  )
 
   const format = useMemo<FormatRow<Company>>(() => {
     return {
@@ -69,32 +159,82 @@ export function Stores() {
     }
   }, [])
 
+  const { hasNext, hasPrevious, onNext, onPrevious } = useMemo(() => {
+    const hasNext = item.next < item.total
+    const hasPrevious = item.previous >= 0
+
+    const onNext = () => {
+      setItem((prev) => ({
+        ...prev,
+        item: data[prev.next],
+        next: prev.next + 1,
+        previous: prev.previous + 1
+      }))
+    }
+
+    const onPrevious = () => {
+      setItem((prev) => ({
+        ...prev,
+        item: data[prev.previous],
+        next: prev.next - 1,
+        previous: prev.previous - 1
+      }))
+    }
+
+    return { hasNext, hasPrevious, onNext, onPrevious }
+  }, [item, data])
+
   return (
-    <Table
-      items={data}
-      columns={columns}
-      format={format}
-      initialColumns={[
-        'name',
-        'cnpj',
-        'phone',
-        'address',
-        'address_number',
-        'is_open',
-        'actions'
-      ]}
-      initialSort={{ column: 'id', direction: 'descending' }}
-      onLoadMore={onLoadMore}
-      hasMore={hasMore}
-      total={total}
-      onSearchChange={onSearchChange}
-      searchPlaceholder="Pesquise pelo nome ou cnpj"
-      ariaLabel="Listagem de empresas"
-      emptyContent="Empresa não localziada pelo nome ou CNPJ"
-      isLoading={loading}
-      onDelete={onHandle('delete')}
-      onEdit={onHandle('edit')}
-      onView={onHandle('view')}
-    />
+    <>
+      {isOpen && modal === 'delete' && (
+        <ModalDelete
+          isOpen
+          onConfirm={onDelete}
+          onOpenChange={onOpenChange}
+          onClose={onClose}
+          status={item.item?.deleted_at ? 'active' : 'inactive'}
+          name={item.item?.name || ''}
+        />
+      )}
+
+      {isOpen && modal === 'edit' && (
+        <StoreForm
+          isOpen
+          company={item.item}
+          onOpenChange={onOpenChange}
+          onClose={onSubmit}
+          hasNext={hasNext}
+          hasPrevious={hasPrevious}
+          onNext={onNext}
+          onPrevious={onPrevious}
+        />
+      )}
+      <Table
+        items={data}
+        columns={columns}
+        format={format}
+        initialColumns={[
+          'name',
+          'cnpj',
+          'phone',
+          'address',
+          'address_number',
+          'is_open',
+          'actions'
+        ]}
+        initialSort={{ column: 'id', direction: 'descending' }}
+        onLoadMore={onLoadMore}
+        hasMore={hasMore}
+        total={total}
+        onSearchChange={onSearchChange}
+        searchPlaceholder="Pesquise pelo nome ou cnpj"
+        ariaLabel="Listagem de empresas"
+        emptyContent="Empresa não localziada pelo nome ou CNPJ"
+        isLoading={loading}
+        onNew={handleNew}
+        onDelete={onHandle('delete')}
+        onEdit={onHandle('edit')}
+      />
+    </>
   )
 }

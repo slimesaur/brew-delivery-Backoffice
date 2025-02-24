@@ -1,26 +1,33 @@
 import { useState, useCallback, FormEvent, ChangeEvent, useRef } from 'react'
-import { ZodError, ZodObject, ZodRawShape } from 'zod'
+import { z, ZodError, ZodObject, ZodRawShape } from 'zod'
 
 interface FormState<T> {
   values: T
   errors: Partial<Record<keyof T, string>>
 }
 
-interface UseFormOptions<T> {
-  initialValues: T
-  schema: ZodObject<ZodRawShape>
+interface UseFormOptions<
+  ISchema extends ZodObject<ZodRawShape>,
+  Values extends Record<keyof z.infer<ISchema>, any>
+> {
+  initialValues: Partial<Values>
+  schema: ISchema
 }
 
-export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
-  const [formState, setFormState] = useState<FormState<T>>({
-    values: initialValues,
+export function useForm<
+  ISchema extends ZodObject<ZodRawShape>,
+  Values extends Record<keyof z.infer<ISchema>, any>,
+  Parsed extends z.infer<ISchema>
+>({ initialValues = {}, schema }: UseFormOptions<ISchema, Values>) {
+  const [formState, setFormState] = useState<FormState<Values>>({
+    values: initialValues as Values,
     errors: {}
   })
 
-  const valuesRef = useRef<T>(initialValues)
+  const valuesRef = useRef<Values>(initialValues as Values)
 
   const onChange = useCallback(
-    (field: keyof T) => (event: ChangeEvent<HTMLInputElement>) => {
+    (field: keyof Values) => (event: ChangeEvent<HTMLInputElement>) => {
       const value = event.target.value
 
       let fieldError: string | undefined
@@ -33,7 +40,7 @@ export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
           fieldError = error.errors[0]?.message
         }
       }
-      valuesRef.current[field] = value as T[keyof T]
+      valuesRef.current[field] = value as Values[keyof Values]
 
       setFormState((prevState) => {
         const updatedValues = {
@@ -56,14 +63,14 @@ export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
   )
 
   const handleSubmit = useCallback(
-    (onSubmit: (values: T) => void | Promise<void>) =>
-      (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault()
+    (onSubmit: (values: Parsed) => void | Promise<void>) =>
+      (event?: FormEvent<HTMLFormElement>) => {
+        if (event?.preventDefault) event.preventDefault()
 
         const data = valuesRef.current
 
         try {
-          const parsedValues = schema.parse(data) as T
+          const parsedValues = schema.parse(data) as Parsed
 
           setFormState({ values: data, errors: {} })
 
@@ -73,7 +80,7 @@ export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
             const fieldErrors = error.errors.reduce(
               (acc, curr) => ({
                 ...acc,
-                [curr.path[0] as keyof T]: curr.message
+                [curr.path[0] as keyof Values]: curr.message
               }),
               {}
             )
@@ -94,16 +101,24 @@ export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
     }))
   }, [])
 
-  const reset = useCallback(() => {
-    setFormState({
-      values: initialValues,
-      errors: {}
-    })
-    valuesRef.current = initialValues
-  }, [initialValues])
+  const reset = useCallback(
+    (customValues?: Partial<Values>) => {
+      setFormState({
+        values: { ...(customValues || initialValues) } as Values,
+        errors: {}
+      })
+      valuesRef.current = initialValues as Values
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  )
 
   const setValue = useCallback(
-    (field: keyof T, value: T[keyof T], ignoreError?: boolean) => {
+    (
+      field: keyof Values,
+      value: Values[keyof Values],
+      ignoreError?: boolean
+    ) => {
       let fieldError: string | undefined
 
       if (!ignoreError) {
@@ -132,7 +147,7 @@ export function useForm<T>({ initialValues, schema }: UseFormOptions<T>) {
     [schema.shape]
   )
 
-  const setError = useCallback((field: keyof T, error: string) => {
+  const setError = useCallback((field: keyof Values, error: string) => {
     setFormState((prevState) => ({
       ...prevState,
       errors: {

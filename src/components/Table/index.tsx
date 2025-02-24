@@ -52,6 +52,7 @@ export interface Column<T> {
 
 type Row = Record<string, any> & {
   id: string
+  deleted_at?: unknown
 }
 
 export type FormatRow<Data> = {
@@ -77,6 +78,7 @@ interface TableProps<
   searchPlaceholder?: string
   ariaLabel?: string
   emptyContent?: string
+  onNew?: () => void
   onEdit?: (item: Data) => void
   onDelete?: (item: Data) => void
   onView?: (item: Data) => void
@@ -99,6 +101,7 @@ export function Table<
   searchPlaceholder = 'Pesquise pelo nome',
   ariaLabel = 'Listagem de dados',
   emptyContent = 'Dado não encontrado',
+  onNew,
   onDelete,
   onEdit,
   onView
@@ -268,6 +271,7 @@ export function Table<
               variant="ghost"
               color="primary"
               endContent={<PlusIcon className="size-4" />}
+              onPress={onNew}
             >
               Novo
             </Button>
@@ -280,7 +284,7 @@ export function Table<
         </div>
       </div>
     )
-  }, [searchPlaceholder, filterValue, columns, visibleColumns, total])
+  }, [searchPlaceholder, filterValue, columns, visibleColumns, onNew, total])
 
   return (
     <TableLib
@@ -325,7 +329,11 @@ export function Table<
         {(item) => (
           <TableRow key={item.id}>
             {(columnKey) => (
-              <TableCell className="text-nowrap">
+              <TableCell
+                className={`text-nowrap rounded-md ${
+                  item.deleted_at && 'bg-danger-50'
+                }`}
+              >
                 {renderCell(item, columnKey)}
               </TableCell>
             )}

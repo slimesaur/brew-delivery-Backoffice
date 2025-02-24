@@ -4,7 +4,7 @@ import { right } from 'utils/either'
 
 import { Token } from 'dtos'
 
-import { Api } from '../api'
+import { Api } from 'services/api/api'
 
 export const signInPasswordSchema = z.object({
   email: z.string().email(),

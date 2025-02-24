@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 import { right } from 'utils/either'
 
-import { Api } from '../api'
+import { Api } from 'services/api/api'
 
 export const signInRequestCodeSchema = z.object({
   email: z.string().email(),

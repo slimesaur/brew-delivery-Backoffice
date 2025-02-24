@@ -1,6 +1,6 @@
 import { right } from 'utils/either'
 
-import { Api } from '../api'
+import { Api } from 'services/api/api'
 
 type RequestType = Api<null, null>['request']
 

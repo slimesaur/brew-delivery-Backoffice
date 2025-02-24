@@ -109,6 +109,28 @@ export function useServiceList<Item, Filter extends FilterExtends | undefined>({
     []
   )
 
+  const updateItem = useCallback((item: Item, indexToUpdate?: number) => {
+    setData((prev) => {
+      let index = indexToUpdate
+
+      if (index !== undefined) {
+        index = prev.findIndex((element) => isEqual(item, element, 'id'))
+      }
+
+      const copy = [...prev]
+
+      if (typeof index === 'number') {
+        if (index >= 0) copy[index] = item
+
+        if (index === -1) {
+          copy.push(item)
+        }
+      }
+
+      return copy
+    })
+  }, [])
+
   return {
     data,
     error,
@@ -116,6 +138,7 @@ export function useServiceList<Item, Filter extends FilterExtends | undefined>({
     loading,
     totalPages,
     onLoadMore,
+    updateItem,
     params: pagination,
     updateParams: updateParams,
     hasMore: pagination?.page + 1 < totalPages

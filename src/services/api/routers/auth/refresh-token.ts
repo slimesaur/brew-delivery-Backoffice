@@ -2,7 +2,7 @@ import { Token } from 'dtos'
 
 import { left, right } from 'utils/either'
 
-import { Api } from '../api'
+import { Api } from 'services/api/api'
 import { TokenExpiredError } from 'errors/apis'
 
 type RequestType = Api<undefined, Token>['request']

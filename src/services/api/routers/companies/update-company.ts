@@ -1,0 +1,46 @@
+import { z } from 'zod'
+import { right } from 'utils/either'
+
+import { Api } from 'services/api/api'
+import { Company } from 'dtos'
+
+export const updateCompanySchema = z.object({
+  id: z.string(),
+  name: z.string().optional(),
+  cnpj: z.string().optional(),
+  phone: z.string().optional(),
+  email: z.string().optional(),
+  address: z.string().optional(),
+  address_number: z.string(),
+  neighborhood: z.string(),
+  city: z.string().optional(),
+  state: z.string().optional(),
+  country: z.string().optional(),
+  postal_code: z.string().optional(),
+  latitude: z.number().optional(),
+  longitude: z.number().optional(),
+  tax: z.number().optional(),
+  foody_token: z.string().optional()
+})
+
+type UpdateCompanyResponse = Company
+
+type RequestType = Api<UpdateCompanySchema, UpdateCompanyResponse>['request']
+
+export type UpdateCompanySchema = z.infer<typeof updateCompanySchema>
+
+export class UpdateCompany extends Api<
+  UpdateCompanySchema,
+  UpdateCompanyResponse
+> {
+  protected schema = updateCompanySchema
+
+  protected request: RequestType = async ({ id, ...parsed }) => {
+    const { data } = await this.api.patch<UpdateCompanyResponse>(
+      '/companies/' + id,
+      parsed
+    )
+
+    return right(data)
+  }
+}

@@ -5,7 +5,7 @@ import {
   Pagination,
   PaginationParams,
   paginationParamsSchema
-} from '../pagination'
+} from 'services/api/pagination'
 
 export const getCompaniesSchema = paginationParamsSchema.extend({
   filter: z

@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { Form } from '@heroui/react'
 
-import { ArrowRightIcon } from '@heroicons/react/20/solid'
+import { ArrowRightIcon } from '@heroicons/react/24/solid'
 
 import { Button, Input, Select } from 'components'
 
@@ -15,14 +15,10 @@ import {
 } from 'services/api'
 
 export function SignInRequestCode() {
-  const { errors, handleSubmit, onChange, setValue, values } =
-    useForm<SignInRequestCodeSchema>({
-      schema: signInRequestCodeSchema,
-      initialValues: {
-        mode: '' as SignInRequestCodeSchema['mode'],
-        email: ''
-      }
-    })
+  const { errors, handleSubmit, onChange, setValue, values } = useForm({
+    schema: signInRequestCodeSchema,
+    initialValues: {}
+  })
 
   const navigate = useNavigate()
 

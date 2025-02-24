@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { right } from 'utils/either'
 
-import { Api } from '../api'
+import { Api } from 'services/api/api'
 import { User } from 'dtos'
 
 export const createAccountSchema = z.object({

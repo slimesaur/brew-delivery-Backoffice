@@ -1,3 +1,5 @@
 export * from './Buttons'
 export * from './Inputs'
+export * from './Drawer'
+export * from './Table'
 export * from './Layout'
