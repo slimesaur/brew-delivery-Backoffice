@@ -5,7 +5,7 @@ import { Api } from 'services/api/api'
 import { Company } from 'dtos'
 
 export const updateCompanySchema = z.object({
-  id: z.string(),
+  id: z.string().optional(),
   name: z.string().optional(),
   cnpj: z.string().optional(),
   phone: z.string().optional(),

@@ -35,6 +35,7 @@ export function UserProfile() {
         aria-label="Ações do usuário"
         variant="flat"
         onAction={onAction}
+        disabledKeys={[!user?.company_id ? 'settings' : '']}
       >
         <DropdownSection showDivider aria-label="Profile & Actions">
           <DropdownItem key="dashboard" href="/administrar">

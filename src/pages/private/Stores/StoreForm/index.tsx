@@ -1,9 +1,11 @@
+import { useCallback, useEffect } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@heroui/react'
+import { ArrowPathIcon } from '@heroicons/react/16/solid'
 
 import { Company } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Button, Drawer, Input } from 'components'
 
 import { useForm } from 'hooks'
 
@@ -13,7 +15,7 @@ import {
   CreateCompanySchema,
   UpdateCompany
 } from 'services/api'
-import { useEffect } from 'react'
+import { fetchPostalCode } from 'utils'
 
 interface Props {
   company?: Company
@@ -36,7 +38,7 @@ export function StoreForm({
   onNext,
   onPrevious
 }: Props) {
-  const { errors, handleSubmit, onChange, values, reset } = useForm({
+  const { errors, handleSubmit, onChange, values, reset, setValue } = useForm({
     schema: createCompanySchema,
     initialValues: {
       ...(company || {})
@@ -82,6 +84,19 @@ export function StoreForm({
       })
     }
   }
+
+  const loadPostalCode = useCallback(async () => {
+    const result = await fetchPostalCode(values.postal_code)
+
+    if (result) {
+      setValue('address', result.address)
+      setValue('neighborhood', result.neighborhood)
+      setValue('city', result.city)
+      setValue('state', result.state)
+      setValue('country', result.country)
+    }
+  }, [setValue, values.postal_code])
+
   useEffect(() => {
     reset(company || {})
   }, [company, reset])
@@ -103,141 +118,178 @@ export function StoreForm({
         validationErrors={errors}
         onSubmit={handleSubmit(onSubmit)}
       >
-        <Input
-          isRequired
-          name="name"
-          label="nome"
-          value={values?.name}
-          onChange={onChange('name')}
-          description="informe o nome"
-        />
+        <p className="flex self-start">Dados gerais</p>
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            isRequired
+            name="name"
+            label="nome"
+            value={values?.name}
+            onChange={onChange('name')}
+            description="informe o nome"
+            className="mr-5"
+          />
 
-        <Input
-          isRequired
-          name="cnpj"
-          label="CNPJ"
-          value={values?.cnpj}
-          onChange={onChange('cnpj')}
-          description="informe um CNPJ válido"
-        />
+          <Input
+            isRequired
+            name="cnpj"
+            label="CNPJ"
+            value={values?.cnpj}
+            onChange={onChange('cnpj')}
+            description="informe um CNPJ válido"
+          />
+        </div>
 
-        <Input
-          isRequired
-          name="phone"
-          label="telefone"
-          value={values?.phone}
-          onChange={onChange('phone')}
-          description="informe um telefone válido"
-        />
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            isRequired
+            name="phone"
+            label="telefone"
+            value={values?.phone}
+            onChange={onChange('phone')}
+            description="informe um telefone válido"
+            className="mr-5"
+          />
 
-        <Input
-          isRequired
-          name="email"
-          label="email"
-          value={values?.email}
-          onChange={onChange('email')}
-          description="informe um e-mail válido"
-        />
+          <Input
+            isRequired
+            name="email"
+            label="email"
+            value={values?.email}
+            onChange={onChange('email')}
+            description="informe um e-mail válido"
+          />
+        </div>
 
-        <Input
-          isRequired
-          name="address"
-          label="endereço"
-          value={values?.address}
-          onChange={onChange('address')}
-          description="informe um endereço"
-        />
+        <p className="flex self-start">Endereço</p>
+        <div className="flex w-full flex-row justify-between">
+          <div className="flex w-full flex-row">
+            <Input
+              isRequired
+              name="postal_code"
+              label="cep"
+              value={values?.postal_code}
+              onChange={onChange('postal_code')}
+              description="informe o CEP"
+            />
+            <Button
+              isIconOnly
+              onPress={loadPostalCode}
+              variant="light"
+              aria-label="Carregar CEP"
+              className="mx-2 mt-1"
+            >
+              <ArrowPathIcon className="size-4" />
+            </Button>
+          </div>
+          <Input
+            isRequired
+            name="address"
+            label="endereço"
+            value={values?.address}
+            onChange={onChange('address')}
+            description="informe um endereço"
+            className="mx-5"
+          />
 
-        <Input
-          isRequired
-          name="address_number"
-          label="número"
-          value={values?.address_number}
-          onChange={onChange('address_number')}
-          description="informe o número do endereço"
-        />
+          <Input
+            isRequired
+            name="address_number"
+            label="número"
+            value={values?.address_number}
+            onChange={onChange('address_number')}
+            description="informe o número do endereço"
+          />
+        </div>
 
-        <Input
-          isRequired
-          name="neighborhood"
-          label="bairro"
-          value={values?.neighborhood}
-          onChange={onChange('neighborhood')}
-          description="informe o bairro"
-        />
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            isRequired
+            name="neighborhood"
+            label="bairro"
+            value={values?.neighborhood}
+            onChange={onChange('neighborhood')}
+            description="informe o bairro"
+            className="mr-5"
+          />
 
-        <Input
-          isRequired
-          name="city"
-          label="cidade"
-          value={values?.city}
-          onChange={onChange('city')}
-          description="informe a cidade"
-        />
+          <Input
+            isRequired
+            name="city"
+            label="cidade"
+            value={values?.city}
+            onChange={onChange('city')}
+            description="informe a cidade"
+          />
+        </div>
 
-        <Input
-          isRequired
-          name="state"
-          label="estado (sigla)"
-          value={values?.state}
-          onChange={onChange('state')}
-          description="informe o estado"
-        />
+        <div className="flex w-full justify-between">
+          <Input
+            isRequired
+            name="state"
+            label="estado (sigla)"
+            value={values?.state}
+            onChange={onChange('state')}
+            description="informe o estado"
+            className="mr-5"
+          />
 
-        <Input
-          isRequired
-          name="country"
-          label="país (sigla)"
-          value={values?.country}
-          onChange={onChange('country')}
-          description="informe o páis"
-        />
+          <Input
+            isRequired
+            name="country"
+            label="país (sigla)"
+            value={values?.country}
+            onChange={onChange('country')}
+            description="informe o páis"
+          />
+        </div>
 
-        <Input
-          isRequired
-          name="postal_code"
-          label="cep"
-          value={values?.postal_code}
-          onChange={onChange('postal_code')}
-          description="informe o CEP"
-        />
+        <div className="flex w-full justify-between">
+          <Input
+            isRequired
+            type="number"
+            name="latitude"
+            label="latitude"
+            value={String(values?.latitude)}
+            onChange={onChange('latitude')}
+            description="informe a latitude"
+            className="mr-5"
+          />
 
-        <Input
-          isRequired
-          type="number"
-          name="latitude"
-          label="latitude"
-          value={String(values?.latitude)}
-          onChange={onChange('latitude')}
-          description="informe a latitude"
-        />
+          <Input
+            isRequired
+            type="number"
+            name="longitude"
+            label="longitude"
+            value={String(values?.longitude)}
+            onChange={onChange('longitude')}
+            description="informe a longitude"
+          />
+        </div>
 
-        <Input
-          isRequired
-          type="number"
-          name="longitude"
-          label="longitude"
-          value={String(values?.longitude)}
-          onChange={onChange('longitude')}
-          description="informe a longitude"
-        />
+        <p className="flex self-start">Informações do sistema</p>
 
-        <Input
-          name="tax"
-          label="tax"
-          type="number"
-          value={String(values?.tax)}
-          onChange={onChange('tax')}
-          description="informe a taxa do sistema"
-        />
+        <div className="flex w-full justify-between">
+          <Input
+            name="tax"
+            label="taxa (%)"
+            type="number"
+            value={String(values?.tax)}
+            onChange={onChange('tax')}
+            description="informe a taxa do sistema"
+          />
+        </div>
 
-        <Input
-          name="foody_token"
-          label="foody token"
-          value={values?.foody_token}
-          onChange={onChange('foody_token')}
-          description="informe o foody token"
-        />
+        <p className="flex self-start">Integrações</p>
+        <div className="flex w-full justify-between">
+          <Input
+            name="foody_token"
+            label="foody token"
+            value={values?.foody_token}
+            onChange={onChange('foody_token')}
+            description="informe o foody token"
+          />
+        </div>
       </Form>
     </Drawer>
   )
