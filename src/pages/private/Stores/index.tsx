@@ -12,7 +12,7 @@ import { GetCompanies, ToggleCompany } from 'services/api'
 
 import { StoreForm } from './StoreForm'
 
-export const columns: Column<keyof Company>[] = [
+const columns: Column<keyof Company>[] = [
   { name: 'UID', uid: 'id' },
   { name: 'nome', uid: 'name' },
   { name: 'CNPJ', uid: 'cnpj' },
@@ -136,7 +136,6 @@ export function Stores() {
   const onSubmit = useCallback(
     (company?: Company) => {
       if (company) {
-        console.log(company, item.item ? item.next - 1 : -1)
         updateItem(company, item.item ? item.next - 1 : -1)
       }
       onClose()

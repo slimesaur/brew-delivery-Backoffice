@@ -16,7 +16,7 @@ export interface Company {
   tax: number
   is_open?: boolean
   created_at: Date
-  updated_at?: Date | null
+  updated_at: Date
   deleted_at?: Date | null
   foody_token?: string
   foody_webhook?: string

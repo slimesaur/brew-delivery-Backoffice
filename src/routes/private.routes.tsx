@@ -9,6 +9,7 @@ import {
   Orders,
   Products,
   Stores,
+  Freights,
   Settings
 } from 'pages/private'
 
@@ -63,7 +64,7 @@ export const groupLinks: GroupLink[] = [
         element: Customers,
         need_admin: true
       },
-      { name: 'FRETES', path: '/fretes', element: Stores, need_admin: true },
+      { name: 'FRETES', path: '/fretes', element: Freights, need_admin: true },
       { name: 'LOJAS', path: '/lojas', element: Stores, need_admin: true },
       {
         name: 'CONFIGURAÇÕES',

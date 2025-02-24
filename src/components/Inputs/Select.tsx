@@ -12,7 +12,7 @@ interface Option {
 }
 
 interface Props extends Omit<AutocompleteProps, 'children' | 'defaultItems'> {
-  options: Option[]
+  options?: Option[]
   defaultItems?: Option[] | undefined
 }
 
