@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { useDisclosure } from '@heroui/react'
+import { Chip, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Freight } from 'dtos'
@@ -19,7 +19,7 @@ const columns: Column<keyof Freight>[] = [
   { name: 'valor base', uid: 'base_value' },
   { name: 'distância máxima (km)', uid: 'max_distance' },
   { name: 'valor por km', uid: 'per_km_value' },
-  { name: 'outros valores', uid: 'other_values' },
+  { name: 'outros valores (km: preço)', uid: 'other_values' },
   { name: 'criado em', uid: 'created_at' },
   { name: 'atualizado em', uid: 'updated_at' },
   { name: 'ações', uid: 'actions' }
@@ -131,7 +131,30 @@ export function Freights() {
 
   const format = useMemo<FormatRow<Freight>>(() => {
     return {
-      company_name: (value) => (value ? value : 'Global')
+      company_name: (value) => (value ? value : 'Global'),
+      other_values: (values) => {
+        if (!values) return ''
+
+        const parsed = Object.entries(values).map(
+          ([km, value]) => `${km}: R$ ${value}`
+        )
+
+        return (
+          <>
+            {parsed.map((value, index) => (
+              <Chip
+                key={`${value}_${index}`}
+                className="capitalize"
+                size="sm"
+                variant="flat"
+                color="success"
+              >
+                {value}
+              </Chip>
+            ))}
+          </>
+        )
+      }
     }
   }, [])
 
@@ -193,6 +216,7 @@ export function Freights() {
           'base_value',
           'max_distance',
           'per_km_value',
+          'other_values',
           'updated_at',
           'actions'
         ]}

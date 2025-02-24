@@ -5,7 +5,7 @@ import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 import { Freight } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Drawer, Input, Button } from 'components'
 
 import {
   useDebounce,
@@ -45,6 +45,10 @@ export function FreightForm({
 }: Props) {
   const [text, setText] = useState('')
 
+  const [otherValues, setOtherValues] = useState<
+    { km: number; value: number }[]
+  >([])
+
   const { data, hasMore, loading, onLoadMore, updateParams } = useServiceList({
     klass: GetCompanies
   })
@@ -64,20 +68,69 @@ export function FreightForm({
     }
   })
 
+  useEffect(() => {
+    reset(freight || {})
+    setOtherValues(
+      freight?.other_values
+        ? Object.entries(freight.other_values).map(([km, value]) => ({
+            km: Number(km),
+            value: Number(value)
+          }))
+        : []
+    )
+  }, [freight, reset])
+
+  useEffectIgnoreFirst(() => {
+    updateParams((prev) => ({
+      ...prev,
+      filter: { cnpj: textDebounce, name: textDebounce }
+    }))
+  }, [textDebounce])
+
+  const addOtherValue = () => {
+    setOtherValues([...otherValues, { km: 0, value: 0 }])
+  }
+
+  const updateOtherValue = (
+    index: number,
+    field: 'km' | 'value',
+    newValue: number
+  ) => {
+    const updatedValues = otherValues.map((item, i) =>
+      i === index ? { ...item, [field]: newValue } : item
+    )
+    setOtherValues(updatedValues)
+  }
+
+  const removeOtherValue = (index: number) => {
+    setOtherValues(otherValues.filter((_, i) => i !== index))
+  }
+
   const onSubmit = async (data: CreateFreightSchema) => {
     const id = toast.loading('Atualizando empresa...')
 
     let result
 
+    const formattedOtherValues = otherValues.reduce(
+      (acc, { km, value }) => {
+        if (km > 0 && value > 0) acc[km] = value
+
+        return acc
+      },
+      {} as Record<number, number>
+    )
+
+    const payload = { ...data, other_values: formattedOtherValues }
+
     if (freight) {
       const service = new UpdateFreight({
         id: freight.id,
-        ...data
+        ...payload
       })
 
       result = await service.execute()
     } else {
-      const service = new CreateFreight(data)
+      const service = new CreateFreight(payload)
 
       result = await service.execute()
     }
@@ -103,17 +156,6 @@ export function FreightForm({
       })
     }
   }
-
-  useEffect(() => {
-    reset(freight || {})
-  }, [freight, reset])
-
-  useEffectIgnoreFirst(() => {
-    updateParams((prev) => ({
-      ...prev,
-      filter: { cnpj: textDebounce, name: textDebounce }
-    }))
-  }, [textDebounce])
 
   return (
     <Drawer
@@ -178,6 +220,7 @@ export function FreightForm({
             value={String(values?.per_km_value || 0)}
             onChange={onChange('per_km_value')}
             description="informa o preço por KM de taxa de entrega"
+            className="mx-5"
           />
 
           <Input
@@ -187,11 +230,45 @@ export function FreightForm({
             value={String(values?.max_distance || 0)}
             onChange={onChange('max_distance')}
             description="informe até quantos KM aceita entregas"
-            className="mr-5"
           />
         </div>
 
         <p className="flex self-start">Customizado</p>
+
+        {otherValues.map((item, index) => (
+          <div key={index} className="flex w-full flex-row justify-between">
+            <Input
+              label="KM"
+              type="number"
+              value={String(item.km)}
+              onChange={(e) =>
+                updateOtherValue(index, 'km', Number(e.target.value))
+              }
+              className="mr-5"
+            />
+            <Input
+              label="Valor"
+              type="number"
+              value={String(item.value)}
+              onChange={(e) =>
+                updateOtherValue(index, 'value', Number(e.target.value))
+              }
+              className="mr-5"
+            />
+            <Button
+              className="mt-2"
+              onPress={() => removeOtherValue(index)}
+              size="sm"
+              color="danger"
+            >
+              Remover
+            </Button>
+          </div>
+        ))}
+
+        <Button type="button" onPress={addOtherValue} className="mt-4">
+          Adicionar Mais
+        </Button>
       </Form>
     </Drawer>
   )
