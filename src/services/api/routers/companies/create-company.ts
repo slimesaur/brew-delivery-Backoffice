@@ -16,9 +16,9 @@ export const createCompanySchema = z.object({
   state: z.string(),
   country: z.string(),
   postal_code: z.string(),
-  latitude: z.number(),
-  longitude: z.number(),
-  tax: z.number(),
+  latitude: z.coerce.number(),
+  longitude: z.coerce.number(),
+  tax: z.coerce.number().optional(),
   foody_token: z.string().optional()
 })
 

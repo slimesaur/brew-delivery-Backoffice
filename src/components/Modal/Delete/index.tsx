@@ -17,8 +17,8 @@ interface Props extends Omit<ModalProps, 'children'> {
 }
 
 const title: Record<Status, string> = {
-  active: 'Tem deseja que deseja ativar?',
-  inactive: 'Tem deseja que deseja desativar?'
+  active: 'Tem certeza que deseja ativar?',
+  inactive: 'Tem certeza que deseja desativar?'
 }
 
 export function ModalDelete({ status, name, onConfirm, ...props }: Props) {

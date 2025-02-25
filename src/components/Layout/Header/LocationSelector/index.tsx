@@ -30,7 +30,10 @@ export function LocationSelector() {
   const [text, setText] = useState('')
 
   const { data, hasMore, loading, onLoadMore, updateParams } = useServiceList({
-    klass: GetCompanies
+    klass: GetCompanies,
+    params: {
+      filter: { active: true }
+    }
   })
 
   const [, scrollerRef] = useInfiniteScroll({
@@ -104,7 +107,7 @@ export function LocationSelector() {
   useEffectIgnoreFirst(() => {
     updateParams((prev) => ({
       ...prev,
-      filter: { cnpj: textDebounce, name: textDebounce }
+      filter: { cnpj: textDebounce, name: textDebounce, active: true }
     }))
   }, [textDebounce])
 

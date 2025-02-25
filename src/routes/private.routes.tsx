@@ -8,8 +8,9 @@ import {
   Customers,
   Orders,
   Products,
-  Stores,
+  Accounts,
   Freights,
+  Stores,
   Settings
 } from 'pages/private'
 
@@ -50,9 +51,16 @@ export const groupLinks: GroupLink[] = [
         name: 'DIVULGAÇÃO',
         path: '/divulgacao',
         element: Banners,
-        need_admin: true
+        need_admin: true,
+        hidden: true
       },
-      { name: 'CUPONS', path: '/cupons', element: Coupons, need_admin: true }
+      {
+        name: 'CUPONS',
+        path: '/cupons',
+        element: Coupons,
+        need_admin: true,
+        hidden: true
+      }
     ]
   },
   {
@@ -61,7 +69,7 @@ export const groupLinks: GroupLink[] = [
       {
         name: 'USUÁRIOS',
         path: '/usuarios',
-        element: Customers,
+        element: Accounts,
         need_admin: true
       },
       { name: 'FRETES', path: '/fretes', element: Freights, need_admin: true },

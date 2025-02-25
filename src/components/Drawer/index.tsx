@@ -74,7 +74,7 @@ export function Drawer({
               className="text-default-400"
               size="sm"
               variant="light"
-              onPress={onClose}
+              onPress={() => onClose()}
             >
               <ChevronDoubleRightIcon className="size-4" />
             </Button>

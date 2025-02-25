@@ -1,4 +1,5 @@
 export * from './Input'
 export * from './InputOpt'
+export * from './Checkbox'
 export * from './Select'
 export * from './SelectWithImage'

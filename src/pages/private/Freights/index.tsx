@@ -66,7 +66,7 @@ export function Freights() {
   const onDelete = useCallback(async () => {
     if (!item.item) return
 
-    const id = toast.loading('Atualizando empresa...')
+    const id = toast.loading('Atualizando taxa de entrega...')
 
     const service = new ToggleFreight({
       freight_id: item.item.id
@@ -78,7 +78,7 @@ export function Freights() {
 
     if (result.isRight()) {
       updateItem(result.value, item.next - 1)
-      toast.success('Empresa atualizada com sucesso!')
+      toast.success('Taxa de entrega atualizada com sucesso!')
       onClose()
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
@@ -227,7 +227,7 @@ export function Freights() {
         total={total}
         onSearchChange={onSearchChange}
         searchPlaceholder="Pesquise pelo nome ou cnpj"
-        ariaLabel="Listagem de empresas"
+        ariaLabel="Listagem de taxa de entregas"
         emptyContent="Taxa de entrega não localziada pelo nome ou CNPJ"
         isLoading={loading}
         onNew={handleNew}

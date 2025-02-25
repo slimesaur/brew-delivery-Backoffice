@@ -107,7 +107,7 @@ export function FreightForm({
   }
 
   const onSubmit = async (data: CreateFreightSchema) => {
-    const id = toast.loading('Atualizando empresa...')
+    const id = toast.loading('Atualizando taxa de entrega...')
 
     let result
 
@@ -138,7 +138,7 @@ export function FreightForm({
     toast.dismiss(id)
 
     if (result.isRight()) {
-      toast.success('Empresa atualizada com sucesso!')
+      toast.success('Taxa de entrega atualizada com sucesso!')
       onClose(result.value)
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
@@ -178,12 +178,12 @@ export function FreightForm({
         <div className="flex w-full flex-row justify-between">
           <Autocomplete
             name="company_id"
-            label="Empresa"
+            label="Taxa de entrega"
             value={values?.company_id || undefined}
             scrollRef={scrollerRef}
             items={data}
             isLoading={loading}
-            placeholder="Informe o nome ou CNPJ da empresa"
+            placeholder="Informe o nome ou CNPJ da taxa de entrega"
             inputValue={text}
             onInputChange={setText}
             aria-label="Pesquisar lojas"
