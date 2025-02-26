@@ -41,6 +41,9 @@ export function UserProfile() {
           <DropdownItem key="dashboard" href="/administrar">
             Dashboard
           </DropdownItem>
+          <DropdownItem key="profile" href="/perfil">
+            Perfil
+          </DropdownItem>
           <DropdownItem key="settings" href="/configuracoes">
             Configurações
           </DropdownItem>

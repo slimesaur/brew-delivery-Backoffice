@@ -8,10 +8,12 @@ import {
   Customers,
   Orders,
   Products,
+  Templates,
   Accounts,
   Freights,
   Stores,
-  Settings
+  Settings,
+  Profile
 } from 'pages/private'
 
 export interface ILink {
@@ -48,6 +50,12 @@ export const groupLinks: GroupLink[] = [
         need_admin: true
       },
       {
+        name: 'PRODUTOS',
+        path: '/produtos',
+        element: Templates,
+        need_admin: true
+      },
+      {
         name: 'DIVULGAÇÃO',
         path: '/divulgacao',
         element: Banners,
@@ -78,6 +86,12 @@ export const groupLinks: GroupLink[] = [
         name: 'CONFIGURAÇÕES',
         path: '/configuracoes',
         element: Settings,
+        hidden: true
+      },
+      {
+        name: 'PERFIL',
+        path: '/perfil',
+        element: Profile,
         hidden: true
       }
     ]
