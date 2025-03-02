@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Chip, useDisclosure } from '@heroui/react'
+import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Account } from 'dtos'
@@ -16,8 +16,8 @@ const columns: Column<keyof Account>[] = [
   { name: 'UID', uid: 'id' },
   { name: 'UID empresa', uid: 'company_id' },
   { name: 'empresa', uid: 'company_name' },
-  { name: 'nome', uid: 'name' },
-  { name: 'email', uid: 'email' },
+  { name: 'nome', uid: 'name', sortable: true },
+  { name: 'email', uid: 'email', sortable: true },
   { name: 'telefone', uid: 'phone' },
   { name: 'documento', uid: 'document' },
   { name: 'admin', uid: 'is_admin' },
@@ -38,7 +38,10 @@ export function Accounts() {
     onLoadMore,
     updateParams
   } = useServiceList({
-    klass: GetAccounts
+    klass: GetAccounts,
+    params: {
+      sort: { email: 'asc' }
+    }
   })
 
   const [modal, setModal] = useState<'edit' | 'delete'>('edit')
@@ -61,6 +64,16 @@ export function Accounts() {
       updateParams((prev) => ({
         ...prev,
         filter: { phone: text, document: text, email: text }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onSortChange = useCallback(
+    (sort: SortDescriptor) => {
+      updateParams((prev) => ({
+        ...prev,
+        sort: { [sort.column]: sort.direction }
       }))
     },
     [updateParams]
@@ -233,10 +246,11 @@ export function Accounts() {
           'actions'
         ]}
         format={format}
-        initialSort={{ column: 'id', direction: 'descending' }}
+        initialSort={{ column: 'email', direction: 'descending' }}
         onLoadMore={onLoadMore}
         hasMore={hasMore}
         total={total}
+        onSortChange={onSortChange}
         onSearchChange={onSearchChange}
         searchPlaceholder="Pesquise pelo email, telefone ou cpf"
         ariaLabel="Listagem de contas"
