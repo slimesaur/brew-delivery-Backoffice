@@ -118,6 +118,8 @@ export function CategoryList() {
             name: movedCategory.name
           })
           targetCategory.childrens.push(...movedCategory.childrens)
+        } else {
+          return old
         }
 
         return newState
