@@ -229,103 +229,95 @@ export function CategoryList() {
               {...providedCateg.droppableProps}
             >
               {state.map((category, index) => (
-                <Draggable
-                  key={category.id}
-                  draggableId={category.id}
-                  index={index}
-                  isDragDisabled={activeCategory !== category.id}
-                >
-                  {(providedDrag) => (
-                    <div
-                      ref={providedDrag.innerRef}
-                      {...providedDrag.draggableProps}
-                      {...providedDrag.dragHandleProps}
-                    >
+                <div key={category.id}>
+                  <Draggable draggableId={category.id} index={index}>
+                    {(providedDrag) => (
                       <div
-                        className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 ${
-                          activeCategory === category.id
-                            ? 'border-1 border-primary-400 text-primary-400'
-                            : ''
-                        }`}
+                        ref={providedDrag.innerRef}
+                        {...providedDrag.draggableProps}
+                        {...providedDrag.dragHandleProps}
                       >
-                        <div className="flex w-full items-center">
-                          <button
-                            onClick={() => toggleCategory(category.id)}
-                            className="mr-2"
-                          >
-                            {expandedCategories.has(category.id) ? (
-                              <ChevronDownIcon className="size-4" />
-                            ) : (
-                              <ChevronRightIcon className="size-4" />
-                            )}
-                          </button>
-                          <span
-                            onClick={() => handleSetActive(category.id)}
-                            className="flex w-full cursor-pointer items-center justify-between"
-                          >
-                            {category.name}
-                            {activeCategory === category.id && (
-                              <ArrowsUpDownIcon className="size-4" />
-                            )}
-                          </span>
+                        <div
+                          className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 ${
+                            activeCategory === category.id
+                              ? 'border-1 border-primary-400 text-primary-400'
+                              : ''
+                          }`}
+                        >
+                          <div className="flex w-full items-center">
+                            <button
+                              onClick={() => toggleCategory(category.id)}
+                              className="mr-2"
+                            >
+                              {expandedCategories.has(category.id) ? (
+                                <ChevronDownIcon className="size-4" />
+                              ) : (
+                                <ChevronRightIcon className="size-4" />
+                              )}
+                            </button>
+                            <span
+                              onClick={() => handleSetActive(category.id)}
+                              className="flex w-full cursor-pointer items-center justify-between"
+                            >
+                              {category.name}
+                              {activeCategory === category.id && (
+                                <ArrowsUpDownIcon className="size-4" />
+                              )}
+                            </span>
+                          </div>
                         </div>
                       </div>
-
-                      {expandedCategories.has(category.id) && (
-                        <Droppable
-                          droppableId={category.id}
-                          direction="vertical"
+                    )}
+                  </Draggable>
+                  {expandedCategories.has(category.id) && (
+                    <Droppable droppableId={category.id} direction="vertical">
+                      {(providedSub, snapshotDropSub) => (
+                        <div
+                          className={`w-full rounded-md p-2 ${
+                            snapshotDropSub.isDraggingOver
+                              ? 'bg-content1-foreground !bg-opacity-5'
+                              : ''
+                          }`}
+                          ref={providedSub.innerRef}
+                          {...providedSub.droppableProps}
                         >
-                          {(providedSub, snapshotDropSub) => (
-                            <div
-                              className={`w-full rounded-md p-2 ${
-                                snapshotDropSub.isDraggingOver
-                                  ? 'bg-content1-foreground !bg-opacity-5'
-                                  : ''
-                              }`}
-                              ref={providedSub.innerRef}
-                              {...providedSub.droppableProps}
+                          {category.childrens.map((item, subIndex) => (
+                            <Draggable
+                              key={item.id}
+                              draggableId={item.id}
+                              index={subIndex}
                             >
-                              {category.childrens.map((item, subIndex) => (
-                                <Draggable
-                                  key={item.id}
-                                  draggableId={item.id}
-                                  index={subIndex}
-                                  isDragDisabled={activeCategory !== item.id}
+                              {(provided) => (
+                                <div
+                                  onClick={() => handleSetActive(item.id)}
+                                  ref={provided.innerRef}
+                                  className={`flex cursor-pointer flex-row items-center justify-between rounded-lg px-4 py-1 ${
+                                    activeCategory === item.id
+                                      ? 'border-1 border-primary-400 text-primary-400'
+                                      : ''
+                                  }`}
+                                  {...provided.draggableProps}
+                                  {...provided.dragHandleProps}
                                 >
-                                  {(provided) => (
-                                    <div
-                                      onClick={() => handleSetActive(item.id)}
-                                      ref={provided.innerRef}
-                                      className={`flex cursor-pointer flex-row items-center justify-between rounded-lg px-4 py-1 ${
-                                        activeCategory === item.id
-                                          ? 'border-1 border-primary-400 text-primary-400'
-                                          : ''
-                                      }`}
-                                      {...provided.draggableProps}
-                                      {...provided.dragHandleProps}
-                                    >
-                                      <span>{item.name}</span>
-                                      {activeCategory === item.id && (
-                                        <ArrowsUpDownIcon className="size-4" />
-                                      )}
-                                    </div>
+                                  <span>{item.name}</span>
+                                  {activeCategory === item.id && (
+                                    <ArrowsUpDownIcon className="size-4" />
                                   )}
-                                </Draggable>
-                              ))}
-                              {providedSub.placeholder}
-                              {!category.childrens?.length && (
-                                <div className="p-2 text-sm text-gray-400">
-                                  Arraste um item aqui
                                 </div>
                               )}
+                            </Draggable>
+                          ))}
+                          {providedSub.placeholder}
+                          {!category.childrens?.length && (
+                            <div className="p-2 text-sm text-gray-400">
+                              Arraste um item aqui
                             </div>
                           )}
-                        </Droppable>
+                        </div>
                       )}
-                    </div>
+                    </Droppable>
                   )}
-                </Draggable>
+                </div>
               ))}
               {providedCateg.placeholder}
             </div>
