@@ -1,12 +1,11 @@
 import { useCallback, useState } from 'react'
 import { PlusIcon } from '@heroicons/react/24/outline'
-import { ArrowsUpDownIcon } from '@heroicons/react/16/solid'
+import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
 import {
   DragDropContext,
   Droppable,
   Draggable,
-  OnDragEndResponder,
-  DraggableLocation
+  OnDragEndResponder
 } from '@hello-pangea/dnd'
 
 import { Button } from 'components'
@@ -43,9 +42,9 @@ function generateCategories(n: number, m: number): Category[] {
   return categories
 }
 
-const categories = generateCategories(10, 3)
+const categories = generateCategories(5, 3)
 
-const reorder = (list: ICategory[], startIndex: number, endIndex: number) => {
+const reorder = <T,>(list: T[], startIndex: number, endIndex: number): T[] => {
   const result = Array.from(list)
   const [removed] = result.splice(startIndex, 1)
   result.splice(endIndex, 0, removed)
@@ -53,157 +52,216 @@ const reorder = (list: ICategory[], startIndex: number, endIndex: number) => {
   return result
 }
 
-/**
- * Moves an item from one list to another list.
- */
-const move = (
-  source: ICategory[],
-  destination: ICategory[],
-  droppableSource: DraggableLocation<string>,
-  droppableDestination: DraggableLocation<string>
-) => {
-  const sourceClone = Array.from(source)
-  const destClone = Array.from(destination)
-
-  const [removed] = sourceClone.splice(droppableSource.index, 1)
-
-  destClone.splice(droppableDestination.index, 0, removed)
-
-  const result: Record<string, ICategory[]> = {}
-
-  result[droppableSource.droppableId] = sourceClone
-  result[droppableDestination.droppableId] = destClone
-
-  return result
-}
-
 export function CategoryList() {
   const [state, setState] = useState(categories)
-  const [activeCategory, setActiveCategory] = useState<string | null>(null)
 
-  const onDragEnd = useCallback<OnDragEndResponder>((result) => {
-    const { source, destination } = result
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
+    new Set()
+  )
 
-    if (!destination) {
-      return
-    }
+  const toggleCategory = (categoryId: string) => {
+    setExpandedCategories((prev) => {
+      const newExpanded = new Set(prev)
 
-    const sInd = +source.droppableId
-    const dInd = +destination.droppableId
+      if (newExpanded.has(categoryId)) {
+        newExpanded.delete(categoryId)
+      } else {
+        newExpanded.add(categoryId)
+      }
 
-    if (sInd === dInd) {
+      return newExpanded
+    })
+  }
+
+  const onDragEnd = useCallback<OnDragEndResponder>(
+    (result) => {
+      const { source, destination } = result
+
+      if (!destination) {
+        return
+      }
+
+      const sInd = source.droppableId
+      const dInd = destination.droppableId
+
+      if (sInd === 'categories' && dInd === 'categories') {
+        setState((old) => reorder(old, source.index, destination.index))
+
+        return
+      }
+
+      if (sInd === 'categories' && dInd !== 'categories') {
+        setState((old) => {
+          const newState = [...old]
+          const movedCategory = newState.splice(source.index, 1)[0]
+          const targetCategory = newState.find((cat) => cat.id === dInd)
+
+          if (targetCategory) {
+            targetCategory.childrens.push({
+              id: movedCategory.id,
+              name: movedCategory.name
+            })
+            targetCategory.childrens.push(...movedCategory.childrens)
+          } else {
+            return old
+          }
+
+          return newState
+        })
+
+        return
+      }
+
+      if (sInd !== 'categories' && dInd === 'categories') {
+        setState((old) => {
+          const newState = [...old]
+          const parentCategory = newState.find((cat) => cat.id === sInd)
+
+          if (!parentCategory) return newState
+
+          const [movedItem] = parentCategory.childrens.splice(source.index, 1)
+
+          newState.splice(destination.index, 0, { ...movedItem, childrens: [] })
+
+          return newState
+        })
+
+        return
+      }
+
+      if (sInd === dInd) {
+        setState((old) => {
+          const newState = [...old]
+          const categoryIndex = newState.findIndex((cat) => cat.id === sInd)
+
+          if (categoryIndex !== -1) {
+            const items = reorder(
+              [...newState[categoryIndex].childrens],
+              source.index,
+              destination.index
+            )
+            newState[categoryIndex].childrens = items
+          }
+
+          return newState
+        })
+
+        return
+      }
+
       setState((old) => {
         const newState = [...old]
+        const sourceCategory = newState.find((cat) => cat.id === sInd)
+        const destinationCategory = newState.find((cat) => cat.id === dInd)
 
-        const items = reorder(
-          [...newState[sInd].childrens],
-          source.index,
-          destination.index
-        )
-        newState[sInd].childrens = items
+        if (!sourceCategory || !destinationCategory) return newState
+
+        const [movedItem] = sourceCategory.childrens.splice(source.index, 1)
+        destinationCategory.childrens.splice(destination.index, 0, movedItem)
 
         return newState
       })
-    } else {
-      setState((old) => {
-        const newState = [...old]
-
-        const result = move(
-          [...old[sInd].childrens],
-          [...old[dInd].childrens],
-          source,
-          destination
-        )
-
-        newState[sInd].childrens = result[sInd]
-        newState[dInd].childrens = result[dInd]
-
-        setState(newState)
-
-        return newState
-      })
-    }
-  }, [])
+    },
+    [state]
+  )
 
   return (
-    <div className="relative z-0 mr-4 flex w-80 flex-col gap-4 overflow-auto rounded-large bg-content1 p-4 shadow-small">
-      <div className="mb-2 flex items-center justify-between border-b-1 pb-2">
+    <div className="relative z-0 mr-4 flex w-80 flex-col overflow-auto rounded-large bg-content1 p-4 shadow-small">
+      <div className="mb-2 flex items-center justify-between gap-4 border-b-1 pb-2">
         <h2 className="font-semibold text-foreground-500">CATEGORIAS</h2>
         <Button isIconOnly variant="light">
           <PlusIcon className="size-4" />
         </Button>
       </div>
 
-      <ul className="max-h-96">
-        <DragDropContext onDragEnd={onDragEnd}>
-          {state.map((category, index) => (
-            <Droppable
-              key={index}
-              droppableId={`${index}`}
-              direction="vertical"
+      <DragDropContext onDragEnd={onDragEnd}>
+        <Droppable droppableId="categories" direction="vertical">
+          {(provided, ss) => (
+            <div
+              className={`mt-2 w-full rounded-md border p-2 ${
+                ss.isDraggingOver ? 'bg-green-200' : ''
+              }`}
+              ref={provided.innerRef}
+              {...provided.droppableProps}
             >
-              {(provided, snapshot) => (
-                <li
-                  className={`flex cursor-pointer flex-col items-center justify-between rounded-lg px-3 py-2 ${
-                    snapshot.isDraggingOver ? 'bg-red-50' : ''
-                  }`}
-                  ref={provided.innerRef}
-                  {...provided.droppableProps}
+              {state.map((category, index) => (
+                <Draggable
+                  key={category.id}
+                  draggableId={category.id}
+                  index={index}
                 >
-                  <div className="flex w-full flex-row justify-between">
-                    <span
-                      className={`flex w-full flex-row justify-between ${
-                        activeCategory === category.id ? 'text-orange-600' : ''
+                  {(provided, snapshot) => (
+                    <div
+                      className={`flex cursor-pointer flex-col items-center justify-between rounded-lg px-3 py-2 ${
+                        snapshot.isDragging ? 'bg-gray-200' : ''
                       }`}
-                      onClick={() => setActiveCategory(category.id)}
+                      ref={provided.innerRef}
+                      {...provided.draggableProps}
+                      {...provided.dragHandleProps}
                     >
-                      {category.name}
-                      {activeCategory === category.id && (
-                        <ArrowsUpDownIcon className="size-4" />
-                      )}
-                    </span>
-                  </div>
-                  <div className="w-full">
-                    {category.childrens.map((item, subIndex) => (
-                      <Draggable
-                        key={item.id}
-                        draggableId={item.id}
-                        index={subIndex}
+                      <div
+                        className="flex w-full flex-row justify-between"
+                        onClick={() => toggleCategory(category.id)}
                       >
-                        {(provided, snapshot) => (
-                          <div
-                            ref={provided.innerRef}
-                            className={`flex cursor-pointer rounded-md px-4 py-1 ${
-                              snapshot.isDragging ? 'bg-orange-400' : ''
-                            } ${
-                              activeCategory === item.id
-                                ? 'text-orange-600'
-                                : ''
-                            }`}
-                            {...provided.draggableProps}
-                            {...provided.dragHandleProps}
-                          >
-                            <span
-                              className="flex w-full flex-row justify-between"
-                              onClick={() => setActiveCategory(item.id)}
+                        <span className="flex items-center">
+                          {expandedCategories.has(category.id) ? (
+                            <ChevronDownIcon className="mr-2 size-4" />
+                          ) : (
+                            <ChevronRightIcon className="mr-2 size-4" />
+                          )}
+                          {category.name}
+                        </span>
+                      </div>
+
+                      {expandedCategories.has(category.id) && (
+                        <Droppable
+                          droppableId={category.id}
+                          direction="vertical"
+                        >
+                          {(provided, snapshot) => (
+                            <div
+                              className={`mt-2 w-full rounded-md border p-2 ${
+                                snapshot.isDraggingOver ? 'bg-blue-50' : ''
+                              }`}
+                              ref={provided.innerRef}
+                              {...provided.droppableProps}
                             >
-                              {item.name}
-                              {activeCategory === item.id && (
-                                <ArrowsUpDownIcon className="size-4" />
-                              )}
-                            </span>
-                          </div>
-                        )}
-                      </Draggable>
-                    ))}
-                    {provided.placeholder}
-                  </div>
-                </li>
-              )}
-            </Droppable>
-          ))}
-        </DragDropContext>
-      </ul>
+                              {category.childrens.map((item, subIndex) => (
+                                <Draggable
+                                  key={item.id}
+                                  draggableId={item.id}
+                                  index={subIndex}
+                                >
+                                  {(provided, snapshot) => (
+                                    <div
+                                      ref={provided.innerRef}
+                                      className={`flex cursor-pointer rounded-md px-4 py-1 ${
+                                        snapshot.isDragging
+                                          ? 'bg-orange-400'
+                                          : ''
+                                      }`}
+                                      {...provided.draggableProps}
+                                      {...provided.dragHandleProps}
+                                    >
+                                      {item.name}
+                                    </div>
+                                  )}
+                                </Draggable>
+                              ))}
+                              {provided.placeholder}
+                            </div>
+                          )}
+                        </Droppable>
+                      )}
+                    </div>
+                  )}
+                </Draggable>
+              ))}
+              {provided.placeholder}
+            </div>
+          )}
+        </Droppable>
+      </DragDropContext>
     </div>
   )
 }
