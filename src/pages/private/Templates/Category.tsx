@@ -58,6 +58,7 @@ export function CategoryList() {
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
     new Set()
   )
+  const [activeCategory, setActiveCategory] = useState<string | null>(null)
 
   const toggleCategory = (categoryId: string) => {
     setExpandedCategories((prev) => {
@@ -73,97 +74,108 @@ export function CategoryList() {
     })
   }
 
-  const onDragEnd = useCallback<OnDragEndResponder>(
-    (result) => {
-      const { source, destination } = result
+  const handleSetActive = (categoryId: string) => {
+    setActiveCategory(categoryId)
+  }
 
-      if (!destination) {
-        return
-      }
+  const handleEdit = () => {
+    if (!activeCategory) return
 
-      const sInd = source.droppableId
-      const dInd = destination.droppableId
+    console.log('handleEdit', activeCategory)
+  }
 
-      if (sInd === 'categories' && dInd === 'categories') {
-        setState((old) => reorder(old, source.index, destination.index))
+  const handleDelete = () => {
+    if (!activeCategory) return
 
-        return
-      }
+    console.log('handleDelete', activeCategory)
+  }
 
-      if (sInd === 'categories' && dInd !== 'categories') {
-        setState((old) => {
-          const newState = [...old]
-          const movedCategory = newState.splice(source.index, 1)[0]
-          const targetCategory = newState.find((cat) => cat.id === dInd)
+  const onDragEnd = useCallback<OnDragEndResponder>((result) => {
+    const { source, destination } = result
 
-          if (targetCategory) {
-            targetCategory.childrens.push({
-              id: movedCategory.id,
-              name: movedCategory.name
-            })
-            targetCategory.childrens.push(...movedCategory.childrens)
-          } else {
-            return old
-          }
+    if (!destination) {
+      return
+    }
 
-          return newState
-        })
+    const sInd = source.droppableId
+    const dInd = destination.droppableId
 
-        return
-      }
+    if (sInd === 'categories' && dInd === 'categories') {
+      setState((old) => reorder(old, source.index, destination.index))
 
-      if (sInd !== 'categories' && dInd === 'categories') {
-        setState((old) => {
-          const newState = [...old]
-          const parentCategory = newState.find((cat) => cat.id === sInd)
+      return
+    }
 
-          if (!parentCategory) return newState
-
-          const [movedItem] = parentCategory.childrens.splice(source.index, 1)
-
-          newState.splice(destination.index, 0, { ...movedItem, childrens: [] })
-
-          return newState
-        })
-
-        return
-      }
-
-      if (sInd === dInd) {
-        setState((old) => {
-          const newState = [...old]
-          const categoryIndex = newState.findIndex((cat) => cat.id === sInd)
-
-          if (categoryIndex !== -1) {
-            const items = reorder(
-              [...newState[categoryIndex].childrens],
-              source.index,
-              destination.index
-            )
-            newState[categoryIndex].childrens = items
-          }
-
-          return newState
-        })
-
-        return
-      }
-
+    if (sInd === 'categories' && dInd !== 'categories') {
       setState((old) => {
         const newState = [...old]
-        const sourceCategory = newState.find((cat) => cat.id === sInd)
-        const destinationCategory = newState.find((cat) => cat.id === dInd)
+        const movedCategory = newState.splice(source.index, 1)[0]
+        const targetCategory = newState.find((cat) => cat.id === dInd)
 
-        if (!sourceCategory || !destinationCategory) return newState
-
-        const [movedItem] = sourceCategory.childrens.splice(source.index, 1)
-        destinationCategory.childrens.splice(destination.index, 0, movedItem)
+        if (targetCategory) {
+          targetCategory.childrens.push({
+            id: movedCategory.id,
+            name: movedCategory.name
+          })
+          targetCategory.childrens.push(...movedCategory.childrens)
+        }
 
         return newState
       })
-    },
-    [state]
-  )
+
+      return
+    }
+
+    if (sInd !== 'categories' && dInd === 'categories') {
+      setState((old) => {
+        const newState = [...old]
+        const parentCategory = newState.find((cat) => cat.id === sInd)
+
+        if (!parentCategory) return newState
+
+        const [movedItem] = parentCategory.childrens.splice(source.index, 1)
+
+        newState.splice(destination.index, 0, { ...movedItem, childrens: [] })
+
+        return newState
+      })
+
+      return
+    }
+
+    if (sInd === dInd) {
+      setState((old) => {
+        const newState = [...old]
+        const categoryIndex = newState.findIndex((cat) => cat.id === sInd)
+
+        if (categoryIndex !== -1) {
+          const items = reorder(
+            [...newState[categoryIndex].childrens],
+            source.index,
+            destination.index
+          )
+          newState[categoryIndex].childrens = items
+        }
+
+        return newState
+      })
+
+      return
+    }
+
+    setState((old) => {
+      const newState = [...old]
+      const sourceCategory = newState.find((cat) => cat.id === sInd)
+      const destinationCategory = newState.find((cat) => cat.id === dInd)
+
+      if (!sourceCategory || !destinationCategory) return newState
+
+      const [movedItem] = sourceCategory.childrens.splice(source.index, 1)
+      destinationCategory.childrens.splice(destination.index, 0, movedItem)
+
+      return newState
+    })
+  }, [])
 
   return (
     <div className="relative z-0 mr-4 flex w-80 flex-col overflow-auto rounded-large bg-content1 p-4 shadow-small">
@@ -176,10 +188,12 @@ export function CategoryList() {
 
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="categories" direction="vertical">
-          {(provided, ss) => (
+          {(provided, snapshotCateg) => (
             <div
-              className={`mt-2 w-full rounded-md border p-2 ${
-                ss.isDraggingOver ? 'bg-green-200' : ''
+              className={`w-full rounded-md p-2 ${
+                snapshotCateg.isDraggingOver
+                  ? 'bg-content1-foreground !bg-opacity-5'
+                  : ''
               }`}
               ref={provided.innerRef}
               {...provided.droppableProps}
@@ -190,27 +204,35 @@ export function CategoryList() {
                   draggableId={category.id}
                   index={index}
                 >
-                  {(provided, snapshot) => (
+                  {(provided) => (
                     <div
-                      className={`flex cursor-pointer flex-col items-center justify-between rounded-lg px-3 py-2 ${
-                        snapshot.isDragging ? 'bg-gray-200' : ''
-                      }`}
                       ref={provided.innerRef}
                       {...provided.draggableProps}
                       {...provided.dragHandleProps}
                     >
                       <div
-                        className="flex w-full flex-row justify-between"
-                        onClick={() => toggleCategory(category.id)}
+                        className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 ${
+                          activeCategory === category.id ? 'bg-blue-200' : ''
+                        }`}
                       >
-                        <span className="flex items-center">
-                          {expandedCategories.has(category.id) ? (
-                            <ChevronDownIcon className="mr-2 size-4" />
-                          ) : (
-                            <ChevronRightIcon className="mr-2 size-4" />
-                          )}
-                          {category.name}
-                        </span>
+                        <div className="flex items-center">
+                          <button
+                            onClick={() => toggleCategory(category.id)}
+                            className="mr-2"
+                          >
+                            {expandedCategories.has(category.id) ? (
+                              <ChevronDownIcon className="size-4" />
+                            ) : (
+                              <ChevronRightIcon className="size-4" />
+                            )}
+                          </button>
+                          <span
+                            onClick={() => handleSetActive(category.id)}
+                            className="cursor-pointer"
+                          >
+                            {category.name}
+                          </span>
+                        </div>
                       </div>
 
                       {expandedCategories.has(category.id) && (
@@ -218,10 +240,12 @@ export function CategoryList() {
                           droppableId={category.id}
                           direction="vertical"
                         >
-                          {(provided, snapshot) => (
+                          {(provided, snapshotDropSub) => (
                             <div
-                              className={`mt-2 w-full rounded-md border p-2 ${
-                                snapshot.isDraggingOver ? 'bg-blue-50' : ''
+                              className={`w-full rounded-md p-2 ${
+                                snapshotDropSub.isDraggingOver
+                                  ? 'bg-content1-foreground !bg-opacity-5'
+                                  : ''
                               }`}
                               ref={provided.innerRef}
                               {...provided.droppableProps}
@@ -234,8 +258,13 @@ export function CategoryList() {
                                 >
                                   {(provided, snapshot) => (
                                     <div
+                                      onClick={() => handleSetActive(item.id)}
                                       ref={provided.innerRef}
-                                      className={`flex cursor-pointer rounded-md px-4 py-1 ${
+                                      className={`flex cursor-pointer rounded-lg px-4 py-1 ${
+                                        activeCategory === item.id
+                                          ? 'bg-blue-200'
+                                          : ''
+                                      } ${
                                         snapshot.isDragging
                                           ? 'bg-orange-400'
                                           : ''
