@@ -1,6 +1,10 @@
 import { useCallback, useState } from 'react'
 import { PlusIcon } from '@heroicons/react/24/outline'
-import { ChevronDownIcon, ChevronRightIcon } from '@heroicons/react/16/solid'
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ArrowsUpDownIcon
+} from '@heroicons/react/16/solid'
 import {
   DragDropContext,
   Droppable,
@@ -38,6 +42,8 @@ function generateCategories(n: number, m: number): Category[] {
 
     categories.push(category)
   }
+
+  categories[0].childrens = []
 
   return categories
 }
@@ -190,34 +196,37 @@ export function CategoryList() {
 
       <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="categories" direction="vertical">
-          {(provided, snapshotCateg) => (
+          {(providedCateg, snapshotCateg) => (
             <div
               className={`w-full rounded-md p-2 ${
                 snapshotCateg.isDraggingOver
                   ? 'bg-content1-foreground !bg-opacity-5'
                   : ''
               }`}
-              ref={provided.innerRef}
-              {...provided.droppableProps}
+              ref={providedCateg.innerRef}
+              {...providedCateg.droppableProps}
             >
               {state.map((category, index) => (
                 <Draggable
                   key={category.id}
                   draggableId={category.id}
                   index={index}
+                  isDragDisabled={activeCategory !== category.id}
                 >
-                  {(provided) => (
+                  {(providedDrag) => (
                     <div
-                      ref={provided.innerRef}
-                      {...provided.draggableProps}
-                      {...provided.dragHandleProps}
+                      ref={providedDrag.innerRef}
+                      {...providedDrag.draggableProps}
+                      {...providedDrag.dragHandleProps}
                     >
                       <div
                         className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 ${
-                          activeCategory === category.id ? 'bg-blue-200' : ''
+                          activeCategory === category.id
+                            ? 'border-1 border-primary-400 text-primary-400'
+                            : ''
                         }`}
                       >
-                        <div className="flex items-center">
+                        <div className="flex w-full items-center">
                           <button
                             onClick={() => toggleCategory(category.id)}
                             className="mr-2"
@@ -230,9 +239,12 @@ export function CategoryList() {
                           </button>
                           <span
                             onClick={() => handleSetActive(category.id)}
-                            className="cursor-pointer"
+                            className="flex w-full cursor-pointer items-center justify-between"
                           >
                             {category.name}
+                            {activeCategory === category.id && (
+                              <ArrowsUpDownIcon className="size-4" />
+                            )}
                           </span>
                         </div>
                       </div>
@@ -242,44 +254,49 @@ export function CategoryList() {
                           droppableId={category.id}
                           direction="vertical"
                         >
-                          {(provided, snapshotDropSub) => (
+                          {(providedSub, snapshotDropSub) => (
                             <div
                               className={`w-full rounded-md p-2 ${
                                 snapshotDropSub.isDraggingOver
                                   ? 'bg-content1-foreground !bg-opacity-5'
                                   : ''
                               }`}
-                              ref={provided.innerRef}
-                              {...provided.droppableProps}
+                              ref={providedSub.innerRef}
+                              {...providedSub.droppableProps}
                             >
                               {category.childrens.map((item, subIndex) => (
                                 <Draggable
                                   key={item.id}
                                   draggableId={item.id}
                                   index={subIndex}
+                                  isDragDisabled={activeCategory !== item.id}
                                 >
-                                  {(provided, snapshot) => (
+                                  {(provided) => (
                                     <div
                                       onClick={() => handleSetActive(item.id)}
                                       ref={provided.innerRef}
-                                      className={`flex cursor-pointer rounded-lg px-4 py-1 ${
+                                      className={`flex cursor-pointer flex-row items-center justify-between rounded-lg px-4 py-1 ${
                                         activeCategory === item.id
-                                          ? 'bg-blue-200'
-                                          : ''
-                                      } ${
-                                        snapshot.isDragging
-                                          ? 'bg-orange-400'
+                                          ? 'border-1 border-primary-400 text-primary-400'
                                           : ''
                                       }`}
                                       {...provided.draggableProps}
                                       {...provided.dragHandleProps}
                                     >
-                                      {item.name}
+                                      <span>{item.name}</span>
+                                      {activeCategory === item.id && (
+                                        <ArrowsUpDownIcon className="size-4" />
+                                      )}
                                     </div>
                                   )}
                                 </Draggable>
                               ))}
-                              {provided.placeholder}
+                              {providedSub.placeholder}
+                              {!category.childrens?.length && (
+                                <div className="p-2 text-sm text-gray-400">
+                                  Arraste um item aqui
+                                </div>
+                              )}
                             </div>
                           )}
                         </Droppable>
@@ -288,7 +305,7 @@ export function CategoryList() {
                   )}
                 </Draggable>
               ))}
-              {provided.placeholder}
+              {providedCateg.placeholder}
             </div>
           )}
         </Droppable>
