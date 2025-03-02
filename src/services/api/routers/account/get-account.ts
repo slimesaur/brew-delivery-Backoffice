@@ -16,15 +16,31 @@ export const getAccountsSchema = paginationParamsSchema.extend({
       email: z.string().optional(),
       role: z.string().optional()
     })
+    .optional(),
+  sort: z
+    .object({
+      name: z.string().optional(),
+      email: z.string().optional(),
+      phone: z.string().optional()
+    })
     .optional()
 })
 
 export type GetAccountsSchema = z.infer<typeof getAccountsSchema>
 
-export class GetAccounts extends Pagination<User, GetAccountsSchema['filter']> {
+export class GetAccounts extends Pagination<
+  User,
+  GetAccountsSchema['filter'],
+  GetAccountsSchema['sort']
+> {
   protected schema = getAccountsSchema
 
-  protected mount(params: PaginationParams<GetAccountsSchema['filter']>) {
+  protected mount(
+    params: PaginationParams<
+      GetAccountsSchema['filter'],
+      GetAccountsSchema['sort']
+    >
+  ) {
     const parsed = super.mount(params)
 
     return {
