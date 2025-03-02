@@ -4,15 +4,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   PaginationParams,
   Pagination,
-  FilterExtends
+  CustomExtends
 } from 'services/api/pagination'
 import { isEqual } from 'utils'
 
 export type UseServiceListProps<
   Item,
-  Filter extends FilterExtends = Record<string, any>
+  Filter extends CustomExtends = Record<string, any>,
+  Sort extends CustomExtends = Record<string, any>
 > = {
-  klass: new (data: PaginationParams<Filter>) => Pagination<Item, Filter>
+  klass: new (data: PaginationParams<Filter>) => Pagination<Item, Filter, Sort>
   initialData?: Item[]
   params?: PaginationParams<Filter>
   loadOnStart?: boolean
@@ -37,14 +38,18 @@ function defaultFilter<Item>(prev: Item[], update: Item[]): Item[] {
   return prev
 }
 
-export function useServiceList<Item, Filter extends FilterExtends | undefined>({
+export function useServiceList<
+  Item,
+  Filter extends CustomExtends | undefined,
+  Sort extends CustomExtends | undefined
+>({
   klass: Klass,
   initialData = [],
   params,
   loadOnStart,
   mode = 'infinity',
   filter = defaultFilter
-}: UseServiceListProps<Item, Filter>) {
+}: UseServiceListProps<Item, Filter, Sort>) {
   const [data, setData] = useState(initialData)
   const [error, setError] = useState<AppError | null>(null)
   const [loading, setLoading] = useState(true)

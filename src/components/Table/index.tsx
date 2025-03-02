@@ -70,7 +70,7 @@ interface TableProps<
   format?: FormatRow<Data>
   items: Data[]
   onSearchChange: (value?: string) => void
-  initialSort?: { column: string; direction: 'ascending' | 'descending' }
+  initialSort?: SortDescriptor
   onLoadMore?: () => void
   hasMore?: boolean
   total?: number
@@ -82,6 +82,7 @@ interface TableProps<
   onEdit?: (item: Data) => void
   onDelete?: (item: Data) => void
   onView?: (item: Data) => void
+  onSortChange?: (data: SortDescriptor) => void
 }
 
 export function Table<
@@ -104,7 +105,8 @@ export function Table<
   onNew,
   onDelete,
   onEdit,
-  onView
+  onView,
+  onSortChange
 }: TableProps<Data, Keys>) {
   const [visibleColumns, setVisibleColumns] = useState<Selection>(
     new Set(initialColumns)
@@ -123,6 +125,15 @@ export function Table<
     hasMore,
     onLoadMore
   })
+
+  const onSort = useCallback(
+    (description: SortDescriptor) => {
+      setSortDescriptor(description)
+
+      if (onSortChange) onSortChange(description)
+    },
+    [onSortChange]
+  )
 
   const headerColumns = useMemo(() => {
     if (visibleColumns === 'all') return columns
@@ -296,10 +307,10 @@ export function Table<
       selectionBehavior="replace"
       selectionMode="none"
       sortDescriptor={sortDescriptor}
+      onSortChange={onSort}
       topContent={topContent}
       topContentPlacement="outside"
       onSelectionChange={setSelectedKeys}
-      onSortChange={setSortDescriptor}
       bottomContent={
         hasMore ? (
           <div className="flex w-full justify-center">

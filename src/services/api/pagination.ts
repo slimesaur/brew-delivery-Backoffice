@@ -4,15 +4,17 @@ import { left, right } from 'utils/either'
 import { Api } from './api'
 import { AppError } from 'errors'
 
-export type FilterExtends = Record<string, any> | undefined
+export type CustomExtends = Record<string, any> | undefined
 
 export interface PaginationParams<
-  T extends FilterExtends = Record<string, any>
+  T extends CustomExtends = Record<string, any>,
+  Y extends CustomExtends = Record<string, any>
 > {
   page?: number
   limit?: number
   search?: string
   filter?: T
+  sort?: Y
 }
 
 export interface PaginationdResult<T> {
@@ -27,14 +29,16 @@ export const paginationParamsSchema = z.object({
   page: z.number().min(0).optional(),
   limit: z.number().min(1).optional(),
   search: z.string().optional(),
-  filter: z.object({}).optional()
+  filter: z.object({}).optional(),
+  sort: z.object({}).optional()
 })
 
 export abstract class Pagination<
   Data,
-  Filter extends FilterExtends
-> extends Api<PaginationParams<Filter>, PaginationdResult<Data>> {
-  constructor(data?: PaginationParams<Filter>) {
+  Filter extends CustomExtends,
+  Sort extends CustomExtends
+> extends Api<PaginationParams<Filter, Sort>, PaginationdResult<Data>> {
+  constructor(data?: PaginationParams<Filter, Sort>) {
     super(data)
 
     if (!this.data) this.data = {}
@@ -44,10 +48,10 @@ export abstract class Pagination<
   }
 
   protected request: Api<
-    PaginationParams<Filter>,
+    PaginationParams<Filter, Sort>,
     PaginationdResult<Data>
   >['request'] = async (parsed) => {
-    const { uri, page, filter, limit, search } = this.mount(parsed)
+    const { uri, page, filter, limit, search, sort } = this.mount(parsed)
 
     if (!uri)
       return left(
@@ -62,15 +66,17 @@ export abstract class Pagination<
         page: page,
         limit: limit,
         search: search,
-        filter: filter
+        filter: filter,
+        sort: sort
       }
     })
 
     return right(data)
   }
 
-  protected mount(params: PaginationParams<Filter>) {
+  protected mount(params: PaginationParams<Filter, Sort>) {
     const filter: Record<string, any> = {}
+    const sort: Record<string, any> = {}
 
     if (params.filter) {
       Object.entries(params.filter).map(([key, value]) => {
@@ -78,11 +84,18 @@ export abstract class Pagination<
       })
     }
 
+    if (params.sort) {
+      Object.entries(params.sort).map(([key, value]) => {
+        if (typeof value !== 'undefined') sort[key] = value
+      })
+    }
+
     return {
       page: params.page || 0,
       limit: params.limit || 40,
       search: params.search,
-      filter: filter,
+      filter,
+      sort,
       uri: ''
     }
   }
