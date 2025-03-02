@@ -13,9 +13,11 @@ export type UseServiceListProps<
   Filter extends CustomExtends = Record<string, any>,
   Sort extends CustomExtends = Record<string, any>
 > = {
-  klass: new (data: PaginationParams<Filter>) => Pagination<Item, Filter, Sort>
+  klass: new (
+    data: PaginationParams<Filter, Sort>
+  ) => Pagination<Item, Filter, Sort>
   initialData?: Item[]
-  params?: PaginationParams<Filter>
+  params?: PaginationParams<Filter, Sort>
   loadOnStart?: boolean
   mode?: 'page' | 'infinity'
   filter?: (prev: Item[], update: Item[]) => Item[]

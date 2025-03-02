@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Chip, useDisclosure } from '@heroui/react'
+import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Account } from 'dtos'
@@ -36,7 +36,10 @@ export function Customers() {
     onLoadMore,
     updateParams
   } = useServiceList({
-    klass: GetAccounts
+    klass: GetAccounts,
+    params: {
+      sort: { total_purchases: 'desc' }
+    }
   })
 
   const [modal, setModal] = useState<'edit' | 'delete'>('edit')
@@ -59,6 +62,16 @@ export function Customers() {
       updateParams((prev) => ({
         ...prev,
         filter: { phone: text, document: text, email: text }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onSortChange = useCallback(
+    (sort: SortDescriptor) => {
+      updateParams((prev) => ({
+        ...prev,
+        sort: { [sort.column]: sort.direction }
       }))
     },
     [updateParams]
@@ -211,6 +224,7 @@ export function Customers() {
         ]}
         format={format}
         initialSort={{ column: 'id', direction: 'descending' }}
+        onSortChange={onSortChange}
         onLoadMore={onLoadMore}
         hasMore={hasMore}
         total={total}

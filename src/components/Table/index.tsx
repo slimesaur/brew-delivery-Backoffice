@@ -47,7 +47,7 @@ const statusColorMap: Record<
 export interface Column<T> {
   uid: T | 'actions'
   name: string
-  sortable?: boolean
+  isNotSortable?: boolean
 }
 
 type Row = Record<string, any> & {
@@ -324,7 +324,7 @@ export function Table<
           <TableColumn
             key={column.uid}
             align={column.uid === 'actions' ? 'center' : 'start'}
-            allowsSorting={column.sortable}
+            allowsSorting={!column.isNotSortable}
             className="uppercase"
           >
             {String(column.name)}
