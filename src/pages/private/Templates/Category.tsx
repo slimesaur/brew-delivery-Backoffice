@@ -3,7 +3,9 @@ import { PlusIcon } from '@heroicons/react/24/outline'
 import {
   ChevronDownIcon,
   ChevronRightIcon,
-  ArrowsUpDownIcon
+  ArrowsUpDownIcon,
+  PencilIcon,
+  TrashIcon
 } from '@heroicons/react/16/solid'
 import {
   DragDropContext,
@@ -81,7 +83,7 @@ export function CategoryList() {
   }
 
   const handleSetActive = (categoryId: string) => {
-    setActiveCategory(categoryId)
+    setActiveCategory((old) => (old === categoryId ? null : categoryId))
   }
 
   const handleEdit = () => {
@@ -189,9 +191,29 @@ export function CategoryList() {
     <div className="relative z-0 mr-4 flex w-80 flex-col overflow-auto rounded-large bg-content1 p-4 shadow-small">
       <div className="mb-2 flex items-center justify-between gap-4 border-b-1 pb-2">
         <h2 className="font-semibold text-foreground-500">CATEGORIAS</h2>
-        <Button isIconOnly variant="light">
-          <PlusIcon className="size-4" />
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            isIconOnly
+            variant="light"
+            onPress={handleDelete}
+            disabled={!activeCategory}
+            className="disabled:opacity-25"
+          >
+            <TrashIcon className="size-4" />
+          </Button>
+          <Button
+            isIconOnly
+            variant="light"
+            onPress={handleEdit}
+            disabled={!activeCategory}
+            className="disabled:opacity-25"
+          >
+            <PencilIcon className="size-4" />
+          </Button>
+          <Button isIconOnly variant="light" className="disabled:opacity-25">
+            <PlusIcon className="size-4" />
+          </Button>
+        </div>
       </div>
 
       <DragDropContext onDragEnd={onDragEnd}>
