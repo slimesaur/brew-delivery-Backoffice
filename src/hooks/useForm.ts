@@ -72,8 +72,6 @@ export function useForm<
 
         const data = valuesRef.current
 
-        console.log(data)
-
         try {
           const parsedValues = schema.parse(data) as Parsed
 
