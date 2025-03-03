@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z, ZodSchema } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
@@ -6,14 +6,17 @@ import { ProductTemplate } from 'dtos'
 
 export const updateProductTemplateSchema = z.object({
   id: z.string(),
-  name: z.string().optional(),
+  name: z.string(),
+  sequence: z
+    .union([z.coerce.number(), z.undefined()])
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
+  standard_price: z
+    .union([z.coerce.number(), z.undefined()])
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
   sku: z.string().optional(),
-  sequence: z.number().optional(),
-  attachment_id: z.string().nullable().optional(),
-  category_id: z.string().nullable().optional(),
-  sub_category_id: z.string().nullable().optional(),
+  category_id: z.string().optional(),
+  sub_category_id: z.string().optional(),
   description: z.string().optional(),
-  standardPrice: z.number().optional(),
   metadata: z.record(z.any()).optional()
 })
 
@@ -32,7 +35,8 @@ export class UpdateProductTemplate extends Api<
   UpdateProductTemplateSchema,
   UpdateProductTemplateResponse
 > {
-  protected schema = updateProductTemplateSchema
+  protected schema =
+    updateProductTemplateSchema as ZodSchema<UpdateProductTemplateSchema>
 
   protected request: RequestType = async ({ id, ...parsed }) => {
     const { data } = await this.api.patch<UpdateProductTemplateResponse>(

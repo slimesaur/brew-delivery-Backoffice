@@ -64,7 +64,7 @@ export function FreightForm({
   const { errors, handleSubmit, onChange, setValue, values, reset } = useForm({
     schema: createFreightSchema,
     initialValues: {
-      ...(freight || { base_value: 0, max_distance: 0, per_km_value: 0 })
+      ...(freight || {})
     }
   })
 
@@ -88,7 +88,7 @@ export function FreightForm({
   }, [textDebounce])
 
   const addOtherValue = () => {
-    setOtherValues([...otherValues, { km: 0, value: 0 }])
+    setOtherValues((old) => [...old, { km: 0, value: 0 }])
   }
 
   const updateOtherValue = (
@@ -96,14 +96,15 @@ export function FreightForm({
     field: 'km' | 'value',
     newValue: number
   ) => {
-    const updatedValues = otherValues.map((item, i) =>
-      i === index ? { ...item, [field]: newValue } : item
+    setOtherValues((old) =>
+      old.map((item, i) =>
+        i === index ? { ...item, [field]: newValue } : item
+      )
     )
-    setOtherValues(updatedValues)
   }
 
   const removeOtherValue = (index: number) => {
-    setOtherValues(otherValues.filter((_, i) => i !== index))
+    setOtherValues((old) => old.filter((_, i) => i !== index))
   }
 
   const onSubmit = async (data: CreateFreightSchema) => {
@@ -159,7 +160,7 @@ export function FreightForm({
 
   return (
     <Drawer
-      title={freight?.company_name || 'Global'}
+      title={freight?.company_id ? text : 'Global'}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       onClose={onClose}
@@ -179,17 +180,14 @@ export function FreightForm({
           <Autocomplete
             name="company_id"
             label="Taxa de entrega"
-            value={values?.company_id || undefined}
+            defaultSelectedKey={values?.company_id || undefined}
             scrollRef={scrollerRef}
             items={data}
             isLoading={loading}
             placeholder="Informe o nome ou CNPJ da taxa de entrega"
-            inputValue={text}
             onInputChange={setText}
             aria-label="Pesquisar lojas"
-            onSelectionChange={(key) =>
-              setValue('company_id', key || undefined)
-            }
+            onSelectionChange={(key) => setValue('company_id', key || null)}
           >
             {(item) => (
               <AutocompleteItem

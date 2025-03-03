@@ -1,4 +1,5 @@
 import { useState, useCallback, FormEvent, ChangeEvent, useRef } from 'react'
+import { getEmptyValuesFromSchema } from 'utils'
 import { z, ZodError, ZodObject, ZodRawShape } from 'zod'
 
 interface FormState<T> {
@@ -19,9 +20,11 @@ export function useForm<
   Values extends Record<keyof z.infer<ISchema>, any>,
   Parsed extends z.infer<ISchema>
 >({ initialValues = {}, schema }: UseFormOptions<ISchema, Values>) {
-  const [formState, setFormState] = useState<FormState<Values>>({
-    values: initialValues as Values,
-    errors: {}
+  const [formState, setFormState] = useState<FormState<Values>>(() => {
+    return {
+      values: getEmptyValuesFromSchema(schema, initialValues) as Values,
+      errors: {}
+    }
   })
 
   const valuesRef = useRef<Values>(initialValues as Values)
@@ -69,6 +72,8 @@ export function useForm<
 
         const data = valuesRef.current
 
+        console.log(data)
+
         try {
           const parsedValues = schema.parse(data) as Parsed
 
@@ -103,11 +108,15 @@ export function useForm<
 
   const reset = useCallback(
     (customValues?: Partial<Values>) => {
+      const custom = getEmptyValuesFromSchema(schema, {
+        ...(customValues || initialValues)
+      }) as Values
+
       setFormState({
-        values: { ...(customValues || initialValues) } as Values,
+        values: custom,
         errors: {}
       })
-      valuesRef.current = initialValues as Values
+      valuesRef.current = custom
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []

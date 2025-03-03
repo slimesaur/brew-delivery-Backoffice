@@ -17,7 +17,7 @@ export const createFreightSchema = z.object({
   other_values: z
     .record(z.coerce.number().transform((val) => (isNaN(val) ? 0 : val)))
     .optional(),
-  company_id: z.string().optional()
+  company_id: z.string().optional().nullable()
 })
 
 type CreateFreightResponse = Freight

@@ -3,10 +3,10 @@ export interface Category {
   name: string
   created_at: Date
   description?: string
-  sequence?: number
-  updatedAt?: Date
-  deletedAt?: Date
-  parentId?: string
-  imageId?: string
-  selectedImageId?: string
+  sequence: number
+  updated_at: Date
+  deleted_at: Date
+  parent_id?: string
+  image_id?: string
+  selected_image_id?: string
 }

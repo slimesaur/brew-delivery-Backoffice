@@ -202,17 +202,14 @@ export function AccountForm({
           <Autocomplete
             name="company_id"
             label="Funcionário de"
-            value={values?.company_id}
             scrollRef={scrollerRef}
             items={data}
             isLoading={loading}
             placeholder="Informe o nome ou CNPJ da conta"
-            inputValue={text}
+            defaultSelectedKey={values?.company_id}
             onInputChange={setText}
             aria-label="Pesquisar lojas"
-            onSelectionChange={(key) =>
-              setValue('company_id', key || undefined)
-            }
+            onSelectionChange={(key) => setValue('company_id', key || null)}
           >
             {(item) => (
               <AutocompleteItem

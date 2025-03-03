@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z, ZodSchema } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
@@ -6,8 +6,12 @@ import { ProductTemplate } from 'dtos'
 
 export const createProductTemplateSchema = z.object({
   name: z.string(),
-  sequence: z.number(),
-  standard_price: z.number(),
+  sequence: z
+    .union([z.coerce.number(), z.undefined()])
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
+  standard_price: z
+    .union([z.coerce.number(), z.undefined()])
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
   sku: z.string().optional(),
   category_id: z.string().optional(),
   sub_category_id: z.string().optional(),
@@ -30,7 +34,8 @@ export class CreateProductTemplate extends Api<
   CreateProductTemplateSchema,
   CreateProductTemplateResponse
 > {
-  protected schema = createProductTemplateSchema
+  protected schema =
+    createProductTemplateSchema as ZodSchema<CreateProductTemplateSchema>
 
   protected request: RequestType = async (parsed) => {
     const { data } = await this.api.post<CreateProductTemplateResponse>(

@@ -11,7 +11,7 @@ import { useServiceList } from 'hooks'
 import { GetProductTemplates, ToggleProductTemplate } from 'services/api'
 
 import { ProductTemplateForm } from './ProductTemplateForm'
-import { CategoryList } from './Category'
+import { Categories } from './Category'
 
 const columns: Column<keyof ProductTemplate>[] = [
   { name: 'sequencia', uid: 'sequence' },
@@ -36,7 +36,10 @@ export function Templates() {
     onLoadMore,
     updateParams
   } = useServiceList({
-    klass: GetProductTemplates
+    klass: GetProductTemplates,
+    params: {
+      sort: { sequence: 'asc' }
+    }
   })
 
   const [modal, setModal] = useState<'edit' | 'delete'>('edit')
@@ -185,7 +188,7 @@ export function Templates() {
         />
       )}
       <div className="flex flex-row justify-between">
-        <CategoryList />
+        <Categories />
         <Table
           items={data}
           columns={columns}

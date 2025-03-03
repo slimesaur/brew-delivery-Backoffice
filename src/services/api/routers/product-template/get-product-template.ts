@@ -16,6 +16,11 @@ export const getProductTemplatesSchema = paginationParamsSchema.extend({
       active: z.string().optional(),
       id: z.string().optional()
     })
+    .optional(),
+  sort: z
+    .object({
+      sequence: z.string().optional()
+    })
     .optional()
 })
 
@@ -25,12 +30,16 @@ export type GetProductTemplatesSchema = z.infer<
 
 export class GetProductTemplates extends Pagination<
   ProductTemplate,
-  GetProductTemplatesSchema['filter']
+  GetProductTemplatesSchema['filter'],
+  GetProductTemplatesSchema['sort']
 > {
   protected schema = getProductTemplatesSchema
 
   protected mount(
-    params: PaginationParams<GetProductTemplatesSchema['filter']>
+    params: PaginationParams<
+      GetProductTemplatesSchema['filter'],
+      GetProductTemplatesSchema['sort']
+    >
   ) {
     const parsed = super.mount(params)
 

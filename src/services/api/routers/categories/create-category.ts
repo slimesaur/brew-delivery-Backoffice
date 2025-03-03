@@ -5,19 +5,15 @@ import { Api } from 'services/api/api'
 import { Category } from 'dtos'
 
 export const createCategorieschema = z.object({
-  base_value: z
+  name: z.string(),
+  description: z.string().optional(),
+  sequence: z
     .union([z.coerce.number(), z.undefined()])
-    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
-  per_km_value: z
-    .union([z.coerce.number(), z.undefined()])
-    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
-  max_distance: z
-    .union([z.coerce.number(), z.undefined()])
-    .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
-  other_values: z
-    .record(z.coerce.number().transform((val) => (isNaN(val) ? 0 : val)))
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val))
     .optional(),
-  company_id: z.string().optional()
+  parent_id: z.string().optional(),
+  image_id: z.string().optional(),
+  selected_image_id: z.string().optional()
 })
 
 type CreateCategoryResponse = Category

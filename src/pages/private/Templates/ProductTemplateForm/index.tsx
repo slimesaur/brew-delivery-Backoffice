@@ -54,7 +54,7 @@ export function ProductTemplateForm({
   const onSubmit = async (
     data: UpdateProductTemplateSchema | CreateProductTemplateSchema
   ) => {
-    const id = toast.loading('Atualizando conta...')
+    const id = toast.loading('Atualizando produto...')
 
     let result
 
@@ -76,7 +76,7 @@ export function ProductTemplateForm({
     toast.dismiss(id)
 
     if (result.isRight()) {
-      toast.success('Conta atualizada com sucesso!')
+      toast.success('Produto atualizado com sucesso!')
       onClose(result.value)
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
@@ -97,7 +97,7 @@ export function ProductTemplateForm({
 
   return (
     <Drawer
-      title={productTemplate?.name || 'Novo'}
+      title={productTemplate?.name || 'Novo Produto'}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
       onClose={onClose}
@@ -117,11 +117,84 @@ export function ProductTemplateForm({
           <Input
             isRequired
             name="name"
-            label="nome"
+            label="Nome"
             value={values?.name}
             onChange={onChange('name')}
-            description="informe o nome"
+            description="Informe o nome"
             className="mr-5"
+          />
+
+          <Input
+            isRequired
+            name="sequence"
+            label="Sequência"
+            type="number"
+            value={String(values?.sequence)}
+            onChange={onChange('sequence')}
+            description="Informe a sequência"
+          />
+        </div>
+
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            isRequired
+            name="standard_price"
+            label="Preço Padrão"
+            type="number"
+            value={String(values?.standard_price)}
+            onChange={onChange('standard_price')}
+            description="Informe o preço padrão"
+            className="mr-5"
+          />
+
+          <Input
+            name="sku"
+            label="SKU"
+            value={values?.sku}
+            onChange={onChange('sku')}
+            description="Informe o SKU do produto (opcional)"
+          />
+        </div>
+
+        <p className="flex self-start">Categoria</p>
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            name="category_id"
+            label="ID da Categoria"
+            value={values?.category_id}
+            onChange={onChange('category_id')}
+            description="Informe o ID da categoria (opcional)"
+            className="mr-5"
+          />
+
+          <Input
+            name="sub_category_id"
+            label="ID da Subcategoria"
+            value={values?.sub_category_id}
+            onChange={onChange('sub_category_id')}
+            description="Informe o ID da subcategoria (opcional)"
+          />
+        </div>
+
+        <p className="flex self-start">Detalhes</p>
+        <div className="flex w-full">
+          <Input
+            name="description"
+            label="Descrição"
+            value={values?.description}
+            onChange={onChange('description')}
+            description="Informe uma descrição para o produto (opcional)"
+          />
+        </div>
+
+        <p className="flex self-start">Metadados</p>
+        <div className="flex w-full">
+          <Input
+            name="metadata"
+            label="Metadados"
+            value={JSON.stringify(values?.metadata || {}, null, 2)}
+            onChange={(e) => onChange('metadata')(JSON.parse(e.target.value))}
+            description="Informe os metadados em formato JSON (opcional)"
           />
         </div>
       </Form>

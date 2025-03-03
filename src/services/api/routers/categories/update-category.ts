@@ -5,23 +5,16 @@ import { Api } from 'services/api/api'
 import { Category } from 'dtos'
 
 export const updateCategorieschema = z.object({
-  id: z.string().optional(),
-  base_value: z.coerce
-    .number()
-    .transform((val) => (isNaN(val) ? 0 : val))
+  id: z.string(),
+  name: z.string().optional(),
+  description: z.string().optional(),
+  sequence: z
+    .union([z.coerce.number(), z.undefined()])
+    .transform((val) => (val === undefined || isNaN(val) ? 0 : val))
     .optional(),
-  per_km_value: z.coerce
-    .number()
-    .transform((val) => (isNaN(val) ? 0 : val))
-    .optional(),
-  max_distance: z.coerce
-    .number()
-    .transform((val) => (isNaN(val) ? 0 : val))
-    .optional(),
-  other_values: z
-    .record(z.coerce.number().transform((val) => (isNaN(val) ? 0 : val)))
-    .optional(),
-  company_id: z.string().optional()
+  parent_id: z.string().optional(),
+  image_id: z.string().nullable().optional(),
+  selected_image_id: z.string().nullable().optional()
 })
 
 type UpdateCategoryResponse = Category

@@ -14,6 +14,11 @@ export const getCategoriesSchema = paginationParamsSchema.extend({
       cnpj: z.string().optional(),
       id: z.string().optional()
     })
+    .optional(),
+  sort: z
+    .object({
+      sequence: z.string().optional()
+    })
     .optional()
 })
 
@@ -21,11 +26,17 @@ export type GetCategoriesSchema = z.infer<typeof getCategoriesSchema>
 
 export class GetCategories extends Pagination<
   Category,
-  GetCategoriesSchema['filter']
+  GetCategoriesSchema['filter'],
+  GetCategoriesSchema['sort']
 > {
   protected schema = getCategoriesSchema
 
-  protected mount(params: PaginationParams<GetCategoriesSchema['filter']>) {
+  protected mount(
+    params: PaginationParams<
+      GetCategoriesSchema['filter'],
+      GetCategoriesSchema['sort']
+    >
+  ) {
     const parsed = super.mount(params)
 
     return {

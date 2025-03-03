@@ -141,19 +141,6 @@ export function LocationSelector() {
         disabledKeys={disableKeys}
       >
         <DropdownItem
-          key="delete"
-          className="text-danger"
-          color="danger"
-          description="Remove o vinculo com a loja atual"
-          shortcut="⌘⇧D"
-          onAction={() => onAction(null, true)}
-          startContent={
-            <TrashIcon className="pointer-events-none ml-2 size-7 text-danger" />
-          }
-        >
-          Desconectar da loja
-        </DropdownItem>
-        <DropdownItem
           key="input"
           isReadOnly
           textValue="lojas"
@@ -165,8 +152,8 @@ export function LocationSelector() {
             isLoading={loading}
             placeholder="Informe o nome ou CNPJ"
             onOpenChange={setIsOpen}
-            inputValue={text}
             onInputChange={setText}
+            defaultSelectedKey={user?.company_id}
             aria-label="Pesquisar lojas"
             onSelectionChange={onAction}
           >
@@ -186,6 +173,19 @@ export function LocationSelector() {
               </AutocompleteItem>
             )}
           </Autocomplete>
+        </DropdownItem>
+        <DropdownItem
+          key="delete"
+          className="text-danger"
+          color="danger"
+          description="Remove o vinculo com a loja atual"
+          shortcut="⌘⇧D"
+          onAction={() => onAction(null, true)}
+          startContent={
+            <TrashIcon className="pointer-events-none ml-2 size-7 text-danger" />
+          }
+        >
+          Desconectar da loja
         </DropdownItem>
       </DropdownMenu>
     </Dropdown>
