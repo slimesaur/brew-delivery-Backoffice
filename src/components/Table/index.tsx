@@ -57,7 +57,8 @@ type Row = Record<string, any> & {
 
 export type FormatRow<Data> = {
   [KeyProp in keyof Data | 'actions']?: (
-    value: KeyProp extends keyof Data ? Data[KeyProp] : never
+    value: KeyProp extends keyof Data ? Data[KeyProp] : never,
+    model: Data
   ) => JSX.Element | string | number
 }
 
@@ -153,7 +154,7 @@ export function Table<
 
       const customFormat = format[columnKey as keyof Data]
 
-      if (customFormat) return customFormat(cellValue)
+      if (customFormat) return customFormat(cellValue, data)
 
       if (columnKey === 'user')
         return (

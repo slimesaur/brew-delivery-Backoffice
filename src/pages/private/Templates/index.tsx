@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
+import { Avatar, Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { ProductTemplate } from 'dtos'
@@ -12,13 +12,15 @@ import { GetProductTemplates, ToggleProductTemplate } from 'services/api'
 
 import { ProductTemplateForm } from './ProductTemplateForm'
 import { Categories } from './Category'
+import { generateImageUrl } from 'utils'
 
 const columns: Column<keyof ProductTemplate>[] = [
   { name: 'sequencia', uid: 'sequence' },
   { name: 'UID', uid: 'id' },
-  { name: 'nome/descrição', uid: 'name' },
+  { name: 'nome', uid: 'name' },
+  { name: 'descrição', uid: 'description' },
   { name: 'sku', uid: 'sku' },
-  { name: 'imagem', uid: 'attachment_id' },
+  { name: 'imagem', uid: 'attachment_url' },
   { name: 'standardPrice', uid: 'standard_price' },
   { name: 'status', uid: 'deleted_at' },
   { name: 'criado em', uid: 'created_at' },
@@ -154,7 +156,18 @@ export function Templates() {
         >
           {value ? 'Inativo' : 'Ativado'}
         </Chip>
-      )
+      ),
+      attachment_url: (value) =>
+        value ? (
+          <Avatar
+            isBordered
+            radius="sm"
+            className="size-20 text-large"
+            src={generateImageUrl(value)}
+          />
+        ) : (
+          ''
+        )
     }
   }, [])
 
@@ -216,7 +229,7 @@ export function Templates() {
           initialColumns={[
             'sequence',
             'name',
-            'attachment_id',
+            'attachment_url',
             'standard_price',
             'deleted_at',
             'actions'

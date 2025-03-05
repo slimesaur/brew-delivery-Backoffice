@@ -4,7 +4,7 @@ import { Autocomplete, AutocompleteItem, Form } from '@heroui/react'
 
 import { ProductTemplate } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Drawer, Input, TextArea } from 'components'
 
 import {
   useDebounce,
@@ -208,11 +208,20 @@ export function ProductTemplateForm({
               </AutocompleteItem>
             )}
           </Autocomplete>
+
+          <Input
+            name="image"
+            label="Imagem"
+            type="file"
+            onChange={onChange('image')}
+            description="Imagem do produto padrão"
+            className="ml-5"
+          />
         </div>
 
         <p className="flex self-start">Detalhes</p>
         <div className="flex w-full">
-          <Input
+          <TextArea
             name="description"
             label="Descrição"
             value={values?.description}

@@ -16,8 +16,9 @@ export const updateProductTemplateSchema = z.object({
   sku: z.string().optional(),
   category_id: z.string().optional(),
   sub_category_id: z.string().optional(),
-  description: z.string().optional(),
-  metadata: z.record(z.any()).optional()
+  description: z.string().optional().nullable(),
+  metadata: z.record(z.any()).optional(),
+  image: z.instanceof(File).optional()
 })
 
 type UpdateProductTemplateResponse = ProductTemplate
@@ -39,9 +40,14 @@ export class UpdateProductTemplate extends Api<
     updateProductTemplateSchema as ZodSchema<UpdateProductTemplateSchema>
 
   protected request: RequestType = async ({ id, ...parsed }) => {
+    let payload
+
+    if (parsed.image) payload = this.objectToFormData(parsed)
+    else payload = parsed
+
     const { data } = await this.api.patch<UpdateProductTemplateResponse>(
       `/product-templates/${id}`,
-      parsed
+      payload
     )
 
     return right(data)

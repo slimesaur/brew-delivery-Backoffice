@@ -4,7 +4,7 @@ export interface ProductTemplate {
   sku?: string
   description?: string
   sequence?: number
-  attachment_id?: string
+  attachment_url?: string
   category_id?: string
   subCategory_id?: string
   standard_price: number

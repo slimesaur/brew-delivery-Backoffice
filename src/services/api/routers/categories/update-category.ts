@@ -30,9 +30,17 @@ export class UpdateCategory extends Api<
   protected schema = updateCategorieschema
 
   protected request: RequestType = async ({ id, ...parsed }) => {
+    let payload
+
+    if (parsed.image || parsed.selected_image) {
+      payload = this.objectToFormData(parsed)
+    } else {
+      payload = parsed
+    }
+
     const { data } = await this.api.patch<UpdateCategoryResponse>(
       '/categories/' + id,
-      parsed
+      payload
     )
 
     return right(data)

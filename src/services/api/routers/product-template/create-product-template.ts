@@ -14,8 +14,9 @@ export const createProductTemplateSchema = z.object({
     .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
   sku: z.string().optional(),
   category_id: z.string().optional(),
-  description: z.string().optional(),
-  metadata: z.record(z.any()).optional()
+  description: z.string().optional().nullable(),
+  metadata: z.record(z.any()).optional(),
+  image: z.instanceof(File).optional()
 })
 
 type CreateProductTemplateResponse = ProductTemplate
@@ -37,9 +38,14 @@ export class CreateProductTemplate extends Api<
     createProductTemplateSchema as ZodSchema<CreateProductTemplateSchema>
 
   protected request: RequestType = async (parsed) => {
+    let payload
+
+    if (parsed.image) payload = this.objectToFormData(parsed)
+    else payload = parsed
+
     const { data } = await this.api.post<CreateProductTemplateResponse>(
       '/product-templates',
-      parsed
+      payload
     )
 
     return right(data)

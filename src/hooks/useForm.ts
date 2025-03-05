@@ -31,7 +31,15 @@ export function useForm<
 
   const onChange = useCallback(
     (field: keyof Values) => (event: ChangeEvent<HTMLInputElement>) => {
-      const value = event.target.value
+      let value: Values[keyof Values]
+
+      if (event.target.type === 'file') {
+        value =
+          (event.target.files?.[0] as Values[keyof Values]) ||
+          (null as Values[keyof Values])
+      } else {
+        value = event.target.value as Values[keyof Values]
+      }
 
       let fieldError: string | undefined
 
@@ -43,24 +51,20 @@ export function useForm<
           fieldError = error.errors[0]?.message
         }
       }
-      valuesRef.current[field] = value as Values[keyof Values]
 
-      setFormState((prevState) => {
-        const updatedValues = {
+      valuesRef.current[field] = value
+
+      setFormState((prevState) => ({
+        ...prevState,
+        values: {
           ...prevState.values,
           [field]: value
+        },
+        errors: {
+          ...prevState.errors,
+          [field]: fieldError
         }
-        valuesRef.current = updatedValues
-
-        return {
-          ...prevState,
-          values: updatedValues,
-          errors: {
-            ...prevState.errors,
-            [field]: fieldError
-          }
-        }
-      })
+      }))
     },
     [schema]
   )

@@ -4,7 +4,7 @@ import { Autocomplete, AutocompleteItem, Form } from '@heroui/react'
 
 import { Category } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Drawer, Input, TextArea } from 'components'
 
 import {
   useDebounce,
@@ -188,7 +188,7 @@ export function CategoryForm({
 
         <p className="flex self-start">Detalhes</p>
         <div className="flex w-full">
-          <Input
+          <TextArea
             name="description"
             label="Descrição"
             value={values?.description || ''}
