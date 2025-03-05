@@ -1,12 +1,17 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '@heroui/react'
+import { Autocomplete, AutocompleteItem, Form } from '@heroui/react'
 
 import { Category } from 'dtos'
 
 import { Drawer, Input } from 'components'
 
-import { useForm } from 'hooks'
+import {
+  useDebounce,
+  useEffectIgnoreFirst,
+  useForm,
+  useServiceList
+} from 'hooks'
 
 import {
   createCategorieschema,
@@ -14,8 +19,10 @@ import {
   CreateCategorieschema,
   UpdateCategory,
   updateCategorieschema,
-  UpdateCategorieschema
+  UpdateCategorieschema,
+  GetCategories
 } from 'services/api'
+import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 interface Props {
   category?: Category
@@ -38,21 +45,32 @@ export function CategoryForm({
   onNext,
   onPrevious
 }: Props) {
-  const { errors, handleSubmit, onChange, values, reset } = useForm({
+  const { errors, handleSubmit, onChange, setValue, values, reset } = useForm({
     schema: category ? updateCategorieschema : createCategorieschema,
     initialValues: {
       ...(category || {})
     }
   })
 
-  useEffect(() => {
-    reset(category || {})
-  }, [category, reset])
+  const [text, setText] = useState('')
+
+  const { data, hasMore, loading, onLoadMore, updateParams } = useServiceList({
+    klass: GetCategories,
+    params: { filter: { parent_id: null } }
+  })
+
+  const [, scrollerRef] = useInfiniteScroll({
+    hasMore,
+    isEnabled: isOpen,
+    shouldUseLoader: true,
+    onLoadMore
+  })
+  const textDebounce = useDebounce(text, 1000)
 
   const onSubmit = async (
     data: UpdateCategorieschema | CreateCategorieschema
   ) => {
-    const id = toast.loading('Atualizando produto...')
+    const id = toast.loading('Atualizando categoria...')
 
     let result
 
@@ -72,7 +90,8 @@ export function CategoryForm({
     toast.dismiss(id)
 
     if (result.isRight()) {
-      toast.success('Produto atualizado com sucesso!')
+      toast.success('Categoria atualizada com sucesso!')
+
       onClose(result.value)
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
@@ -90,6 +109,17 @@ export function CategoryForm({
       })
     }
   }
+
+  useEffectIgnoreFirst(() => {
+    updateParams((prev) => ({
+      ...prev,
+      filter: { name: textDebounce, parent_id: null }
+    }))
+  }, [textDebounce])
+
+  useEffect(() => {
+    reset(category || {})
+  }, [category, reset])
 
   return (
     <Drawer
@@ -113,7 +143,7 @@ export function CategoryForm({
           <Input
             isRequired
             name="name"
-            defaultValue={values?.name}
+            value={values?.name}
             label="Nome"
             onChange={onChange('name')}
             description="Informe o nome"
@@ -125,10 +155,35 @@ export function CategoryForm({
             name="sequence"
             label="Sequência"
             type="number"
-            defaultValue={String(values?.sequence)}
+            value={String(values?.sequence)}
             onChange={onChange('sequence')}
             description="Informe a sequência"
           />
+        </div>
+
+        <div className="flex w-full flex-row justify-between">
+          <Autocomplete
+            name="parent_id"
+            label="Categoria pai"
+            scrollRef={scrollerRef}
+            items={data}
+            isLoading={loading}
+            placeholder="Informe a qual categoria pertence"
+            defaultSelectedKey={values?.parent_id || undefined}
+            onInputChange={setText}
+            aria-label="Pesquisar categorias"
+            onSelectionChange={(key) => setValue('parent_id', key || null)}
+          >
+            {(item) => (
+              <AutocompleteItem
+                key={item.id}
+                textValue={item.name}
+                aria-label={item.name}
+              >
+                {item.name}
+              </AutocompleteItem>
+            )}
+          </Autocomplete>
         </div>
 
         <p className="flex self-start">Detalhes</p>
@@ -136,7 +191,7 @@ export function CategoryForm({
           <Input
             name="description"
             label="Descrição"
-            defaultValue={values?.description}
+            value={values?.description || ''}
             onChange={onChange('description')}
             description="Informe uma descrição para a categoria"
           />
@@ -145,19 +200,19 @@ export function CategoryForm({
         <p className="flex self-start">Imagens</p>
         <div className="flex w-full flex-row justify-between">
           <Input
-            name="image_id"
+            name="image"
             label="Imagem"
             type="file"
-            onChange={onChange('image_id')}
+            onChange={onChange('image')}
             description="Imagem da categoria padrão"
             className="mr-5"
           />
 
           <Input
-            name="selected_image_id"
+            name="selected_image"
             label="Imagem selecionada"
             type="file"
-            onChange={onChange('selected_image_id')}
+            onChange={onChange('selected_image')}
             description="Imagem da categoria selecionada"
           />
         </div>

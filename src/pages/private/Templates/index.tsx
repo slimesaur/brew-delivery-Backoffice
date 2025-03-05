@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { useDisclosure } from '@heroui/react'
+import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { ProductTemplate } from 'dtos'
@@ -16,11 +16,11 @@ import { Categories } from './Category'
 const columns: Column<keyof ProductTemplate>[] = [
   { name: 'sequencia', uid: 'sequence' },
   { name: 'UID', uid: 'id' },
-  { name: 'nome', uid: 'name' },
+  { name: 'nome/descrição', uid: 'name' },
   { name: 'sku', uid: 'sku' },
-  { name: 'description', uid: 'description' },
+  { name: 'imagem', uid: 'attachment_id' },
   { name: 'standardPrice', uid: 'standard_price' },
-  { name: 'deletado em', uid: 'deleted_at' },
+  { name: 'status', uid: 'deleted_at' },
   { name: 'criado em', uid: 'created_at' },
   { name: 'atualizado em', uid: 'updated_at' },
   { name: 'ações', uid: 'actions' }
@@ -62,6 +62,16 @@ export function Templates() {
       updateParams((prev) => ({
         ...prev,
         filter: { active: 'true', name: text, sku: text }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onSortChange = useCallback(
+    (sort: SortDescriptor) => {
+      updateParams((prev) => ({
+        ...prev,
+        sort: { [sort.column]: sort.direction }
       }))
     },
     [updateParams]
@@ -134,7 +144,18 @@ export function Templates() {
   )
 
   const format = useMemo<FormatRow<ProductTemplate>>(() => {
-    return {}
+    return {
+      deleted_at: (value) => (
+        <Chip
+          className="capitalize"
+          color={value ? 'danger' : 'success'}
+          size="sm"
+          variant="flat"
+        >
+          {value ? 'Inativo' : 'Ativado'}
+        </Chip>
+      )
+    }
   }, [])
 
   const { hasNext, hasPrevious, onNext, onPrevious } = useMemo(() => {
@@ -192,9 +213,17 @@ export function Templates() {
         <Table
           items={data}
           columns={columns}
-          initialColumns={['sequence', 'name', 'sku', 'actions']}
+          initialColumns={[
+            'sequence',
+            'name',
+            'attachment_id',
+            'standard_price',
+            'deleted_at',
+            'actions'
+          ]}
           format={format}
-          initialSort={{ column: 'id', direction: 'descending' }}
+          initialSort={{ column: 'sequence', direction: 'ascending' }}
+          onSortChange={onSortChange}
           onLoadMore={onLoadMore}
           hasMore={hasMore}
           total={total}

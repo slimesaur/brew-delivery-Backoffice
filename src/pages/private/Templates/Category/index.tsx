@@ -48,6 +48,7 @@ export function Categories() {
 
   const [modal, setModal] = useState<'edit' | 'delete'>('edit')
   const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure()
+  const [forceLoading, setForceLoading] = useState(true)
 
   const [item, setItem] = useState<{
     item: Category | undefined
@@ -93,6 +94,8 @@ export function Categories() {
   const [state, setState] = useState<ICategory[]>([])
 
   useEffect(() => {
+    setForceLoading(true)
+
     const sort = <T extends { sequence?: number }>(a: T, b: T) => {
       if (typeof a.sequence === 'undefined') return -1
 
@@ -110,6 +113,8 @@ export function Categories() {
       .sort(sort)
 
     setState(parsed)
+
+    setForceLoading(false)
   }, [data])
 
   const toggleCategory = (categoryId: string) => {
@@ -146,6 +151,7 @@ export function Categories() {
 
   const handleNew = () => {
     setItem({ item: undefined, total: 0, next: 0, previous: 0 })
+    setModal('edit')
     onOpen()
   }
 
@@ -291,6 +297,8 @@ export function Categories() {
     })
   }, [])
 
+  if (forceLoading) return <div>oi</div>
+
   return (
     <>
       {isOpen && modal === 'delete' && (
@@ -381,7 +389,7 @@ export function Categories() {
             <Droppable droppableId="categories" direction="vertical">
               {(providedCateg, snapshotCateg) => (
                 <div
-                  className={`w-full rounded-md p-2 ${
+                  className={`w-full rounded-md py-2 ${
                     snapshotCateg.isDraggingOver
                       ? 'bg-content1-foreground !bg-opacity-5'
                       : ''
@@ -399,26 +407,30 @@ export function Categories() {
                             {...providedDrag.dragHandleProps}
                           >
                             <div
-                              className={`flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 ${
+                              className={`flex cursor-pointer items-center justify-between rounded-lg py-2 pr-2 ${
                                 item?.item?.id === category.id
                                   ? 'border-1 border-primary-400 text-primary-400'
                                   : ''
                               }`}
                             >
                               <div className="flex w-full items-center">
-                                <button
-                                  onClick={() => toggleCategory(category.id)}
-                                  className="mr-2"
+                                <Button
+                                  isIconOnly
+                                  variant="light"
+                                  onPress={() => toggleCategory(category.id)}
                                 >
                                   {expandedCategories.has(category.id) ? (
                                     <ChevronDownIcon className="size-4" />
                                   ) : (
                                     <ChevronRightIcon className="size-4" />
                                   )}
-                                </button>
+                                </Button>
+
                                 <span
                                   onClick={() => handleSetActive(category.id)}
-                                  className="flex w-full cursor-pointer items-center justify-between"
+                                  className={`flex w-full cursor-pointer items-center justify-between ${
+                                    category.deleted_at ? 'line-through' : ''
+                                  }`}
                                 >
                                   {category.name}
                                   {item?.item?.id === category.id && (
@@ -465,7 +477,15 @@ export function Categories() {
                                       {...provided.draggableProps}
                                       {...provided.dragHandleProps}
                                     >
-                                      <span>{children.name}</span>
+                                      <span
+                                        className={`${
+                                          category.deleted_at
+                                            ? 'line-through'
+                                            : ''
+                                        }`}
+                                      >
+                                        {children.name}
+                                      </span>
                                       {item?.item?.id === children.id && (
                                         <ArrowsUpDownIcon className="size-4" />
                                       )}
@@ -475,7 +495,7 @@ export function Categories() {
                               ))}
                               {providedSub.placeholder}
                               {!category.childrens?.length && (
-                                <div className="p-2 text-sm text-gray-400">
+                                <div className="text-xs text-gray-400">
                                   Arraste um item aqui
                                 </div>
                               )}

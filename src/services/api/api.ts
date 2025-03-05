@@ -64,6 +64,38 @@ export abstract class Api<
     }
   }
 
+  protected objectToFormData(
+    obj: Record<string, any>,
+    formData = new FormData(),
+    parentKey = ''
+  ): FormData {
+    Object.entries(obj).forEach(([key, value]) => {
+      const fieldName = parentKey ? `${parentKey}[${key}]` : key
+
+      if (value === null || value === undefined) {
+        return
+      }
+
+      if (value instanceof File || value instanceof Blob) {
+        formData.append(
+          fieldName,
+          value,
+          value instanceof File ? value.name : 'blob'
+        )
+      } else if (Array.isArray(value)) {
+        value.forEach((item, index) => {
+          formData.append(`${fieldName}[${index}]`, item)
+        })
+      } else if (typeof value === 'object') {
+        this.objectToFormData(value, formData, fieldName)
+      } else {
+        formData.append(fieldName, value.toString())
+      }
+    })
+
+    return formData
+  }
+
   public async validate(): Promise<Either<ZodError, Data>> {
     if (!this.schema) return right(null as Data)
 

@@ -80,13 +80,13 @@ export abstract class Pagination<
 
     if (params.filter) {
       Object.entries(params.filter).map(([key, value]) => {
-        if (typeof value !== 'undefined') filter[key] = value
+        if (typeof value !== 'undefined') filter[key] = String(value)
       })
     }
 
     if (params.sort) {
       Object.entries(params.sort).map(([key, value]) => {
-        if (typeof value !== 'undefined') sort[key] = value
+        if (typeof value !== 'undefined') sort[key] = String(value)
       })
     }
 

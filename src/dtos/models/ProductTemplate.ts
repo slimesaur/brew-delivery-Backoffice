@@ -1,9 +1,9 @@
 export interface ProductTemplate {
   id: string
   name: string
-  sku?: string | null
-  description?: string | null
-  sequence?: number | null
+  sku?: string
+  description?: string
+  sequence?: number
   attachment_id?: string
   category_id?: string
   subCategory_id?: string

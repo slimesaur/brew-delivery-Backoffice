@@ -11,9 +11,9 @@ export const createCategorieschema = z.object({
     .union([z.coerce.number(), z.undefined()])
     .transform((val) => (val === undefined || isNaN(val) ? 0 : val))
     .optional(),
-  parent_id: z.string().optional(),
-  image_id: z.string().optional(),
-  selected_image_id: z.string().optional()
+  parent_id: z.string().optional().nullable(),
+  image: z.instanceof(File).optional(),
+  selected_image: z.instanceof(File).optional()
 })
 
 type CreateCategoryResponse = Category
@@ -29,9 +29,17 @@ export class CreateCategory extends Api<
   protected schema = createCategorieschema as ZodSchema<CreateCategorieschema>
 
   protected request: RequestType = async (parsed) => {
+    let payload
+
+    if (parsed.image || parsed.selected_image) {
+      payload = this.objectToFormData(parsed)
+    } else {
+      payload = parsed
+    }
+
     const { data } = await this.api.post<CreateCategoryResponse>(
       '/categories',
-      parsed
+      payload
     )
 
     return right(data)

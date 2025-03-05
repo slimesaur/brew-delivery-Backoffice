@@ -14,7 +14,6 @@ export const createProductTemplateSchema = z.object({
     .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
   sku: z.string().optional(),
   category_id: z.string().optional(),
-  sub_category_id: z.string().optional(),
   description: z.string().optional(),
   metadata: z.record(z.any()).optional()
 })

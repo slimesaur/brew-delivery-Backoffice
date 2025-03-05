@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { Chip, useDisclosure } from '@heroui/react'
+import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Company } from 'dtos'
@@ -72,6 +72,16 @@ export function Stores() {
       updateParams((prev) => ({
         ...prev,
         filter: { cnpj: text, name: text }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onSortChange = useCallback(
+    (sort: SortDescriptor) => {
+      updateParams((prev) => ({
+        ...prev,
+        sort: { [sort.column]: sort.direction }
       }))
     },
     [updateParams]
@@ -222,6 +232,7 @@ export function Stores() {
           'actions'
         ]}
         initialSort={{ column: 'id', direction: 'descending' }}
+        onSortChange={onSortChange}
         onLoadMore={onLoadMore}
         hasMore={hasMore}
         total={total}

@@ -1,12 +1,17 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { Form } from '@heroui/react'
+import { Autocomplete, AutocompleteItem, Form } from '@heroui/react'
 
 import { ProductTemplate } from 'dtos'
 
 import { Drawer, Input } from 'components'
 
-import { useForm } from 'hooks'
+import {
+  useDebounce,
+  useEffectIgnoreFirst,
+  useForm,
+  useServiceList
+} from 'hooks'
 
 import {
   createProductTemplateSchema,
@@ -14,8 +19,10 @@ import {
   CreateProductTemplateSchema,
   UpdateProductTemplate,
   updateProductTemplateSchema,
-  UpdateProductTemplateSchema
+  UpdateProductTemplateSchema,
+  GetCategories
 } from 'services/api'
+import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 interface Props {
   productTemplate?: ProductTemplate
@@ -38,7 +45,7 @@ export function ProductTemplateForm({
   onNext,
   onPrevious
 }: Props) {
-  const { errors, handleSubmit, onChange, values, reset } = useForm({
+  const { errors, handleSubmit, onChange, setValue, values, reset } = useForm({
     schema: productTemplate
       ? updateProductTemplateSchema
       : createProductTemplateSchema,
@@ -47,9 +54,19 @@ export function ProductTemplateForm({
     }
   })
 
-  useEffect(() => {
-    reset(productTemplate || {})
-  }, [productTemplate, reset])
+  const [text, setText] = useState('')
+
+  const { data, hasMore, loading, onLoadMore, updateParams } = useServiceList({
+    klass: GetCategories
+  })
+
+  const [, scrollerRef] = useInfiniteScroll({
+    hasMore,
+    isEnabled: isOpen,
+    shouldUseLoader: true,
+    onLoadMore
+  })
+  const textDebounce = useDebounce(text, 1000)
 
   const onSubmit = async (
     data: UpdateProductTemplateSchema | CreateProductTemplateSchema
@@ -94,6 +111,17 @@ export function ProductTemplateForm({
       })
     }
   }
+
+  useEffectIgnoreFirst(() => {
+    updateParams((prev) => ({
+      ...prev,
+      filter: { name: textDebounce, parent_id: null }
+    }))
+  }, [textDebounce])
+
+  useEffect(() => {
+    reset(productTemplate || {})
+  }, [productTemplate, reset])
 
   return (
     <Drawer
@@ -158,22 +186,28 @@ export function ProductTemplateForm({
 
         <p className="flex self-start">Categoria</p>
         <div className="flex w-full flex-row justify-between">
-          <Input
+          <Autocomplete
             name="category_id"
-            label="ID da Categoria"
-            value={values?.category_id}
-            onChange={onChange('category_id')}
-            description="Informe o ID da categoria (opcional)"
-            className="mr-5"
-          />
-
-          <Input
-            name="sub_category_id"
-            label="ID da Subcategoria"
-            value={values?.sub_category_id}
-            onChange={onChange('sub_category_id')}
-            description="Informe o ID da subcategoria (opcional)"
-          />
+            label="Categoria"
+            scrollRef={scrollerRef}
+            items={data}
+            isLoading={loading}
+            placeholder="Informe a qual categoria pertence"
+            defaultSelectedKey={values?.category_id || undefined}
+            onInputChange={setText}
+            aria-label="Pesquisar categorias"
+            onSelectionChange={(key) => setValue('category_id', key || null)}
+          >
+            {(item) => (
+              <AutocompleteItem
+                key={item.id}
+                textValue={item.name}
+                aria-label={item.name}
+              >
+                {item.name}
+              </AutocompleteItem>
+            )}
+          </Autocomplete>
         </div>
 
         <p className="flex self-start">Detalhes</p>
@@ -184,17 +218,6 @@ export function ProductTemplateForm({
             value={values?.description}
             onChange={onChange('description')}
             description="Informe uma descrição para o produto (opcional)"
-          />
-        </div>
-
-        <p className="flex self-start">Metadados</p>
-        <div className="flex w-full">
-          <Input
-            name="metadata"
-            label="Metadados"
-            value={JSON.stringify(values?.metadata || {}, null, 2)}
-            onChange={(e) => onChange('metadata')(JSON.parse(e.target.value))}
-            description="Informe os metadados em formato JSON (opcional)"
           />
         </div>
       </Form>
