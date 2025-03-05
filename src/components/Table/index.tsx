@@ -278,15 +278,17 @@ export function Table<
             >
               {(item) => <SelectItem key={item.uid}>{item.name}</SelectItem>}
             </Select>
-            <Button
-              size="lg"
-              variant="ghost"
-              color="primary"
-              endContent={<PlusIcon className="size-4" />}
-              onPress={onNew}
-            >
-              Novo
-            </Button>
+            {onNew && (
+              <Button
+                size="lg"
+                variant="ghost"
+                color="primary"
+                endContent={<PlusIcon className="size-4" />}
+                onPress={onNew}
+              >
+                Novo
+              </Button>
+            )}
           </div>
         </div>
         <div className="flex items-center justify-between">

@@ -29,7 +29,7 @@ export function Settings() {
 
   const onSubmit = async (data: UpdateCompanySchema) => {
     if (!company) {
-      navigate('/')
+      navigate('/perfil')
       toast.error(
         'Necessário estar vinculado a uma loja para alterar os dados!'
       )

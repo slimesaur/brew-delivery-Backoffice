@@ -63,7 +63,7 @@ export function Templates() {
     (text?: string) => {
       updateParams((prev) => ({
         ...prev,
-        filter: { active: 'true', name: text, sku: text }
+        filter: { name: text, sku: text }
       }))
     },
     [updateParams]
@@ -79,10 +79,20 @@ export function Templates() {
     [updateParams]
   )
 
+  const onHandleCategory = useCallback(
+    (id?: string) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev?.filter || {}), category_id: id }
+      }))
+    },
+    [updateParams]
+  )
+
   const onDelete = useCallback(async () => {
     if (!item.item) return
 
-    const id = toast.loading('Atualizando cliente...')
+    const id = toast.loading('Atualizando produto...')
 
     const service = new ToggleProductTemplate({
       product_template_id: item.item.id
@@ -94,7 +104,7 @@ export function Templates() {
 
     if (result.isRight()) {
       updateItem(result.value, item.next - 1)
-      toast.success('Cliente atualizada com sucesso!')
+      toast.success('Produto atualizada com sucesso!')
       onClose()
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
@@ -204,7 +214,7 @@ export function Templates() {
           onConfirm={onDelete}
           onOpenChange={onOpenChange}
           onClose={onClose}
-          status="inactive"
+          status={item.item?.deleted_at ? 'active' : 'inactive'}
           name={item.item?.name || 'Global'}
         />
       )}
@@ -222,12 +232,11 @@ export function Templates() {
         />
       )}
       <div className="flex flex-row justify-between">
-        <Categories />
+        <Categories onSelected={onHandleCategory} />
         <Table
           items={data}
           columns={columns}
           initialColumns={[
-            'sequence',
             'name',
             'attachment_url',
             'standard_price',
@@ -242,7 +251,7 @@ export function Templates() {
           total={total}
           onSearchChange={onSearchChange}
           searchPlaceholder="Pesquise pelo sku e nome"
-          ariaLabel="Listagem de clientes"
+          ariaLabel="Listagem de produtos"
           emptyContent="Produto não localziada por sku e nome"
           isLoading={loading}
           onNew={handleNew}

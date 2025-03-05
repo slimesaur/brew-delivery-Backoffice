@@ -37,7 +37,11 @@ const reorder = <T,>(list: T[], startIndex: number, endIndex: number): T[] => {
   return result
 }
 
-export function Categories() {
+interface Props {
+  onSelected: (categoryId?: string) => void
+}
+
+export function Categories({ onSelected }: Props) {
   const { data, updateItem, loading } = useServiceList({
     klass: GetCategories,
     params: {
@@ -137,11 +141,16 @@ export function Categories() {
     setItem((old) => {
       const current = data[index]
 
-      if (old.item?.id === current?.id)
+      if (old.item?.id === current?.id) {
+        onSelected(undefined)
+
         return { item: undefined, total: 0, next: 0, previous: 0 }
+      }
+
+      onSelected(current.id)
 
       return {
-        item: data[index],
+        item: current,
         previous: index - 1,
         next: index + 1,
         total: data.length
