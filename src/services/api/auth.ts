@@ -5,6 +5,7 @@ import { Token } from 'dtos'
 import { Cache } from 'services/cache'
 
 import axios from 'axios'
+import { WebSocketService } from './websocket'
 
 export const refreshTokenSchema = z.object({
   access_token: z.string(),
@@ -44,6 +45,7 @@ export class Auth {
     this._token = data
 
     if (this.token) {
+      WebSocketService.updateToken(this.token.access_token)
       this.api.defaults.headers.common.Authorization = `Bearer ${this.token.access_token}`
       void this.cache.set(Auth.AUTH_KEY, this.token)
     } else {

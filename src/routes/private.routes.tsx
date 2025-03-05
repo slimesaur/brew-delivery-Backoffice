@@ -42,7 +42,12 @@ export const groupLinks: GroupLink[] = [
   {
     group_id: 'dashboard',
     links: [
-      { name: 'ADMINISTRAR', path: '/administrar', element: Admin },
+      {
+        name: 'ADMINISTRAR',
+        path: '/administrar',
+        element: Admin,
+        hidden: true
+      },
       {
         name: 'CLIENTES',
         path: '/clientes',
