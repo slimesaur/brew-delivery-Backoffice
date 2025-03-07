@@ -90,6 +90,7 @@ interface TableProps<
   selectionMode?: 'none' | 'single' | 'multiple'
   onSelectionChange?: (data: Selection) => void
   selectedKeys?: Selection
+  rowClassName?: string
 }
 
 export function Table<
@@ -119,7 +120,8 @@ export function Table<
   topContentChildren,
   onSelectionChange,
   selectedKeys,
-  selectionMode = 'none'
+  selectionMode = 'none',
+  rowClassName
 }: TableProps<Data, Keys>) {
   const [visibleColumns, setVisibleColumns] = useState<Selection>(
     new Set(initialColumns)
@@ -364,10 +366,10 @@ export function Table<
         loadingContent={<Spinner color="white" />}
       >
         {(item) => (
-          <TableRow key={item.id}>
+          <TableRow key={item.id} className={rowClassName}>
             {(columnKey) => (
               <TableCell
-                className={`text-nowrap rounded-md ${
+                className={`text-nowrap rounded-md px-0 ${
                   item.deleted_at && 'bg-danger-50'
                 }`}
               >

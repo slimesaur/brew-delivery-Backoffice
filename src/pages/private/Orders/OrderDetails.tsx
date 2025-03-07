@@ -130,7 +130,11 @@ export function OrderDetails({
       </div>
       <div className="p-4">
         <div className="flex justify-end">
-          <Button variant="bordered" color="default" onPress={handlePrint}>
+          <Button
+            variant="bordered"
+            color="default"
+            onPress={() => handlePrint()}
+          >
             Imprimir
           </Button>
           <Button variant="bordered" color="danger" className="ml-4">

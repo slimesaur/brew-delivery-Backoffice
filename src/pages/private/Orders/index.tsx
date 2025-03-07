@@ -132,16 +132,14 @@ export function Orders() {
 
         return (
           <div
-            className={`flex justify-between border-l-3 pl-2 ${color.border}`}
+            className={`my-3 flex justify-between border-l-3 pl-2 ${color.border} `}
           >
             <div className="flex flex-col justify-between">
-              <span className="mb-4 text-lg font-semibold">
-                {model.client_name}
-              </span>
+              <span className="text-lg font-semibold">{model.client_name}</span>
               <span className="text-small opacity-70">{model.display_id}</span>
             </div>
             <div className="flex flex-col items-end justify-between">
-              <span className={`mb-4 text-base font-semibold ${color.color}`}>
+              <span className={`text-base font-semibold ${color.color}`}>
                 {OrderStatusText[model.status]}
               </span>
               <span className="text-small opacity-70">
@@ -176,6 +174,7 @@ export function Orders() {
           emptyContent="Pedido não localziado pelo id ou nome do cliente"
           isLoading={loading}
           onNew={handleNew}
+          rowClassName="border-b-1 border-content1-foreground"
         />
       </div>
       <OrderDetails
