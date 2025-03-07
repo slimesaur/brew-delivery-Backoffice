@@ -21,6 +21,7 @@ import { DateFormats, formatDate } from 'utils'
 import { OrderStatusColor } from './color'
 import NFe from 'components/PDF/Order'
 import { useReactToPrint } from 'react-to-print'
+import { Actions } from './Actions'
 
 interface Props {
   order?: Order
@@ -129,20 +130,19 @@ export function OrderDetails({
         </div>
       </div>
       <div className="p-4">
-        <div className="flex justify-end">
-          <Button
-            variant="bordered"
-            color="default"
-            onPress={() => handlePrint()}
-          >
-            Imprimir
-          </Button>
-          <Button variant="bordered" color="danger" className="ml-4">
-            Recusar pedido
-          </Button>
-          <Button variant="bordered" color="success" className="ml-4">
-            Aceitar pedido
-          </Button>
+        <div className="flex justify-between">
+          <div className="">
+            <Button
+              variant="bordered"
+              color="default"
+              onPress={() => handlePrint()}
+            >
+              Imprimir
+            </Button>
+          </div>
+          <div>
+            <Actions order={order} onUpdate={onClose} />
+          </div>
         </div>
         <div className="mt-4 border-l-2 border-l-danger pl-2">
           <p>

@@ -10,12 +10,13 @@ import {
 export const getOrdersSchema = paginationParamsSchema.extend({
   filter: z
     .object({
-      displayId: z.string().optional()
+      display_id: z.string().optional(),
+      client_name: z.string().optional()
     })
     .optional(),
   sort: z
     .object({
-      displayId: z.string().optional()
+      display_id: z.string().optional()
     })
     .optional()
 })

@@ -52,7 +52,7 @@ export function Orders() {
     (text?: string) => {
       updateParams((prev) => ({
         ...prev,
-        filter: { displayId: text }
+        filter: { display_id: text, client_name: text }
       }))
     },
     [updateParams]
@@ -124,6 +124,23 @@ export function Orders() {
       setSelectedKeys(new Set())
     }
   }, [item])
+
+  useEffect(() => {
+    setItem((prev) => {
+      if (prev.item?.id) {
+        const index = data.findIndex((d) => d.id === prev.item?.id)
+
+        return {
+          item: data[index],
+          total: data.length,
+          next: index + 1,
+          previous: index - 1
+        }
+      }
+
+      return prev
+    })
+  }, [data])
 
   const format = useMemo<FormatRow<Order>>(() => {
     return {
