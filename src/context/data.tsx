@@ -75,6 +75,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     })
 
     return () => {
+      WebSocketService.removeListener('order')
       WebSocketService.stop()
     }
   }, [addOrUpdate])

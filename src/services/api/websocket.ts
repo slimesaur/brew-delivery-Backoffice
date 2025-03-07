@@ -23,6 +23,15 @@ export class WebSocketService {
     }
   }
 
+  static removeListener(event: string) {
+    const callback = this.listeners[event]
+
+    if (this.socket && callback) {
+      this.socket.off(event, callback)
+      delete this.listeners[event]
+    }
+  }
+
   static start() {
     if (!this.token) {
       console.warn('WebSocket não iniciad, precisa do token!')
@@ -54,10 +63,21 @@ export class WebSocketService {
     })
 
     this.socket.on('disconnect', () => {
+      if (this.socket) {
+        for (const [event, callback] of Object.entries(this.listeners)) {
+          this.socket.off(event, callback)
+        }
+      }
       console.log('❌ WebSocket desconectado')
     })
 
     this.socket.on('connect_error', (error) => {
+      if (this.socket) {
+        for (const [event, callback] of Object.entries(this.listeners)) {
+          this.socket.off(event, callback)
+        }
+      }
+
       console.error('🚨 Erro na conexão WebSocket:', error.message)
     })
   }

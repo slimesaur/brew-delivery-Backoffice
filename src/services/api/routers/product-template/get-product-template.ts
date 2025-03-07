@@ -19,7 +19,8 @@ export const getProductTemplatesSchema = paginationParamsSchema.extend({
     .optional(),
   sort: z
     .object({
-      sequence: z.string().optional()
+      sequence: z.string().optional(),
+      name: z.string().optional()
     })
     .optional()
 })
