@@ -1,4 +1,4 @@
-import { Key, useCallback, useMemo, useState } from 'react'
+import { Key, ReactNode, useCallback, useMemo, useState } from 'react'
 import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 import {
@@ -84,6 +84,12 @@ interface TableProps<
   onDelete?: (item: Data) => void
   onView?: (item: Data) => void
   onSortChange?: (data: SortDescriptor) => void
+  hideHeader?: boolean
+  hideColumns?: boolean
+  topContentChildren?: ReactNode
+  selectionMode?: 'none' | 'single' | 'multiple'
+  onSelectionChange?: (data: Selection) => void
+  selectedKeys?: Selection
 }
 
 export function Table<
@@ -107,15 +113,19 @@ export function Table<
   onDelete,
   onEdit,
   onView,
-  onSortChange
+  onSortChange,
+  hideHeader,
+  hideColumns,
+  topContentChildren,
+  onSelectionChange,
+  selectedKeys,
+  selectionMode = 'none'
 }: TableProps<Data, Keys>) {
   const [visibleColumns, setVisibleColumns] = useState<Selection>(
     new Set(initialColumns)
   )
   const [filterValue, setFilterValue] = useState('')
   const textDebounce = useDebounce(filterValue, 1000)
-
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]))
 
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
     column: initialSort?.column || 'id',
@@ -265,19 +275,21 @@ export function Table<
             onValueChange={setFilterValue}
           />
           <div className="flex gap-4">
-            <Select
-              size="sm"
-              variant="bordered"
-              label="Colunas"
-              selectionMode="multiple"
-              placeholder=""
-              items={columns}
-              onSelectionChange={setVisibleColumns}
-              selectedKeys={visibleColumns}
-              className="w-60"
-            >
-              {(item) => <SelectItem key={item.uid}>{item.name}</SelectItem>}
-            </Select>
+            {!hideColumns && (
+              <Select
+                size="sm"
+                variant="bordered"
+                label="Colunas"
+                selectionMode="multiple"
+                placeholder=""
+                items={columns}
+                onSelectionChange={setVisibleColumns}
+                selectedKeys={visibleColumns}
+                className="w-60"
+              >
+                {(item) => <SelectItem key={item.uid}>{item.name}</SelectItem>}
+              </Select>
+            )}
             {onNew && (
               <Button
                 size="lg"
@@ -296,9 +308,19 @@ export function Table<
             Total: {total || 0} itens
           </span>
         </div>
+        {topContentChildren}
       </div>
     )
-  }, [searchPlaceholder, filterValue, columns, visibleColumns, onNew, total])
+  }, [
+    searchPlaceholder,
+    filterValue,
+    columns,
+    visibleColumns,
+    onNew,
+    total,
+    hideColumns,
+    topContentChildren
+  ])
 
   return (
     <TableLib
@@ -308,12 +330,13 @@ export function Table<
       bottomContentPlacement="outside"
       selectedKeys={selectedKeys}
       selectionBehavior="replace"
-      selectionMode="none"
+      selectionMode={selectionMode}
       sortDescriptor={sortDescriptor}
       onSortChange={onSort}
       topContent={topContent}
       topContentPlacement="outside"
-      onSelectionChange={setSelectedKeys}
+      onSelectionChange={onSelectionChange}
+      hideHeader={hideHeader}
       bottomContent={
         hasMore ? (
           <div className="flex w-full justify-center">

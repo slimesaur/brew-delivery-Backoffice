@@ -4213,6 +4213,7 @@ __metadata:
     react-dom: ^18.3.1
     react-router: ^7.1.0
     react-router-dom: 6
+    react-to-print: ^3.0.5
     react-toastify: ^11.0.2
     socket.io-client: ^4.8.1
     tailwindcss: ^3.4.16
@@ -7392,6 +7393,15 @@ __metadata:
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
   checksum: 3ec9280d0e1ae9465a3e0ed50e6fa858bb7c76efcd3e09bb5c2437dd561dd455029a3e9e143ce3a8d1d5108fce654bca0a301ccdfcf177a112b16b2de8bee808
+  languageName: node
+  linkType: hard
+
+"react-to-print@npm:^3.0.5":
+  version: 3.0.5
+  resolution: "react-to-print@npm:3.0.5"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ~19
+  checksum: 0d2dccf5d78fab3d9e4c9cf15c61fe7a14f7b4b46e18a5061031bf067d6cfc523af627b513996410ec98c9812e2229aaec98fee9f51ec4b0d74299e8f2610162
   languageName: node
   linkType: hard
 

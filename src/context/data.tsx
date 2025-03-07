@@ -6,7 +6,7 @@ import {
   useCallback,
   useEffect
 } from 'react'
-import { Company, OrderEvent } from 'dtos'
+import { Company, Order, OrderEvent } from 'dtos'
 import { useAuth } from './auth'
 import { GetCompanies, WebSocketService } from 'services/api'
 
@@ -69,9 +69,9 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     WebSocketService.start()
 
-    WebSocketService.addListener('order', (data: OrderEvent[]) => {
+    WebSocketService.addListener('order', (data: Array<Order | OrderEvent>) => {
       console.log('📩 Evento recebido via WebSocket:', data)
-      addOrUpdate(data)
+      // addOrUpdate(data)
     })
 
     return () => {

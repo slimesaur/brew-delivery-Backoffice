@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+  font-family: 'Courier Prime', monospace;
+}
+
+:root {
+  --heroui-radius-small: 0px;
+  --heroui-radius-medium: 0px;
+  --heroui-radius-large: 0px;
+}

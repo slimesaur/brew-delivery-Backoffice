@@ -14,18 +14,25 @@ export const getFreightsSchema = paginationParamsSchema.extend({
       cnpj: z.string().optional(),
       id: z.string().optional()
     })
-    .optional()
+    .optional(),
+  sort: z.object({}).optional()
 })
 
 export type GetFreightsSchema = z.infer<typeof getFreightsSchema>
 
 export class GetFreights extends Pagination<
   Freight,
-  GetFreightsSchema['filter']
+  GetFreightsSchema['filter'],
+  GetFreightsSchema['sort']
 > {
   protected schema = getFreightsSchema
 
-  protected mount(params: PaginationParams<GetFreightsSchema['filter']>) {
+  protected mount(
+    params: PaginationParams<
+      GetFreightsSchema['filter'],
+      GetFreightsSchema['sort']
+    >
+  ) {
     const parsed = super.mount(params)
 
     return {

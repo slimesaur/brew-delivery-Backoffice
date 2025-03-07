@@ -13,7 +13,7 @@ export function Root() {
 
   return (
     <div className="flex h-screen flex-col">
-      <main className={`${theme} flex-1 bg-background text-foreground`}>
+      <main className={`${theme} size-full bg-background text-foreground`}>
         {loggedIn ? (
           <>
             <Header />

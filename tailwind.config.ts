@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 import defaultTheme from 'tailwindcss/defaultTheme'
 import { heroui } from '@heroui/react'
 
-export default {
+const theme: Config = {
   content: [
     './index.html',
     './src/components/**/*.{mjs,js,ts,jsx,tsx}',
@@ -12,7 +12,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter var', ...defaultTheme.fontFamily.sans]
+        sans: ['Montserrat', 'Inter var', ...defaultTheme.fontFamily.sans],
+        mono: ['Courier Prime', ...defaultTheme.fontFamily.mono]
       },
       colors: {
         gray: {
@@ -27,9 +28,41 @@ export default {
       },
       borderWidth: {
         1: '1px'
+      },
+      borderRadius: {
+        none: '0px',
+        sm: '0px',
+        DEFAULT: '0px',
+        md: '0px',
+        lg: '0px'
       }
     }
   },
   darkMode: 'class',
-  plugins: [heroui()]
-} satisfies Config
+  plugins: [
+    heroui({
+      themes: {
+        dark: {
+          layout: {
+            radius: {
+              large: '0px',
+              medium: '0px',
+              small: '0px'
+            }
+          }
+        },
+        light: {
+          layout: {
+            radius: {
+              large: '0px',
+              medium: '0px',
+              small: '0px'
+            }
+          }
+        }
+      }
+    })
+  ]
+}
+
+export default theme

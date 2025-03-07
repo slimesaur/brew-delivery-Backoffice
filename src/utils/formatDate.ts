@@ -5,7 +5,9 @@ export const DateFormats = {
   FULL: 'DD de MMMM de YYYY', // Data completa por extenso
   SHORT: 'DD/MMM/YYYY', // Data abreviada
   TIME: 'HH:mm:ss', // Apenas horário
-  FULL_DATE_TIME: 'DD/MM/YYYY HH:mm:ss' // Data e horário completos
+  FULL_DATE_TIME: 'DD/MM/YYYY HH:mm:ss', // Data e horário completos
+  TODAY_OR_FULL: 'HH:mm', // Default for today
+  TODAY_OR_DATE: 'HH:mm de DD/MM' // Today shows only time, otherwise date + time
 }
 
 const monthsShort = [
@@ -37,16 +39,29 @@ const monthsFull = [
   'novembro',
   'dezembro'
 ]
-
 export function formatDate(
-  date: Date | string | number,
+  date?: Date | string | number,
   format: string = DateFormats.BR,
   invalidDateMessage: string = 'Invalid date'
 ): string {
-  const parsedDate = new Date(date)
+  const parsedDate = date ? new Date(date) : new Date()
 
   if (isNaN(parsedDate.getTime())) {
     return invalidDateMessage
+  }
+
+  const now = new Date()
+
+  const isToday =
+    parsedDate.getDate() === now.getDate() &&
+    parsedDate.getMonth() === now.getMonth() &&
+    parsedDate.getFullYear() === now.getFullYear()
+
+  if (
+    format === DateFormats.TODAY_OR_FULL ||
+    format === DateFormats.TODAY_OR_DATE
+  ) {
+    format = isToday ? DateFormats.TODAY_OR_FULL : DateFormats.TODAY_OR_DATE
   }
 
   const year = parsedDate.getFullYear()

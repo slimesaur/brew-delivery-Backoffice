@@ -1,0 +1,42 @@
+import { z } from 'zod'
+
+import { Order } from 'dtos'
+import {
+  Pagination,
+  PaginationParams,
+  paginationParamsSchema
+} from 'services/api/pagination'
+
+export const getOrdersSchema = paginationParamsSchema.extend({
+  filter: z
+    .object({
+      displayId: z.string().optional()
+    })
+    .optional(),
+  sort: z
+    .object({
+      displayId: z.string().optional()
+    })
+    .optional()
+})
+
+export type GetOrdersSchema = z.infer<typeof getOrdersSchema>
+
+export class GetOrders extends Pagination<
+  Order,
+  GetOrdersSchema['filter'],
+  GetOrdersSchema['sort']
+> {
+  protected schema = getOrdersSchema
+
+  protected mount(
+    params: PaginationParams<GetOrdersSchema['filter'], GetOrdersSchema['sort']>
+  ) {
+    const parsed = super.mount(params)
+
+    return {
+      ...parsed,
+      uri: '/orders'
+    }
+  }
+}
