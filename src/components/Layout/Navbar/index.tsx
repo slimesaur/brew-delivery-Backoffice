@@ -1,5 +1,5 @@
 import { useAuth } from 'context/auth'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
@@ -31,9 +31,20 @@ export function Navbar() {
     }
   }, [navigate, pathname, user])
 
+  const routes = useMemo(() => {
+    return groupLinks
+      .map((g) => ({
+        ...g,
+        links: g.links.filter(
+          (l) => !(l.hidden || (l.need_admin && !user?.is_admin))
+        )
+      }))
+      .filter((g) => !(!g.links.length || (g.need_admin && !user?.is_admin)))
+  }, [user])
+
   return (
     <nav className="flex max-w-full flex-row items-center justify-center bg-background p-1 text-foreground shadow-md">
-      {groupLinks.map((group) => (
+      {routes.map((group) => (
         <ul
           key={group.group_id}
           className="m-0 flex flex-1 items-center justify-evenly"
@@ -45,7 +56,7 @@ export function Navbar() {
               className={({ isActive }) =>
                 `m-0 rounded-md px-4 py-2 text-center align-middle text-sm hover:bg-gray-800 hover:text-white ${
                   isActive ? 'bg-gray-900 text-white' : ''
-                } ${link.hidden ? 'hidden' : ''}`
+                }`
               }
             >
               {link.name}

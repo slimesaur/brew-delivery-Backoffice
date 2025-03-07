@@ -1,9 +1,10 @@
 import { z } from 'zod'
 
-import { right } from 'utils/either'
+import { left, right } from 'utils/either'
 import { Token } from 'dtos'
 
 import { Api } from 'services/api/api'
+import { UserWithoutPermissionError } from 'errors/apis'
 
 export const signInCodeSchema = z.object({
   email: z.string().email(),
@@ -24,6 +25,10 @@ export class SignInCode extends Api<SignInCodeSchema, SignInCodeResponse> {
       '/sessions/code',
       parsed
     )
+
+    if (!data.user.is_admin || !data.user.is_employee) {
+      return left(new UserWithoutPermissionError({}))
+    }
 
     const expiresAt = new Date()
 
