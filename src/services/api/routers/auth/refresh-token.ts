@@ -15,7 +15,7 @@ export class RefreshToken extends Api<undefined, Token> {
 
     if (!this.token) return left(new TokenExpiredError({}))
 
-    if (!this.token.user.is_admin || !this.token.user.is_employee) {
+    if (!this.token.user.is_admin && !this.token.user.is_employee) {
       return left(new UserWithoutPermissionError({}))
     }
 
