@@ -7,9 +7,9 @@ import { Table, Column, FormatRow } from 'components/Table'
 import { useServiceList } from 'hooks'
 
 import { GetOrders } from 'services/api'
+import { DateFormats, formatDate } from 'utils'
 
 import { OrderDetails } from './OrderDetails'
-import { DateFormats, formatDate } from 'utils'
 import { OrderStatusColor } from './color'
 
 const columns: Column<keyof Order>[] = [

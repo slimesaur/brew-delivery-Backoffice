@@ -3,30 +3,30 @@ import { toast } from 'react-toastify'
 import { Button } from 'components/Buttons'
 
 import { Order } from 'dtos'
-import { StartOrderPreparation } from 'services/api'
+import { MarkOrderReady } from 'services/api'
 
 interface Props {
   order: Order
   onUpdate: (order: Order) => void
 }
 
-export function StartOrderPreparationButton({ order, onUpdate }: Props) {
+export function MarkOrderReadyButton({ order, onUpdate }: Props) {
   const onHandle = async () => {
-    const id = toast.loading('Iniciando preparação...')
+    const id = toast.loading('Marcando pedido como pronto...')
 
-    const service = new StartOrderPreparation({ order_id: order.id })
+    const service = new MarkOrderReady({ order_id: order.id })
 
     const result = await service.execute()
 
     toast.dismiss(id)
 
     if (result.isRight()) {
-      toast.success('Preparação iniciada com sucesso!')
+      toast.success('Pedido marcado como pronto!')
       onUpdate({
         ...order,
-        meta: {
-          ...(order.meta || {}),
-          start_preparation: true
+        metadata: {
+          ...(order.metadata || {}),
+          mark_as_ready: true
         }
       })
     } else if (result.isLeft()) {
@@ -46,16 +46,21 @@ export function StartOrderPreparationButton({ order, onUpdate }: Props) {
     }
   }
 
-  if (order.status !== 'APPROVED' || order.meta?.start_preparation) return null
+  if (
+    order.status !== 'APPROVED' ||
+    order?.metadata?.mark_as_ready ||
+    !order.metadata?.start_preparation
+  )
+    return null
 
   return (
     <Button
       variant="bordered"
-      color="warning"
+      color="primary"
       className="ml-4"
       onPress={onHandle}
     >
-      Iniciar Preparação
+      Marcar como Pronto
     </Button>
   )
 }

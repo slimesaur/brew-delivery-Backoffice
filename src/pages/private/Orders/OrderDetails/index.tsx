@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import {
   getKeyValue,
   Table,
@@ -16,11 +16,12 @@ import { CouponTypeText, Order, PaymentMethodText } from 'dtos'
 import { useForm } from 'hooks'
 
 import { CreateOrder, CreateOrderSchema, createOrderSchema } from 'services/api'
-import { DateFormats, formatDate } from 'utils'
+import { Amount, DateFormats, formatDate } from 'utils'
 
-import { OrderStatusColor } from './color'
-import NFe from 'components/PDF/Order'
-import { useReactToPrint } from 'react-to-print'
+import { OrderStatusColor } from '../color'
+
+import { OrderPDF } from 'components'
+
 import { Actions } from './Actions'
 
 interface Props {
@@ -45,12 +46,6 @@ export function OrderDetails({
     initialValues: {
       ...(order || {})
     }
-  })
-
-  const nfRef = useRef(null)
-
-  const handlePrint = useReactToPrint({
-    contentRef: nfRef
   })
 
   useEffect(() => {
@@ -100,7 +95,6 @@ export function OrderDetails({
 
   return (
     <div className="sticky top-4 flex h-full flex-1 flex-col rounded-lg bg-content1 shadow-md">
-      <NFe order={order} ref={nfRef} />
       <div
         className={`flex flex-row justify-between rounded-t-lg ${color.bg} ${color.color} p-4`}
       >
@@ -132,13 +126,13 @@ export function OrderDetails({
       <div className="p-4">
         <div className="flex justify-between">
           <div className="">
-            <Button
-              variant="bordered"
-              color="default"
-              onPress={() => handlePrint()}
-            >
-              Imprimir
-            </Button>
+            <OrderPDF order={order}>
+              {(onPrint) => (
+                <Button variant="bordered" color="default" onPress={onPrint}>
+                  Imprimir
+                </Button>
+              )}
+            </OrderPDF>
           </div>
           <div>
             <Actions order={order} onUpdate={onClose} />
@@ -151,16 +145,33 @@ export function OrderDetails({
           <p>
             <strong>CPF:</strong> {order.recipient_document}
           </p>
+          <br />
           <p>
             <strong>Endereço:</strong> {order.delivery_address},{' '}
             {order.delivery_neighborhood}, {order.delivery_city}
+            {order.delivery_complement && (
+              <>
+                <br />
+                <strong>Complemento:</strong> {order.delivery_complement}
+              </>
+            )}
+            {order.delivery_instructions && (
+              <>
+                <br />
+                <strong>Instruções de entrega:</strong>{' '}
+                {order.delivery_instructions}
+              </>
+            )}
           </p>
+          <br />
           {order.payments.length ? (
             <p>
               <strong>Forma de pagamento:</strong>
+              <br />
               {order.payments.map((payment) => (
                 <span className="uppercase" key={payment.id}>
-                  - {PaymentMethodText[payment.method]} - {payment.amount}
+                  {PaymentMethodText[payment.method]} -{' '}
+                  {new Amount({ amount: payment.amount }).formatted}
                 </span>
               ))}
             </p>
@@ -201,7 +212,8 @@ export function OrderDetails({
             columns={[
               { key: 'quantity', label: 'quantidade' },
               { key: 'name', label: 'nome' },
-              { key: 'sku', label: 'sku' }
+              { key: 'sku', label: 'sku' },
+              { key: 'ean', label: 'ean' }
             ]}
           >
             {(column) => (

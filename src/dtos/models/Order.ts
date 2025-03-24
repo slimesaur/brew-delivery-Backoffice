@@ -67,7 +67,7 @@ export interface Order {
   discount: number
   subtotal: number
   total: number
-  meta: Record<any, any>
+  metadata: Record<any, any>
   events: OrderEvent[]
   lines: OrderLine[]
   coupons: OrderCoupon[]
