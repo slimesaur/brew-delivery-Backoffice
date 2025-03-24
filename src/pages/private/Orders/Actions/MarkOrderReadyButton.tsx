@@ -46,7 +46,12 @@ export function MarkOrderReadyButton({ order, onUpdate }: Props) {
     }
   }
 
-  if (order.status !== 'APPROVED' || order?.meta?.mark_as_ready) return null
+  if (
+    order.status !== 'APPROVED' ||
+    order?.meta?.mark_as_ready ||
+    !order.meta?.start_preparation
+  )
+    return null
 
   return (
     <Button

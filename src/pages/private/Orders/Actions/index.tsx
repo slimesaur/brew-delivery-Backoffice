@@ -16,11 +16,11 @@ export function Actions({ order, onUpdate }: Props) {
   return (
     <>
       <AcceptButton order={order} onUpdate={onUpdate} />
-      <DispatchOrderButton order={order} onUpdate={onUpdate} />
-      <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
       <RejectButton order={order} onUpdate={onUpdate} />
-      <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
       <StartOrderPreparationButton order={order} onUpdate={onUpdate} />
+      <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
+      <DispatchOrderButton order={order} onUpdate={onUpdate} />
+      <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
     </>
   )
 }
