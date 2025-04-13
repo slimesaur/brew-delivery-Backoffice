@@ -13,7 +13,7 @@ export const getCompaniesSchema = paginationParamsSchema.extend({
       name: z.string().optional(),
       cnpj: z.string().optional(),
       id: z.string().optional(),
-      active: z.boolean().optional()
+      desactive: z.boolean().optional()
     })
     .optional(),
   sort: z

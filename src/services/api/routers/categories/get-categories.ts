@@ -13,7 +13,8 @@ export const getCategoriesSchema = paginationParamsSchema.extend({
       name: z.string().optional(),
       cnpj: z.string().optional(),
       id: z.string().optional(),
-      parent_id: z.string().optional().nullable()
+      parent_id: z.string().optional().nullable(),
+      desactive: z.boolean().optional()
     })
     .optional(),
   sort: z

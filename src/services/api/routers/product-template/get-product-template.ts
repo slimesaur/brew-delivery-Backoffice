@@ -13,7 +13,7 @@ export const getProductTemplatesSchema = paginationParamsSchema.extend({
       name: z.string().optional(),
       sku: z.string().optional(),
       category_id: z.string().optional(),
-      active: z.string().optional(),
+      desactive: z.string().optional(),
       id: z.string().optional()
     })
     .optional(),
