@@ -30,7 +30,7 @@ export class SignInPassword extends Api<
       parsed
     )
 
-    if (!data.user.is_admin || !data.user.is_employee) {
+    if (!data.user.is_admin && !data.user.is_employee) {
       return left(new UserWithoutPermissionError({}))
     }
 
