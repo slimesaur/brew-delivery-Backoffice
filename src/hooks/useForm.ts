@@ -30,42 +30,48 @@ export function useForm<
   const valuesRef = useRef<Values>(initialValues as Values)
 
   const onChange = useCallback(
-    (field: keyof Values) => (event: ChangeEvent<HTMLInputElement>) => {
-      let value: Values[keyof Values]
+    <T extends keyof Values>(
+      field: T,
+      formatter?: (value: Values[T]) => Values[T]
+    ) =>
+      (event: ChangeEvent<HTMLInputElement>) => {
+        let value: Values[T]
 
-      if (event.target.type === 'file') {
-        value =
-          (event.target.files?.[0] as Values[keyof Values]) ||
-          (null as Values[keyof Values])
-      } else {
-        value = event.target.value as Values[keyof Values]
-      }
-
-      let fieldError: string | undefined
-
-      try {
-        const shape = schema.shape[field as string]
-        shape.parse(value)
-      } catch (error) {
-        if (error instanceof ZodError) {
-          fieldError = error.errors[0]?.message
+        if (event.target.type === 'file') {
+          value = (event.target.files?.[0] as Values[T]) || (null as Values[T])
+        } else {
+          value = event.target.value as Values[T]
         }
-      }
 
-      valuesRef.current[field] = value
-
-      setFormState((prevState) => ({
-        ...prevState,
-        values: {
-          ...prevState.values,
-          [field]: value
-        },
-        errors: {
-          ...prevState.errors,
-          [field]: fieldError
+        if (formatter) {
+          value = formatter(value)
         }
-      }))
-    },
+
+        let fieldError: string | undefined
+
+        try {
+          const shape = schema.shape[field as string]
+          shape.parse(value)
+        } catch (error) {
+          if (error instanceof ZodError) {
+            fieldError = error.errors[0]?.message
+          }
+        }
+
+        valuesRef.current[field] = value
+
+        setFormState((prevState) => ({
+          ...prevState,
+          values: {
+            ...prevState.values,
+            [field]: value
+          },
+          errors: {
+            ...prevState.errors,
+            [field]: fieldError
+          }
+        }))
+      },
     [schema]
   )
 

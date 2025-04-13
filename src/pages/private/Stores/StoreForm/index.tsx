@@ -15,7 +15,7 @@ import {
   CreateCompanySchema,
   UpdateCompany
 } from 'services/api'
-import { fetchPostalCode } from 'utils'
+import { fetchPostalCode, formatDocument, formatPhone } from 'utils'
 
 interface Props {
   company?: Company
@@ -135,7 +135,7 @@ export function StoreForm({
             name="cnpj"
             label="CNPJ"
             value={values?.cnpj}
-            onChange={onChange('cnpj')}
+            onChange={onChange('cnpj', formatDocument)}
             description="informe um CNPJ válido"
           />
         </div>
@@ -146,7 +146,7 @@ export function StoreForm({
             name="phone"
             label="telefone"
             value={values?.phone}
-            onChange={onChange('phone')}
+            onChange={onChange('phone', formatPhone)}
             description="informe um telefone válido"
             className="mr-5"
           />
@@ -271,6 +271,7 @@ export function StoreForm({
 
         <div className="flex w-full justify-between">
           <Input
+            isRequired
             name="tax"
             label="taxa (%)"
             type="number"
