@@ -1,7 +1,10 @@
 import { useCallback, useEffect } from 'react'
 import { toast } from 'react-toastify'
 import { Form } from '@heroui/react'
-import { ArrowPathIcon } from '@heroicons/react/16/solid'
+import {
+  ArrowPathIcon,
+  ArrowTopRightOnSquareIcon
+} from '@heroicons/react/16/solid'
 
 import { Company } from 'dtos'
 
@@ -96,6 +99,13 @@ export function StoreForm({
       setValue('country', result.country)
     }
   }, [setValue, values.postal_code])
+
+  const handleOnViewMaps = useCallback(() => {
+    window.open(
+      `https://www.google.com/maps/search/?api=1&query=${values.latitude},${values.longitude}`,
+      '_blank'
+    )
+  }, [values.longitude, values.latitude])
 
   useEffect(() => {
     reset(company || {})
@@ -265,6 +275,16 @@ export function StoreForm({
             onChange={onChange('longitude')}
             description="informe a longitude"
           />
+
+          <Button
+            isIconOnly
+            onPress={handleOnViewMaps}
+            variant="light"
+            aria-label="Ver no mapa"
+            className="mx-2 mt-1"
+          >
+            <ArrowTopRightOnSquareIcon className="size-4" />
+          </Button>
         </div>
 
         <p className="flex self-start">Informações do sistema</p>
