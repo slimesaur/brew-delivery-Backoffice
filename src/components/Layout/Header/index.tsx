@@ -3,6 +3,7 @@ import { StatusIndicator } from './Status'
 import { LocationSelector } from './LocationSelector'
 import { UserProfile } from './UserProfile'
 import { Theme } from './Theme'
+import { Song } from './Song'
 
 export function Header() {
   return (
@@ -15,6 +16,7 @@ export function Header() {
           </div>
 
           <div className="flex items-center space-x-6">
+            <Song />
             <StatusIndicator />
             <Theme />
 

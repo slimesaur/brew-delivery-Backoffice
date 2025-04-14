@@ -13,4 +13,5 @@ export interface OrderLine {
   subtotal: number
   total: number
   unit_price: number
+  metadata?: Record<string, any>
 }

@@ -4,6 +4,7 @@ import { Button } from 'components/Buttons'
 
 import { Order } from 'dtos'
 import { AcceptOrder } from 'services/api'
+import { useNotify } from 'context/notify'
 
 interface Props {
   order: Order
@@ -11,8 +12,11 @@ interface Props {
 }
 
 export function AcceptButton({ order, onUpdate }: Props) {
+  const { remove } = useNotify()
+
   const onHandle = async () => {
     const id = toast.loading('Atualizando pedido...')
+    remove(order.id)
 
     const service = new AcceptOrder({
       order_id: order.id

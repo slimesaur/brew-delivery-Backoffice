@@ -15,9 +15,7 @@ export class MapErrorBoundary extends Component<Props, State> {
     this.state = { hasError: false }
   }
 
-  static getDerivedStateFromError(_: Error): State {
-    console.log(_)
-
+  static getDerivedStateFromError(): State {
     return { hasError: true }
   }
 

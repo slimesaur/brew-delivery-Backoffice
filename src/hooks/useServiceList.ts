@@ -21,6 +21,30 @@ export type UseServiceListProps<
   loadOnStart?: boolean
   mode?: 'page' | 'infinity'
   filter?: (prev: Item[], update: Item[]) => Item[]
+  sort?: (prev: Item, update: Item) => number
+}
+
+export interface UseServiceList<
+  Item,
+  Filter extends CustomExtends = Record<string, any>,
+  Sort extends CustomExtends = Record<string, any>
+> {
+  data: Item[]
+  error: AppError | null
+  loading: boolean
+  total: number
+  totalPages: number
+  onLoadMore: () => void
+  updateItem: (item: Item, indexToUpdate?: number) => void
+  params: PaginationParams<Filter, Sort>
+  updateParams: (
+    values:
+      | PaginationParams<Filter, Sort>
+      | ((
+          state: PaginationParams<Filter, Sort>
+        ) => PaginationParams<Filter, Sort>)
+  ) => void
+  hasMore: boolean
 }
 
 const defaultPagination = { limit: 40, page: 0 }
@@ -50,8 +74,13 @@ export function useServiceList<
   params,
   loadOnStart,
   mode = 'infinity',
-  filter = defaultFilter
-}: UseServiceListProps<Item, Filter, Sort>) {
+  filter = defaultFilter,
+  sort
+}: UseServiceListProps<Item, Filter, Sort>): UseServiceList<
+  Item,
+  Filter,
+  Sort
+> {
   const [data, setData] = useState(initialData)
   const [error, setError] = useState<AppError | null>(null)
   const [loading, setLoading] = useState(true)
@@ -59,7 +88,7 @@ export function useServiceList<
   const [totalPages, setTotalPages] = useState(0)
   const isFirst = useRef(true)
 
-  const [pagination, setPagination] = useState({
+  const [pagination, setPagination] = useState<PaginationParams<Filter, Sort>>({
     ...defaultPagination,
     ...(params || {})
   })
@@ -86,7 +115,15 @@ export function useServiceList<
           const { data, total, total_pages } = result.value
 
           setData((prev) => {
-            if (mode === 'infinity') return filter(prev, data)
+            if (mode === 'infinity') {
+              const filtered = filter(prev, data)
+
+              if (sort) {
+                filtered.sort((a, b) => sort(a, b))
+              }
+
+              return filtered
+            }
 
             return data
           })
@@ -105,7 +142,7 @@ export function useServiceList<
   }, [pagination])
 
   const onLoadMore = useCallback(() => {
-    setPagination((prev) => ({ ...prev, page: prev.page + 1 }))
+    setPagination((prev) => ({ ...prev, page: (prev.page ?? 0) + 1 }))
   }, [])
 
   const updateParams = useCallback(
@@ -116,27 +153,34 @@ export function useServiceList<
     []
   )
 
-  const updateItem = useCallback((item: Item, indexToUpdate?: number) => {
-    setData((prev) => {
-      let index = indexToUpdate
+  const updateItem = useCallback(
+    (item: Item, indexToUpdate?: number) => {
+      setData((prev) => {
+        let index = indexToUpdate
 
-      if (index !== undefined) {
-        index = prev.findIndex((element) => isEqual(item, element, 'id'))
-      }
-
-      const copy = [...prev]
-
-      if (typeof index === 'number') {
-        if (index >= 0) copy[index] = item
-
-        if (index === -1) {
-          copy.push(item)
+        if (index === undefined) {
+          index = prev.findIndex((element) => isEqual(item, element, 'id'))
         }
-      }
 
-      return copy
-    })
-  }, [])
+        const copy = [...prev]
+
+        if (typeof index === 'number') {
+          if (index >= 0) copy[index] = item
+
+          if (index === -1) {
+            copy.push(item)
+          }
+        }
+
+        if (sort) {
+          return copy.sort((a, b) => sort(a, b))
+        }
+
+        return copy
+      })
+    },
+    [sort]
+  )
 
   return {
     data,
@@ -148,6 +192,6 @@ export function useServiceList<
     updateItem,
     params: pagination,
     updateParams: updateParams,
-    hasMore: pagination?.page + 1 < totalPages
+    hasMore: (pagination?.page ?? 0) + 1 < totalPages
   }
 }

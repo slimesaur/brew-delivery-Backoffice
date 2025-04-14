@@ -3,23 +3,33 @@ import {
   useContext,
   useState,
   ReactNode,
-  useCallback,
   useEffect
 } from 'react'
-import { Company, Order, OrderEvent } from 'dtos'
+import { useNavigate } from 'react-router-dom'
+
+import { Company, Order } from 'dtos'
 import { useAuth } from './auth'
-import { GetCompanies, WebSocketService } from 'services/api'
+import {
+  GetCompanies,
+  GetOrders,
+  GetOrdersSchema,
+  WebSocketService
+} from 'services/api'
+import { useServiceList, UseServiceList } from 'hooks'
+import { useNotify } from './notify'
 
 type CompanyOrNull = Company | null
 
 type DataContextType = {
   company: CompanyOrNull
-  events: OrderEvent[]
   setCompany: (
     company: CompanyOrNull | ((prevCompany: CompanyOrNull) => CompanyOrNull)
   ) => void
-  addOrUpdate: (events: OrderEvent[]) => void
-  remove: (events: OrderEvent[]) => void
+  orders: UseServiceList<
+    Order,
+    GetOrdersSchema['filter'],
+    GetOrdersSchema['sort']
+  >
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined)
@@ -27,22 +37,18 @@ const DataContext = createContext<DataContextType | undefined>(undefined)
 export const DataProvider = ({ children }: { children: ReactNode }) => {
   const { user, loggedIn, loading } = useAuth()
   const [company, setCompany] = useState<CompanyOrNull>(null)
-  const [events, setEvents] = useState<OrderEvent[]>([])
+  const { add } = useNotify()
+  const navigate = useNavigate()
 
-  const addOrUpdate = useCallback((newEvents: OrderEvent[]) => {
-    setEvents((prevEvents) =>
-      [...newEvents, ...prevEvents].filter(
-        (event, index, self) =>
-          index === self.findIndex((e) => e.id === event.id)
-      )
-    )
-  }, [])
+  const { updateItem, data, ...orders } = useServiceList({
+    klass: GetOrders,
+    sort: (a, b) => {
+      const dateA = new Date(a.created_at)
+      const dateB = new Date(b.created_at)
 
-  const remove = useCallback((removeEvents: OrderEvent[]) => {
-    setEvents((prevEvents) =>
-      prevEvents.filter((event) => !removeEvents.some((e) => e.id === event.id))
-    )
-  }, [])
+      return dateB.getTime() - dateA.getTime()
+    }
+  })
 
   useEffect(() => {
     const fetchCompany = async () => {
@@ -67,27 +73,75 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   }, [loggedIn])
 
   useEffect(() => {
-    WebSocketService.start()
+    if (loading) return
 
-    WebSocketService.addListener('order', (data: Array<Order | OrderEvent>) => {
-      console.log('📩 Evento recebido via WebSocket:', data)
-      // addOrUpdate(data)
+    if (!loggedIn) return
+
+    WebSocketService.start()
+    console.log('🔌 WebSocketService.start()')
+
+    const buffer = new Map<string, Order>()
+    let debounceTimer: NodeJS.Timeout | null = null
+    const DEBOUNCE_INTERVAL = 5 * 1000
+
+    WebSocketService.addListener('order', (data: Array<Order>) => {
+      const parsed = Array.isArray(data) ? data : [data]
+
+      parsed.forEach((order) => {
+        buffer.set(order.id.toString(), order)
+      })
+
+      if (!debounceTimer) {
+        debounceTimer = setTimeout(() => {
+          const batchedOrders = Array.from(buffer.values())
+
+          batchedOrders.forEach((order) => {
+            updateItem(order)
+          })
+
+          buffer.clear()
+          debounceTimer = null
+        }, DEBOUNCE_INTERVAL)
+      }
     })
 
     return () => {
       WebSocketService.removeListener('order')
       WebSocketService.stop()
     }
-  }, [addOrUpdate])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, loggedIn])
+
+  useEffect(() => {
+    const needActions = data.filter((order) => order.status === 'PENDING')
+
+    needActions.map((order) => {
+      add({
+        id: order.id,
+        message: `Pedido ${
+          order.display_id || order.client_name
+        } está pendente`,
+        options: {
+          type: 'info',
+          onClick: () => {
+            navigate(`/?order=${order.id}`)
+          }
+        },
+        sound: true
+      })
+    })
+  }, [add, data, navigate])
 
   return (
     <DataContext.Provider
       value={{
         company,
-        events,
         setCompany,
-        addOrUpdate,
-        remove
+        orders: {
+          ...orders,
+          data,
+          updateItem
+        }
       }}
     >
       {children}

@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDisclosure, Selection } from '@heroui/react'
+import { useSearchParams } from 'react-router-dom'
 
 import { Order, OrderStatusText } from 'dtos'
 
 import { Table, Column, FormatRow } from 'components/Table'
-import { useServiceList } from 'hooks'
 
-import { GetOrders } from 'services/api'
+import { useData } from 'context/data'
+
 import { DateFormats, formatDate } from 'utils'
 
 import { OrderDetails } from './OrderDetails'
@@ -21,16 +22,17 @@ const columns: Column<keyof Order>[] = [
 
 export function Orders() {
   const {
-    data,
-    updateItem,
-    hasMore,
-    total,
-    loading,
-    onLoadMore,
-    updateParams
-  } = useServiceList({
-    klass: GetOrders
-  })
+    orders: {
+      data,
+      updateItem,
+      hasMore,
+      total,
+      loading,
+      onLoadMore,
+      updateParams
+    }
+  } = useData()
+  const [searchParams] = useSearchParams()
 
   const { onOpen, onClose } = useDisclosure()
 
@@ -126,6 +128,22 @@ export function Orders() {
   }, [item])
 
   useEffect(() => {
+    const orderId = searchParams.get('order')
+
+    if (orderId) {
+      const index = data.findIndex((d) => d.id === orderId)
+
+      setItem({
+        item: data[index],
+        total: data.length,
+        next: index + 1,
+        previous: index - 1
+      })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams])
+
+  useEffect(() => {
     setItem((prev) => {
       if (prev.item?.id) {
         const index = data.findIndex((d) => d.id === prev.item?.id)
@@ -138,7 +156,10 @@ export function Orders() {
         }
       }
 
-      return prev
+      return {
+        ...prev,
+        total: data.length
+      }
     })
   }, [data])
 

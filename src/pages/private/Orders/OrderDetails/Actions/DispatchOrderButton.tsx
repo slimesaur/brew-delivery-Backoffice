@@ -43,7 +43,7 @@ export function DispatchOrderButton({ order, onUpdate }: Props) {
     }
   }
 
-  if (order.status !== 'APPROVED' || !order.metadata.mark_as_ready) return null
+  if (order.status !== 'APPROVED' || !order.metadata?.mark_as_ready) return null
 
   return (
     <Button

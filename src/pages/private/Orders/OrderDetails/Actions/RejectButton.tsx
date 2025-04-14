@@ -5,6 +5,7 @@ import { Order } from 'dtos'
 import { ListCancellationReasons, rejectOrder } from 'services/api'
 
 import { Drawer, Input, Button } from 'components'
+import { useNotify } from 'context/notify'
 
 interface Props {
   order: Order
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function RejectButton({ order, onUpdate }: Props) {
+  const { remove } = useNotify()
   const [isOpen, setIsOpen] = useState(false)
   const [loadingReasons, setLoadingReasons] = useState(false)
 
@@ -23,23 +25,27 @@ export function RejectButton({ order, onUpdate }: Props) {
   const [isManualInput, setIsManualInput] = useState(false)
 
   useEffect(() => {
-    if (order.provider !== 'BACKOFFICE') {
-      setLoadingReasons(true)
-      const listService = new ListCancellationReasons({ order_id: order.id })
+    if (isOpen) {
+      if (order.provider !== 'BACKOFFICE') {
+        setLoadingReasons(true)
+        const listService = new ListCancellationReasons({ order_id: order.id })
 
-      listService.execute().then((result) => {
-        setLoadingReasons(false)
+        listService.execute().then((result) => {
+          setLoadingReasons(false)
 
-        if (result.isRight()) {
-          setReasons(result.value)
-        } else {
-          toast.error('Erro ao buscar motivos de cancelamento.')
-        }
-      })
+          if (result.isRight()) {
+            setReasons(result.value)
+          } else {
+            toast.error('Erro ao buscar motivos de cancelamento.')
+          }
+        })
+      }
     }
-  }, [order.provider, order.id])
+  }, [order.provider, order.id, isOpen])
 
   const onSubmit = async () => {
+    remove(order.id)
+
     if (!selectedReason && !isManualInput) {
       return toast.error('Selecione um motivo de cancelamento.')
     }
@@ -105,7 +111,7 @@ export function RejectButton({ order, onUpdate }: Props) {
         className="ml-4"
         onPress={() => setIsOpen(true)}
       >
-        Cancelar Pedido
+        Rejeitar Pedido
       </Button>
 
       <Drawer
@@ -123,7 +129,7 @@ export function RejectButton({ order, onUpdate }: Props) {
             <p>Carregando motivos...</p>
           ) : (
             <>
-              {order.provider !== 'BACKOFFICE' && reasons.length > 0 ? (
+              {reasons.length ? (
                 <div className="flex flex-col gap-2">
                   {reasons.map((reason) => (
                     <Button

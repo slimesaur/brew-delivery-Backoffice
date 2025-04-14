@@ -23,21 +23,23 @@ export function RequestOrderCancellationButton({ order, onUpdate }: Props) {
   const [isManualInput, setIsManualInput] = useState(false)
 
   useEffect(() => {
-    if (order.provider !== 'BACKOFFICE') {
-      setLoadingReasons(true)
-      const listService = new ListCancellationReasons({ order_id: order.id })
+    if (isOpen) {
+      if (order.provider !== 'BACKOFFICE') {
+        setLoadingReasons(true)
+        const listService = new ListCancellationReasons({ order_id: order.id })
 
-      listService.execute().then((result) => {
-        setLoadingReasons(false)
+        listService.execute().then((result) => {
+          setLoadingReasons(false)
 
-        if (result.isRight()) {
-          setReasons(result.value)
-        } else {
-          toast.error('Erro ao buscar motivos de cancelamento.')
-        }
-      })
+          if (result.isRight()) {
+            setReasons(result.value)
+          } else {
+            toast.error('Erro ao buscar motivos de cancelamento.')
+          }
+        })
+      }
     }
-  }, [order.provider, order.id])
+  }, [order.provider, order.id, isOpen])
 
   const onSubmit = async () => {
     if (!selectedReason && !isManualInput) {

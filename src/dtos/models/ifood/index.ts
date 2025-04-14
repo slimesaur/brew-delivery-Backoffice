@@ -1,3 +1,4 @@
 export * from './enums'
-export * from './ifood'
+export * from './detail'
+export * from './bag'
 export * from './events'

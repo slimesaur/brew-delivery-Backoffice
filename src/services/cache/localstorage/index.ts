@@ -1,4 +1,4 @@
-import { CacheRepository } from '../types'
+import { CacheRepository, Options } from '../types'
 
 interface Storage<T> {
   value: T
@@ -14,7 +14,7 @@ export class LocalStorage extends CacheRepository {
 
     localStorage.setItem(key, JSON.stringify(storage))
   }
-  async get<T>(key: string): Promise<T | null> {
+  async get<T>(key: string, options?: Options): Promise<T | null> {
     const storage = localStorage.getItem(key)
 
     if (!storage) {
@@ -23,10 +23,14 @@ export class LocalStorage extends CacheRepository {
 
     const { value, expiry } = JSON.parse(storage) as Storage<T>
 
-    if (expiry !== 0 && expiry < Date.now()) {
-      localStorage.removeItem(key)
+    const { useValueExpiry } = options || {}
 
-      return null
+    if (!useValueExpiry) {
+      if (expiry !== 0 && expiry < Date.now()) {
+        localStorage.removeItem(key)
+
+        return null
+      }
     }
 
     return Promise.resolve(value)

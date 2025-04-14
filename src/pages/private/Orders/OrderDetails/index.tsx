@@ -1,6 +1,5 @@
-import { useEffect } from 'react'
+import { Key, useCallback } from 'react'
 import {
-  getKeyValue,
   Table,
   TableBody,
   TableCell,
@@ -8,21 +7,27 @@ import {
   TableHeader,
   TableRow
 } from '@heroui/react'
-import { toast } from 'react-toastify'
 import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/16/solid'
 
 import { Button } from 'components'
-import { CouponTypeText, Order, PaymentMethodText } from 'dtos'
-import { useForm } from 'hooks'
+import { Order, OrderLine } from 'dtos'
 
-import { CreateOrder, CreateOrderSchema, createOrderSchema } from 'services/api'
-import { Amount, DateFormats, formatDate } from 'utils'
+import { DateFormats, formatDate } from 'utils'
 
 import { OrderStatusColor } from '../color'
 
 import { OrderPDF } from 'components'
 
 import { Actions } from './Actions'
+import { Payments } from './Payments'
+import { Coupons } from './Coupons'
+import { Taxes } from './Taxes'
+
+interface Item {
+  id: string
+  name: string
+  quantity: number
+}
 
 interface Props {
   order?: Order
@@ -41,47 +46,70 @@ export function OrderDetails({
   onNext,
   onPrevious
 }: Props) {
-  const { handleSubmit, reset } = useForm({
-    schema: createOrderSchema,
-    initialValues: {
-      ...(order || {})
-    }
-  })
+  const color = OrderStatusColor[order?.status || 'DRAFT']
 
-  useEffect(() => {
-    reset(order)
-  }, [reset, order])
+  const format = useCallback(
+    (line: OrderLine, columnKey: Key): JSX.Element | string | number => {
+      const parsed = columnKey as keyof OrderLine
 
-  const onSubmit = async (data: CreateOrderSchema) => {
-    const id = toast.loading('Atualizando pedido...')
+      if (parsed === 'name') {
+        if (line.metadata?.options && Array.isArray(line.metadata.options)) {
+          const options = line.metadata.options.map((option) => {
+            const customizations: Item[] = []
 
-    const service = new CreateOrder(data)
+            if (
+              option?.customizations &&
+              Array.isArray(option?.customizations)
+            ) {
+              option.customizations.forEach((customization: any) => {
+                customizations.push({
+                  id: `${line.id}_${option.id}_${customization.id}`,
+                  name: customization.name,
+                  quantity: 1
+                })
+              })
+            }
 
-    const result = await service.execute()
+            return {
+              id: `${line.id}_${option.id}`,
+              name: option.name,
+              quantity: 1,
+              customizations
+            }
+          })
 
-    toast.dismiss(id)
-
-    if (result.isRight()) {
-      toast.success('pedido atualizada com sucesso!')
-      onClose(result.value)
-    } else if (result.isLeft()) {
-      const [message, ...infos] = result.value.toFormattedToast()
-
-      toast.error(message, {
-        data: result.value,
-        onClick: () => {
-          navigator.clipboard.writeText(result.value.toFormattedJSON())
-          toast.info('Erro copiado para a área de transferência')
+          return (
+            <div className="flex flex-col gap-2">
+              <span>{line.name}</span>
+              <div className="ml-2 flex flex-col">
+                {options.map((option) => (
+                  <div key={option.id} className="mx-2 flex flex-col">
+                    <span>
+                      {option.quantity}x - {option.name}
+                    </span>
+                    <div className="ml-4 flex flex-col border-l-2 border-l-green-600">
+                      {option.customizations.map((customization) => (
+                        <span key={customization.id} className="mx-2">
+                          {customization.quantity}x - {customization.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
         }
-      })
+      }
 
-      infos.forEach((info) => {
-        toast.error(info)
-      })
-    }
-  }
+      const value = line[parsed]
 
-  const color = OrderStatusColor[order?.status || 'APPROVED']
+      if (typeof value !== 'undefined') return String(value)
+
+      return ''
+    },
+    []
+  )
 
   if (!order) {
     return (
@@ -94,7 +122,7 @@ export function OrderDetails({
   }
 
   return (
-    <div className="sticky top-4 flex h-full flex-1 flex-col rounded-lg bg-content1 shadow-md">
+    <div className="top-4 flex h-full flex-1 flex-col rounded-lg bg-content1 shadow-md">
       <div
         className={`flex flex-row justify-between rounded-t-lg ${color.bg} ${color.color} p-4`}
       >
@@ -138,14 +166,18 @@ export function OrderDetails({
             <Actions order={order} onUpdate={onClose} />
           </div>
         </div>
-        <div className="mt-4 border-l-2 border-l-danger pl-2">
+        <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>
             <strong>Cliente:</strong> {order.client_name}
           </p>
           <p>
             <strong>CPF:</strong> {order.recipient_document}
           </p>
-          <br />
+          <p>
+            <strong>Telefone:</strong> {order.contact_phone}
+          </p>
+        </div>
+        <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>
             <strong>Endereço:</strong> {order.delivery_address},{' '}
             {order.delivery_neighborhood}, {order.delivery_city}
@@ -163,51 +195,43 @@ export function OrderDetails({
               </>
             )}
           </p>
-          <br />
-          {order.payments.length ? (
-            <p>
-              <strong>Forma de pagamento:</strong>
-              <br />
-              {order.payments.map((payment) => (
-                <span className="uppercase" key={payment.id}>
-                  {PaymentMethodText[payment.method]} -{' '}
-                  {new Amount({ amount: payment.amount }).formatted}
-                </span>
-              ))}
-            </p>
-          ) : null}
-          {order.coupons.length ? (
-            <p>
-              <strong>Cupons usados:</strong>
-              {order.coupons.map((coupon) => (
-                <span className="uppercase" key={coupon.id}>
-                  {coupon.coupon_code}, {CouponTypeText[coupon.type]} -{' '}
-                  {coupon.total}
-                </span>
-              ))}
-            </p>
-          ) : null}
+        </div>
+        <div className="mt-5 border-l-2 border-l-danger pl-2">
+          <Payments order={order} />
+        </div>
+        <div className="mt-5 border-l-2 border-l-danger pl-2">
+          <Coupons order={order} />
         </div>
         <div className="mt-8 border-l-2 border-l-content1-foreground pl-2">
-          <p>
-            <strong>Subtotal:</strong> R$ {order.subtotal.toFixed(2)}
-          </p>
-          <p>
-            <strong>Frete:</strong> R$ {order.delivery_fee.toFixed(2)}
-          </p>
-          <p>
-            <strong>Desconto:</strong> R$ {order.discount.toFixed(2)}
-          </p>
-          <p>
-            <strong>Total:</strong> R$ {order.total.toFixed(2)}
-          </p>
+          <Taxes order={order} />
+        </div>
+        <div className="mt-8 border-l-2 border-l-content1-foreground pl-2">
+          <span className="flex flex-row justify-between uppercase">
+            <p>Subtotal</p>
+            <strong>R$ {order.subtotal.toFixed(2)}</strong>
+          </span>
+          <span className="flex flex-row justify-between uppercase">
+            <p>Frete</p>
+            <strong>R$ {order.delivery_fee.toFixed(2)}</strong>
+          </span>
+
+          <span className="flex flex-row justify-between uppercase">
+            <p>Desconto</p>
+            <strong>R$ {order.discount.toFixed(2)}</strong>
+          </span>
+        </div>
+        <div className="mt-8 border-l-2 border-l-content1-foreground pl-2">
+          <span className="flex flex-row justify-between uppercase">
+            <p>Total</p>
+            <strong>R$ {order.total.toFixed(2)}</strong>
+          </span>
         </div>
       </div>
       <div className="flex flex-row bg-black p-4 text-white">
         <h3 className="font-bold">Produtos</h3>
       </div>
       <div className="">
-        <Table aria-label="Produtos" selectionMode="none">
+        <Table aria-label="Produtos" selectionMode="none" isStriped>
           <TableHeader
             columns={[
               { key: 'quantity', label: 'quantidade' },
@@ -220,11 +244,11 @@ export function OrderDetails({
               <TableColumn key={column.key}>{column.label}</TableColumn>
             )}
           </TableHeader>
-          <TableBody items={order.lines}>
+          <TableBody items={order?.lines}>
             {(item) => (
               <TableRow key={item.id}>
                 {(columnKey) => (
-                  <TableCell>{getKeyValue(item, columnKey)}</TableCell>
+                  <TableCell>{format(item, columnKey)}</TableCell>
                 )}
               </TableRow>
             )}
