@@ -34,13 +34,13 @@ export class WebSocketService {
 
   static start() {
     if (!this.token) {
-      console.warn('WebSocket não iniciad, precisa do token!')
+      console.log('WebSocket não iniciado, precisa do token!')
 
       return
     }
 
     if (this.socket) {
-      console.warn('WebSocket já está conectado!')
+      console.log('WebSocket já está conectado!')
 
       return
     }
