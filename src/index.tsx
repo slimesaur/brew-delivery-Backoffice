@@ -2,9 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
-import 'tailwindcss/tailwind.css'
-import 'react-toastify/dist/ReactToastify.css'
-import 'styles/index.css'
+import 'styles'
 
 import { App } from './App'
 
