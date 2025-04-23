@@ -25,7 +25,8 @@ import {
   MagnifyingGlassIcon,
   EyeIcon,
   TrashIcon,
-  PencilSquareIcon
+  PencilSquareIcon,
+  ArrowPathIcon
 } from '@heroicons/react/24/solid'
 
 import { Button } from 'components'
@@ -71,6 +72,7 @@ interface TableProps<
   format?: FormatRow<Data>
   items: Data[]
   onSearchChange: (value?: string) => void
+  onToggleActive?: (active: boolean) => void
   initialSort?: SortDescriptor
   onLoadMore?: () => void
   hasMore?: boolean
@@ -104,6 +106,7 @@ export function Table<
   onLoadMore,
   total,
   onSearchChange,
+  onToggleActive,
   initialColumns,
   initialSort,
   format = {},
@@ -219,11 +222,19 @@ export function Table<
             )}
             {onDelete && (
               <button onClick={() => onDelete(data)}>
-                <Tooltip content="Deletar" color="danger">
-                  <span className="size-4 cursor-pointer text-lg text-danger active:opacity-50">
-                    <TrashIcon className="size-4" />
-                  </span>
-                </Tooltip>
+                {data.deleted_at ? (
+                  <Tooltip content="Ativar" color="warning">
+                    <span className="size-4 cursor-pointer text-lg text-warning active:opacity-50">
+                      <ArrowPathIcon className="size-4" />
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <Tooltip content="Deletar" color="danger">
+                    <span className="size-4 cursor-pointer text-lg text-danger active:opacity-50">
+                      <TrashIcon className="size-4" />
+                    </span>
+                  </Tooltip>
+                )}
               </button>
             )}
           </div>
@@ -277,6 +288,26 @@ export function Table<
             onValueChange={setFilterValue}
           />
           <div className="flex gap-4">
+            {onToggleActive && (
+              <Select
+                size="sm"
+                variant="bordered"
+                label="Estado"
+                selectionMode="single"
+                placeholder=""
+                items={[
+                  { uid: 'active', name: 'Ativo' },
+                  { uid: 'inactive', name: 'Inativo' }
+                ]}
+                defaultSelectedKeys={['active']}
+                className="w-60"
+                onSelectionChange={(keys) => {
+                  onToggleActive(keys.anchorKey === 'active')
+                }}
+              >
+                {(item) => <SelectItem key={item.uid}>{item.name}</SelectItem>}
+              </Select>
+            )}
             {!hideColumns && (
               <Select
                 size="sm"
@@ -316,11 +347,12 @@ export function Table<
   }, [
     searchPlaceholder,
     filterValue,
+    onToggleActive,
+    hideColumns,
     columns,
     visibleColumns,
     onNew,
     total,
-    hideColumns,
     topContentChildren
   ])
 
@@ -368,11 +400,7 @@ export function Table<
         {(item) => (
           <TableRow key={item.id} className={rowClassName}>
             {(columnKey) => (
-              <TableCell
-                className={`text-nowrap rounded-md px-0 ${
-                  item.deleted_at && 'bg-danger-50'
-                }`}
-              >
+              <TableCell className="text-nowrap rounded-md px-0">
                 {renderCell(item, columnKey)}
               </TableCell>
             )}
