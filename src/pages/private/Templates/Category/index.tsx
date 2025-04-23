@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PlusIcon } from '@heroicons/react/24/outline'
 import {
   ChevronDownIcon,
@@ -8,34 +8,36 @@ import {
   TrashIcon
 } from '@heroicons/react/16/solid'
 import { Skeleton, useDisclosure } from '@heroui/react'
-import {
-  DragDropContext,
-  Droppable,
-  Draggable,
-  OnDragEndResponder
-} from '@hello-pangea/dnd'
 import { toast } from 'react-toastify'
 
 import { Button } from 'components'
 
 import { Category } from 'dtos'
-import { GetCategories, ToggleCategory } from 'services/api'
+import {
+  GetCategories,
+  ToggleCategory,
+  UpdateManyCategories
+} from 'services/api'
 import { useServiceList } from 'hooks'
 
-import { CategoryForm } from './CategoryForm'
 import { ModalDelete } from 'components/Modal'
+import { Column, ID, KanbanBoard, Row } from 'components/Drag'
 
-interface ICategory extends Category {
-  childrens: Category[]
+import { CategoryForm } from './CategoryForm'
+
+type ICategoryColumn = Column &
+  Category & {
+    childrens: Category[]
+  }
+
+type ICategoryRow = Row & Category
+
+type State = {
+  columns: ICategoryColumn[]
+  rows: ICategoryRow[]
 }
 
-const reorder = <T,>(list: T[], startIndex: number, endIndex: number): T[] => {
-  const result = Array.from(list)
-  const [removed] = result.splice(startIndex, 1)
-  result.splice(endIndex, 0, removed)
-
-  return result
-}
+type Setter<T> = T | ((state: T) => T)
 
 interface Props {
   onSelected: (categoryId?: string) => void
@@ -52,7 +54,6 @@ export function Categories({ onSelected }: Props) {
 
   const [modal, setModal] = useState<'edit' | 'delete'>('edit')
   const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure()
-  const [forceLoading, setForceLoading] = useState(true)
 
   const [item, setItem] = useState<{
     item: Category | undefined
@@ -95,66 +96,18 @@ export function Categories({ onSelected }: Props) {
     new Set()
   )
 
-  const [state, setState] = useState<ICategory[]>([])
-
-  useEffect(() => {
-    setForceLoading(true)
-
-    const sort = <T extends { sequence?: number }>(a: T, b: T) => {
-      if (typeof a.sequence === 'undefined') return -1
-
-      if (typeof b.sequence === 'undefined') return 1
-
-      return a.sequence - b.sequence
-    }
-
-    const parsed = data
-      .filter((c) => !c.parent_id)
-      .map((c) => ({
-        ...c,
-        childrens: data.filter((cc) => cc.parent_id === c.id).sort(sort)
-      }))
-      .sort(sort)
-
-    setState(parsed)
-
-    setForceLoading(false)
-  }, [data])
+  const [state, setState] = useState<State>({ columns: [], rows: [] })
+  const stateRef = useRef(state)
+  const delayRef = useRef<NodeJS.Timeout | null>(null)
 
   const toggleCategory = (categoryId: string) => {
     setExpandedCategories((prev) => {
-      const newExpanded = new Set(prev)
+      const next = new Set(prev)
 
-      if (newExpanded.has(categoryId)) {
-        newExpanded.delete(categoryId)
-      } else {
-        newExpanded.add(categoryId)
-      }
+      if (next.has(categoryId)) next.delete(categoryId)
+      else next.add(categoryId)
 
-      return newExpanded
-    })
-  }
-
-  const handleSetActive = (categoryId: string) => {
-    const index = data.findIndex((c) => c.id === categoryId)
-
-    setItem((old) => {
-      const current = data[index]
-
-      if (old.item?.id === current?.id) {
-        onSelected(undefined)
-
-        return { item: undefined, total: 0, next: 0, previous: 0 }
-      }
-
-      onSelected(current.id)
-
-      return {
-        item: current,
-        previous: index - 1,
-        next: index + 1,
-        total: data.length
-      }
+      return next
     })
   }
 
@@ -208,7 +161,7 @@ export function Categories({ onSelected }: Props) {
     }
   }, [item.item, item.next, onClose, updateItem])
 
-  const onHandle = useCallback(
+  const onHandleAction = useCallback(
     (action: 'edit' | 'view' | 'delete') => {
       return () => {
         if (!item.item) return
@@ -220,93 +173,138 @@ export function Categories({ onSelected }: Props) {
     [item.item, onOpen]
   )
 
-  const onDragEnd = useCallback<OnDragEndResponder>((result) => {
-    const { source, destination } = result
+  const onHandle = useCallback(
+    (id: ID) => {
+      const index = data.findIndex((c) => c.id === id)
 
-    if (!destination) {
-      return
-    }
+      setItem((old) => {
+        const current = data[index]
 
-    const sInd = source.droppableId
-    const dInd = destination.droppableId
+        if (old.item?.id === current?.id) {
+          onSelected(undefined)
 
-    if (sInd === 'categories' && dInd === 'categories') {
-      setState((old) => reorder(old, source.index, destination.index))
-
-      return
-    }
-
-    if (sInd === 'categories' && dInd !== 'categories') {
-      setState((old) => {
-        const newState = [...old]
-        const movedCategory = newState.splice(source.index, 1)[0]
-        const targetCategory = newState.find((cat) => cat.id === dInd)
-
-        if (targetCategory) {
-          targetCategory.childrens.push({ ...movedCategory })
-          targetCategory.childrens.push(...movedCategory.childrens)
-        } else {
-          return old
+          return { item: undefined, total: 0, next: 0, previous: 0 }
         }
 
-        return newState
-      })
+        onSelected(current.id)
 
-      return
-    }
-
-    if (sInd !== 'categories' && dInd === 'categories') {
-      setState((old) => {
-        const newState = [...old]
-        const parentCategory = newState.find((cat) => cat.id === sInd)
-
-        if (!parentCategory) return newState
-
-        const [movedItem] = parentCategory.childrens.splice(source.index, 1)
-
-        newState.splice(destination.index, 0, { ...movedItem, childrens: [] })
-
-        return newState
-      })
-
-      return
-    }
-
-    if (sInd === dInd) {
-      setState((old) => {
-        const newState = [...old]
-        const categoryIndex = newState.findIndex((cat) => cat.id === sInd)
-
-        if (categoryIndex !== -1) {
-          const items = reorder(
-            [...newState[categoryIndex].childrens],
-            source.index,
-            destination.index
-          )
-          newState[categoryIndex].childrens = items
+        return {
+          item: current,
+          previous: index - 1,
+          next: index + 1,
+          total: data.length
         }
-
-        return newState
       })
+    },
+    [data, onSelected]
+  )
 
-      return
+  const setCategory = useCallback(
+    <K extends keyof State>(value: Setter<State[K]>, mode: K) => {
+      const currentState = stateRef.current[mode]
+
+      const values =
+        typeof value === 'function'
+          ? (value as (s: State[K]) => State[K])(currentState)
+          : value
+
+      stateRef.current[mode] = values
+
+      if (delayRef.current) {
+        clearTimeout(delayRef.current)
+      }
+
+      delayRef.current = setTimeout(async () => {
+        const sequences: Record<string, number> = {}
+
+        const parsed = values.map((item, index) => {
+          if ('columnId' in item) {
+            if (!sequences[item.columnId]) {
+              sequences[item.columnId] = 0
+            }
+
+            sequences[item.columnId] += 1
+
+            return {
+              categoryId: item.id,
+              sequence: sequences[item.columnId],
+              parentId: String(item.columnId) || null
+            }
+          }
+
+          return {
+            categoryId: item.id,
+            sequence: index + 1,
+            parentId: null
+          }
+        })
+
+        const service = new UpdateManyCategories({ updates: parsed })
+
+        const result = await service.execute()
+
+        if (result.isRight()) {
+          toast.success('Categorias atualizadas com sucesso!')
+        } else if (result.isLeft()) {
+          const [message, ...infos] = result.value.toFormattedToast()
+
+          toast.error(message, {
+            data: result.value,
+            onClick: () => {
+              navigator.clipboard.writeText(result.value.toFormattedJSON())
+              toast.info('Erro copiado para a área de transferência')
+            }
+          })
+
+          infos.forEach((info) => {
+            toast.error(info)
+          })
+        }
+      }, 1000)
+
+      setState((state) => {
+        const parsed = { ...state, [mode]: values }
+
+        stateRef.current = parsed
+
+        return parsed
+      })
+    },
+    []
+  )
+
+  useEffect(() => {
+    const sort = <T extends { sequence?: number }>(a: T, b: T) => {
+      return (a.sequence ?? 0) - (b.sequence ?? 0)
     }
 
-    setState((old) => {
-      const newState = [...old]
-      const sourceCategory = newState.find((cat) => cat.id === sInd)
-      const destinationCategory = newState.find((cat) => cat.id === dInd)
+    const parsed = data
+      .filter((c) => !c.parent_id)
+      .map((c) => ({
+        ...c,
+        childrens: data.filter((cc) => cc.parent_id === c.id).sort(sort)
+      }))
+      .sort(sort)
 
-      if (!sourceCategory || !destinationCategory) return newState
+    const columns = parsed.map((p) => ({
+      ...p,
+      title: p.name
+    }))
 
-      const [movedItem] = sourceCategory.childrens.splice(source.index, 1)
-      destinationCategory.childrens.splice(destination.index, 0, movedItem)
+    const rows = parsed
+      .map((item) =>
+        item.childrens.map((c) => ({
+          ...c,
+          id: c.id,
+          columnId: item.id,
+          name: c.name
+        }))
+      )
+      .reduce((acc, cur) => [...acc, ...cur], [])
 
-      return newState
-    })
-  }, [])
-
-  if (forceLoading) return <div>oi</div>
+    stateRef.current = { columns, rows }
+    setState({ columns, rows })
+  }, [data])
 
   return (
     <>
@@ -342,7 +340,7 @@ export function Categories({ onSelected }: Props) {
             <Button
               isIconOnly
               variant="light"
-              onPress={onHandle('delete')}
+              onPress={onHandleAction('delete')}
               disabled={!item.item}
               className="disabled:opacity-25"
             >
@@ -351,7 +349,7 @@ export function Categories({ onSelected }: Props) {
             <Button
               isIconOnly
               variant="light"
-              onPress={onHandle('edit')}
+              onPress={onHandleAction('edit')}
               disabled={!item.item}
               className="disabled:opacity-25"
             >
@@ -394,131 +392,67 @@ export function Categories({ onSelected }: Props) {
             </div>
           </>
         ) : (
-          <DragDropContext onDragEnd={onDragEnd}>
-            <Droppable droppableId="categories" direction="vertical">
-              {(providedCateg, snapshotCateg) => (
-                <div
-                  className={`w-full rounded-md py-2 ${
-                    snapshotCateg.isDraggingOver
-                      ? 'bg-content1-foreground !bg-opacity-5'
-                      : ''
-                  }`}
-                  ref={providedCateg.innerRef}
-                  {...providedCateg.droppableProps}
-                >
-                  {state.map((category, index) => (
-                    <div key={category.id}>
-                      <Draggable draggableId={category.id} index={index}>
-                        {(providedDrag) => (
-                          <div
-                            ref={providedDrag.innerRef}
-                            {...providedDrag.draggableProps}
-                            {...providedDrag.dragHandleProps}
-                          >
-                            <div
-                              className={`flex cursor-pointer items-center justify-between rounded-lg py-2 pr-2 ${
-                                item?.item?.id === category.id
-                                  ? 'border-1 border-primary-400 text-primary-400'
-                                  : ''
-                              }`}
-                            >
-                              <div className="flex w-full items-center">
-                                <Button
-                                  isIconOnly
-                                  variant="light"
-                                  onPress={() => toggleCategory(category.id)}
-                                >
-                                  {expandedCategories.has(category.id) ? (
-                                    <ChevronDownIcon className="size-4" />
-                                  ) : (
-                                    <ChevronRightIcon className="size-4" />
-                                  )}
-                                </Button>
+          <KanbanBoard
+            onHandle={onHandle}
+            columns={state.columns}
+            setColumns={(value) => setCategory(value, 'columns')}
+            rows={state.rows}
+            setRows={(value) => setCategory(value, 'rows')}
+            classNameColumn="flex flex-col gap-2"
+            renderColumn={(column, attributes, listeners) => (
+              <div
+                key={column.id}
+                className={`my-0 flex cursor-pointer items-center justify-between rounded-lg py-0 pr-2 ${
+                  item?.item?.id === column.id
+                    ? 'border-1 border-primary-400 text-primary-400'
+                    : ''
+                }`}
+                {...attributes}
+                {...listeners}
+              >
+                <div className="flex w-full items-center">
+                  <Button
+                    isIconOnly
+                    variant="light"
+                    onPress={() => toggleCategory(column.id)}
+                  >
+                    {expandedCategories.has(column.id) ? (
+                      <ChevronDownIcon className="size-4" />
+                    ) : (
+                      <ChevronRightIcon className="size-4" />
+                    )}
+                  </Button>
 
-                                <span
-                                  onClick={() => handleSetActive(category.id)}
-                                  className={`flex w-full cursor-pointer items-center justify-between ${
-                                    category.deleted_at ? 'line-through' : ''
-                                  }`}
-                                >
-                                  {category.name}
-                                  {item?.item?.id === category.id && (
-                                    <ArrowsUpDownIcon className="size-4" />
-                                  )}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </Draggable>
-                      {expandedCategories.has(category.id) && (
-                        <Droppable
-                          droppableId={category.id}
-                          direction="vertical"
-                        >
-                          {(providedSub, snapshotDropSub) => (
-                            <div
-                              className={`w-full rounded-md p-2 ${
-                                snapshotDropSub.isDraggingOver
-                                  ? 'bg-content1-foreground !bg-opacity-5'
-                                  : ''
-                              }`}
-                              ref={providedSub.innerRef}
-                              {...providedSub.droppableProps}
-                            >
-                              {category.childrens.map((children, subIndex) => (
-                                <Draggable
-                                  key={children.id}
-                                  draggableId={children.id}
-                                  index={subIndex}
-                                >
-                                  {(provided) => (
-                                    <div
-                                      onClick={() =>
-                                        handleSetActive(children.id)
-                                      }
-                                      ref={provided.innerRef}
-                                      className={`flex cursor-pointer flex-row items-center justify-between rounded-lg px-4 py-1 ${
-                                        item?.item?.id === children.id
-                                          ? 'border-1 border-primary-400 text-primary-400'
-                                          : ''
-                                      }`}
-                                      {...provided.draggableProps}
-                                      {...provided.dragHandleProps}
-                                    >
-                                      <span
-                                        className={`${
-                                          category.deleted_at
-                                            ? 'line-through'
-                                            : ''
-                                        }`}
-                                      >
-                                        {children.name}
-                                      </span>
-                                      {item?.item?.id === children.id && (
-                                        <ArrowsUpDownIcon className="size-4" />
-                                      )}
-                                    </div>
-                                  )}
-                                </Draggable>
-                              ))}
-                              {providedSub.placeholder}
-                              {!category.childrens?.length && (
-                                <div className="text-xs text-gray-400">
-                                  Arraste um item aqui
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </Droppable>
-                      )}
-                    </div>
-                  ))}
-                  {providedCateg.placeholder}
+                  <span className="flex w-full cursor-pointer items-center justify-between">
+                    {column.name}
+                    {item?.item?.id === column.id && (
+                      <ArrowsUpDownIcon className="size-4" />
+                    )}
+                  </span>
                 </div>
-              )}
-            </Droppable>
-          </DragDropContext>
+              </div>
+            )}
+            renderRow={(row, attributes, listeners) => (
+              <div key={row.id}>
+                {expandedCategories.has(String(row.columnId)) && (
+                  <div
+                    {...attributes}
+                    {...listeners}
+                    className={`flex cursor-pointer flex-row items-center justify-between rounded-lg px-4 py-1 ${
+                      item?.item?.id === row.id
+                        ? 'border-1 border-primary-400 text-primary-400'
+                        : ''
+                    }`}
+                  >
+                    <span>{row.name}</span>
+                    {item?.item?.id === row.id && (
+                      <ArrowsUpDownIcon className="size-4" />
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+          />
         )}
       </div>
     </>
