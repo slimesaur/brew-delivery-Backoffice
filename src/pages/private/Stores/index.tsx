@@ -77,6 +77,16 @@ export function Stores() {
     [updateParams]
   )
 
+  const onToggleActive = useCallback(
+    (active: boolean) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev.filter || {}), desactive: !active }
+      }))
+    },
+    [updateParams]
+  )
+
   const onSortChange = useCallback(
     (sort: SortDescriptor) => {
       updateParams((prev) => ({
@@ -237,6 +247,7 @@ export function Stores() {
         hasMore={hasMore}
         total={total}
         onSearchChange={onSearchChange}
+        onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo nome ou cnpj"
         ariaLabel="Listagem de empresas"
         emptyContent="Empresa não localziada pelo nome ou CNPJ"

@@ -80,6 +80,16 @@ export function Products() {
     [updateParams]
   )
 
+  const onToggleActive = useCallback(
+    (active: boolean) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev.filter || {}), desactive: !active }
+      }))
+    },
+    [updateParams]
+  )
+
   const onSortChange = useCallback(
     (sort: SortDescriptor) => {
       updateParams((prev) => ({
@@ -267,7 +277,7 @@ export function Products() {
       <div className="flex flex-row justify-between">
         <Categories onSelected={onHandleCategory} />
         <Table
-          items={data}
+          items={data.map((d) => ({ ...d, deleted_at: !d.active }))}
           columns={columns}
           initialColumns={[
             'name',
@@ -280,6 +290,7 @@ export function Products() {
           format={format}
           initialSort={{ column: 'sequence', direction: 'ascending' }}
           onSortChange={onSortChange}
+          onToggleActive={onToggleActive}
           onLoadMore={onLoadMore}
           hasMore={hasMore}
           total={total}

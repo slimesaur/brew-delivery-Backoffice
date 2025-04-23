@@ -115,7 +115,7 @@ export function ProductTemplateForm({
   useEffectIgnoreFirst(() => {
     updateParams((prev) => ({
       ...prev,
-      filter: { name: textDebounce, parent_id: null }
+      filter: { name: textDebounce }
     }))
   }, [textDebounce])
 

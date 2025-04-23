@@ -40,7 +40,8 @@ export function Accounts() {
   } = useServiceList({
     klass: GetAccounts,
     params: {
-      sort: { email: 'asc' }
+      sort: { email: 'asc' },
+      filter: { role: 'admin,employee' }
     }
   })
 
@@ -63,7 +64,22 @@ export function Accounts() {
     (text?: string) => {
       updateParams((prev) => ({
         ...prev,
-        filter: { phone: text, document: text, email: text }
+        filter: {
+          phone: text,
+          document: text,
+          email: text,
+          role: 'admin,employee'
+        }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onToggleActive = useCallback(
+    (active: boolean) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev.filter || {}), desactive: !active }
       }))
     },
     [updateParams]
@@ -232,7 +248,7 @@ export function Accounts() {
         />
       )}
       <Table
-        items={data}
+        items={data.map((d) => ({ ...d, deleted_at: d.is_blocked }))}
         columns={columns}
         initialColumns={[
           'name',
@@ -252,6 +268,7 @@ export function Accounts() {
         total={total}
         onSortChange={onSortChange}
         onSearchChange={onSearchChange}
+        onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo email, telefone ou cpf"
         ariaLabel="Listagem de contas"
         emptyContent="Conta não localziada email, telefone ou cpf"

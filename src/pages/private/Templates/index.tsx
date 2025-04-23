@@ -69,6 +69,16 @@ export function Templates() {
     [updateParams]
   )
 
+  const onToggleActive = useCallback(
+    (active: boolean) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev.filter || {}), desactive: !active }
+      }))
+    },
+    [updateParams]
+  )
+
   const onSortChange = useCallback(
     (sort: SortDescriptor) => {
       updateParams((prev) => ({
@@ -246,6 +256,7 @@ export function Templates() {
           format={format}
           initialSort={{ column: 'sequence', direction: 'ascending' }}
           onSortChange={onSortChange}
+          onToggleActive={onToggleActive}
           onLoadMore={onLoadMore}
           hasMore={hasMore}
           total={total}

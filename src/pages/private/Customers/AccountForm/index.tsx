@@ -16,6 +16,7 @@ import {
   updateAccountSchema,
   UpdateAccountSchema
 } from 'services/api'
+import { formatPhone } from 'utils'
 
 interface Props {
   account?: Account
@@ -134,7 +135,7 @@ export function AccountForm({
             name="phone"
             label="telefone"
             value={values?.phone}
-            onChange={onChange('phone')}
+            onChange={onChange('phone', formatPhone)}
             description="informe um telefone válido"
           />
 

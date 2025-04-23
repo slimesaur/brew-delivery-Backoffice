@@ -8,6 +8,8 @@ import { useAuth } from 'context/auth'
 
 import { updateAccountSchema, UpdateAccountSchema } from 'services/api'
 
+import { formatPhone } from 'utils'
+
 export function Profile() {
   const { user, update } = useAuth()
 
@@ -82,7 +84,7 @@ export function Profile() {
           name="phone"
           label="telefone"
           value={values?.phone}
-          onChange={onChange('phone')}
+          onChange={onChange('phone', formatPhone)}
           description="informe um telefone válido"
         />
 

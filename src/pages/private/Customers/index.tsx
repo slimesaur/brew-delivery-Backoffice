@@ -38,6 +38,7 @@ export function Customers() {
   } = useServiceList({
     klass: GetAccounts,
     params: {
+      filter: { role: 'customer' },
       sort: { total_purchases: 'desc' }
     }
   })
@@ -61,7 +62,17 @@ export function Customers() {
     (text?: string) => {
       updateParams((prev) => ({
         ...prev,
-        filter: { phone: text, document: text, email: text }
+        filter: { phone: text, document: text, email: text, role: 'customer' }
+      }))
+    },
+    [updateParams]
+  )
+
+  const onToggleActive = useCallback(
+    (active: boolean) => {
+      updateParams((prev) => ({
+        ...prev,
+        filter: { ...(prev.filter || {}), desactive: !active }
       }))
     },
     [updateParams]
@@ -229,6 +240,7 @@ export function Customers() {
         hasMore={hasMore}
         total={total}
         onSearchChange={onSearchChange}
+        onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo email, telefone ou cpf"
         ariaLabel="Listagem de clientes"
         emptyContent="Cliente não localziada email, telefone ou cpf"
