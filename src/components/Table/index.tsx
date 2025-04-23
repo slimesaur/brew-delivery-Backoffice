@@ -29,10 +29,25 @@ import {
   ArrowPathIcon
 } from '@heroicons/react/24/solid'
 
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent
+} from '@dnd-kit/core'
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  arrayMove
+} from '@dnd-kit/sortable'
+
 import { Button } from 'components'
 
 import { Amount, formatDate, formatDocument } from 'utils'
 import { useDebounce, useEffectIgnoreFirst } from 'hooks'
+import { SortableItem } from 'components/Drag'
 
 type Status = 'active' | 'deleted' | 'warn'
 
@@ -86,6 +101,7 @@ interface TableProps<
   onDelete?: (item: Data) => void
   onView?: (item: Data) => void
   onSortChange?: (data: SortDescriptor) => void
+  onReorder?: (orderedItems: Data[]) => void
   hideHeader?: boolean
   hideColumns?: boolean
   topContentChildren?: ReactNode
@@ -118,6 +134,7 @@ export function Table<
   onEdit,
   onView,
   onSortChange,
+  onReorder,
   hideHeader,
   hideColumns,
   topContentChildren,
@@ -141,6 +158,29 @@ export function Table<
     hasMore,
     onLoadMore
   })
+
+  const sensors = useSensors(useSensor(PointerSensor))
+
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event
+
+      if (!over || active.id === over.id) return
+
+      if (!onReorder) return
+
+      const overId = String(over.id)
+      const activeId = String(active.id)
+
+      const oldIndex = items.findIndex((cat) => cat.id === activeId)
+      const newIndex = items.findIndex((cat) => cat.id === overId)
+
+      const sorted = arrayMove(items, oldIndex, newIndex)
+
+      onReorder(sorted)
+    },
+    [items, onReorder]
+  )
 
   const onSort = useCallback(
     (description: SortDescriptor) => {
@@ -357,56 +397,71 @@ export function Table<
   ])
 
   return (
-    <TableLib
-      baseRef={scrollerRef}
-      isHeaderSticky
-      aria-label={ariaLabel}
-      bottomContentPlacement="outside"
-      selectedKeys={selectedKeys}
-      selectionBehavior="replace"
-      selectionMode={selectionMode}
-      sortDescriptor={sortDescriptor}
-      onSortChange={onSort}
-      topContent={topContent}
-      topContentPlacement="outside"
-      onSelectionChange={onSelectionChange}
-      hideHeader={hideHeader}
-      bottomContent={
-        hasMore ? (
-          <div className="flex w-full justify-center">
-            <Spinner ref={loaderRef} color="white" />
-          </div>
-        ) : null
-      }
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      onDragEnd={handleDragEnd}
     >
-      <TableHeader columns={headerColumns}>
-        {(column) => (
-          <TableColumn
-            key={column.uid}
-            align={column.uid === 'actions' ? 'center' : 'start'}
-            allowsSorting={!column.isNotSortable}
-            className="uppercase"
-          >
-            {String(column.name)}
-          </TableColumn>
-        )}
-      </TableHeader>
-      <TableBody
-        emptyContent={emptyContent}
-        items={items}
-        isLoading={isLoading}
-        loadingContent={<Spinner color="white" />}
+      <SortableContext
+        disabled={!onReorder}
+        items={items.map((item) => item.id)}
+        strategy={verticalListSortingStrategy}
       >
-        {(item) => (
-          <TableRow key={item.id} className={rowClassName}>
-            {(columnKey) => (
-              <TableCell className="text-nowrap rounded-md px-0">
-                {renderCell(item, columnKey)}
-              </TableCell>
+        <TableLib
+          baseRef={scrollerRef}
+          isHeaderSticky
+          aria-label={ariaLabel}
+          bottomContentPlacement="outside"
+          selectedKeys={selectedKeys}
+          selectionBehavior="replace"
+          selectionMode={selectionMode}
+          sortDescriptor={sortDescriptor}
+          onSortChange={onSort}
+          topContent={topContent}
+          topContentPlacement="outside"
+          onSelectionChange={onSelectionChange}
+          hideHeader={hideHeader}
+          bottomContent={
+            hasMore ? (
+              <div className="flex w-full justify-center">
+                <Spinner ref={loaderRef} color="white" />
+              </div>
+            ) : null
+          }
+        >
+          <TableHeader columns={headerColumns}>
+            {(column) => (
+              <TableColumn
+                key={column.uid}
+                align={column.uid === 'actions' ? 'center' : 'start'}
+                allowsSorting={!column.isNotSortable}
+                className="uppercase"
+              >
+                {String(column.name)}
+              </TableColumn>
             )}
-          </TableRow>
-        )}
-      </TableBody>
-    </TableLib>
+          </TableHeader>
+
+          <TableBody
+            emptyContent={emptyContent}
+            items={items}
+            isLoading={isLoading}
+            loadingContent={<Spinner color="white" />}
+          >
+            {(item) => (
+              <TableRow key={item.id} className={rowClassName}>
+                {(columnKey) => (
+                  <TableCell className="text-nowrap rounded-md px-0">
+                    <SortableItem id={item.id} key={item.id}>
+                      {renderCell(item, columnKey)}
+                    </SortableItem>
+                  </TableCell>
+                )}
+              </TableRow>
+            )}
+          </TableBody>
+        </TableLib>
+      </SortableContext>
+    </DndContext>
   )
 }
