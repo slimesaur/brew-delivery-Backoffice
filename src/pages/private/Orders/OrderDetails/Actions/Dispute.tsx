@@ -202,7 +202,7 @@ export function Dispute({ order, onUpdate }: Props) {
 
       if (alternative.type === 'ADDITIONAL_TIME') {
         return (
-          <div key={key} className="mb-3 flex flex-col border-2 p-3">
+          <div key={key} className="mb-3 flex flex-col border-1 p-3">
             <Checkbox
               checked={values[value]?.active}
               onValueChange={(state) =>
@@ -216,54 +216,72 @@ export function Dispute({ order, onUpdate }: Props) {
               {ALTERNATIVES[alternative.type]} de{' '}
             </Checkbox>
 
-            <p>
+            <p className="my-0 text-sm">
               Selecione o tempo:{' '}
               {alternative.metadata.allowedsAdditionalTimeInMinutes.map(
                 (time) => (
-                  <Checkbox
+                  <Chip
+                    className="m-2"
                     key={`${key}-${time}`}
-                    checked={values[value]?.value?.time === time}
-                    onValueChange={(state) =>
+                    color={
+                      values[value]?.value?.time === time
+                        ? 'primary'
+                        : 'default'
+                    }
+                    isDisabled={!values[value]?.active}
+                    onClick={() =>
                       setValues((prev) => ({
                         ...prev,
                         [value]: {
                           active: prev[value]?.active,
                           value: {
-                            time: state ? time : undefined,
+                            time:
+                              prev[value]?.value?.time === time
+                                ? undefined
+                                : time,
                             reason: prev[value]?.value?.reason
                           }
                         }
                       }))
                     }
                   >
-                    <Chip>{time}</Chip>
-                  </Checkbox>
+                    {time}
+                  </Chip>
                 )
               )}
             </p>
 
-            <p>
+            <p className="my-0 text-sm">
               Selecione o motivo:{' '}
               {alternative.metadata.allowedsAdditionalTimeReasons.map(
                 (reason) => (
-                  <Checkbox
+                  <Chip
+                    className="mx-2 my-1"
                     key={`${key}-${reason}`}
-                    checked={values[value]?.value?.reason === reason}
-                    onValueChange={(state) =>
+                    color={
+                      values[value]?.value?.reason === reason
+                        ? 'primary'
+                        : 'default'
+                    }
+                    isDisabled={!values[value]?.active}
+                    onClick={() =>
                       setValues((prev) => ({
                         ...prev,
                         [value]: {
                           active: prev[value]?.active,
                           value: {
-                            time: prev[value]?.value?.time,
-                            reason: state ? reason : undefined
+                            reason:
+                              prev[value]?.value?.reason === reason
+                                ? undefined
+                                : reason,
+                            time: prev[value]?.value?.time
                           }
                         }
                       }))
                     }
                   >
-                    <Chip>{reason}</Chip>
-                  </Checkbox>
+                    {NegotiationReasons[reason]}
+                  </Chip>
                 )
               )}{' '}
             </p>
@@ -277,7 +295,7 @@ export function Dispute({ order, onUpdate }: Props) {
       })
 
       return (
-        <div key={key} className="mb-3 flex flex-col border-2 p-3">
+        <div key={key} className="mb-3 flex flex-col border-1 p-3">
           <Checkbox
             className="mb-1"
             checked={values[value]?.active}
@@ -295,10 +313,12 @@ export function Dispute({ order, onUpdate }: Props) {
             Enviar proposta de {ALTERNATIVES[alternative.type]}
           </Checkbox>
 
-          <div className="flex flex-row justify-between">
-            <p>Você pode ofecer um valor menor ou até {amount.formatted}</p>
+          <div className="flex flex-row items-center justify-between">
+            <p className="my-0 text-sm">
+              Você pode ofecer um valor menor ou até {amount.formatted}
+            </p>
             <Input
-              className="w-auto"
+              className="my-0 w-auto"
               disabled={!values[value]?.active}
               type="number"
               onValueChange={(value) =>
@@ -373,11 +393,11 @@ export function Dispute({ order, onUpdate }: Props) {
 
         <p>
           Você precisa responder esse solicitação de cancelamento até{' '}
-          <strong>{time}</strong> . Caso não realize, o cliente pode recorrer ao
+          <strong>{time}</strong>. Caso não realize, o cliente pode recorrer ao
           iFood.
         </p>
 
-        <hr className="my-3" />
+        <br />
 
         <p>
           Cliente solicitou{' '}
@@ -393,9 +413,9 @@ export function Dispute({ order, onUpdate }: Props) {
           </p>
         )}
 
-        <hr className="my-3" />
+        <br />
 
-        <p>Escolha uma das opções abaixo para responder:</p>
+        <p className="mb-3">Escolha uma das opções abaixo para responder:</p>
 
         {event?.metadata?.metadata?.metadata?.acceptCancellationReasons
           ?.length ? (
@@ -403,7 +423,7 @@ export function Dispute({ order, onUpdate }: Props) {
             (alternative, index) => (
               <div
                 key={`${event.id}-${index}`}
-                className="mb-3 flex flex-col border-2 p-3"
+                className="mb-3 flex flex-col border-1 p-3"
               >
                 <Checkbox
                   value={alternative}
@@ -428,7 +448,7 @@ export function Dispute({ order, onUpdate }: Props) {
             )
           )
         ) : (
-          <div className="mb-3 flex flex-col border-2 p-3">
+          <div className="mb-3 flex flex-col border-1 p-3">
             <Checkbox
               checked={values?.accept?.active}
               onValueChange={(state) =>
@@ -451,7 +471,7 @@ export function Dispute({ order, onUpdate }: Props) {
           renderAlternative(alternative)
         )}
 
-        <div className="mb-3 flex flex-col border-2 p-3">
+        <div className="mb-3 flex flex-col border-1 p-3">
           <Checkbox
             checked={values?.reject?.active}
             onValueChange={(state) =>
