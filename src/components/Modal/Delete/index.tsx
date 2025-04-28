@@ -14,6 +14,7 @@ interface Props extends Omit<ModalProps, 'children'> {
   status: 'active' | 'inactive'
   name: string
   onConfirm: () => void
+  customMessage?: string
 }
 
 const title: Record<Status, string> = {
@@ -21,7 +22,13 @@ const title: Record<Status, string> = {
   inactive: 'Tem certeza que deseja desativar?'
 }
 
-export function ModalDelete({ status, name, onConfirm, ...props }: Props) {
+export function ModalDelete({
+  status,
+  name,
+  customMessage,
+  onConfirm,
+  ...props
+}: Props) {
   return (
     <>
       <Modal {...props}>
@@ -33,8 +40,10 @@ export function ModalDelete({ status, name, onConfirm, ...props }: Props) {
               </ModalHeader>
               <ModalBody>
                 <p>
-                  O item {name} irá ser{' '}
-                  {status === 'active' ? 'ativado' : 'desativado'}.
+                  {customMessage ||
+                    `O item ${name} irá ser ${
+                      status === 'active' ? 'ativado' : 'desativado'
+                    }.`}
                 </p>
               </ModalBody>
               <ModalFooter>

@@ -1,16 +1,7 @@
-import { Key, useCallback } from 'react'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableColumn,
-  TableHeader,
-  TableRow
-} from '@heroui/react'
 import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/16/solid'
 
 import { Button } from 'components'
-import { Order, OrderLine } from 'dtos'
+import { Order } from 'dtos'
 
 import { DateFormats, formatDate } from 'utils'
 
@@ -22,12 +13,7 @@ import { Actions } from './Actions'
 import { Payments } from './Payments'
 import { Coupons } from './Coupons'
 import { Taxes } from './Taxes'
-
-interface Item {
-  id: string
-  name: string
-  quantity: number
-}
+import { Items } from './Items'
 
 interface Props {
   order?: Order
@@ -47,69 +33,6 @@ export function OrderDetails({
   onPrevious
 }: Props) {
   const color = OrderStatusColor[order?.status || 'DRAFT']
-
-  const format = useCallback(
-    (line: OrderLine, columnKey: Key): JSX.Element | string | number => {
-      const parsed = columnKey as keyof OrderLine
-
-      if (parsed === 'name') {
-        if (line.metadata?.options && Array.isArray(line.metadata.options)) {
-          const options = line.metadata.options.map((option) => {
-            const customizations: Item[] = []
-
-            if (
-              option?.customizations &&
-              Array.isArray(option?.customizations)
-            ) {
-              option.customizations.forEach((customization: any) => {
-                customizations.push({
-                  id: `${line.id}_${option.id}_${customization.id}`,
-                  name: customization.name,
-                  quantity: 1
-                })
-              })
-            }
-
-            return {
-              id: `${line.id}_${option.id}`,
-              name: option.name,
-              quantity: 1,
-              customizations
-            }
-          })
-
-          return (
-            <div className="flex flex-col gap-2">
-              <span>{line.name}</span>
-              <div className="ml-2 flex flex-col">
-                {options.map((option) => (
-                  <div key={option.id} className="mx-2 flex flex-col">
-                    <span>
-                      {option.quantity}x - {option.name}
-                    </span>
-                    <div className="ml-4 flex flex-col border-l-2 border-l-green-600">
-                      {option.customizations.map((customization) => (
-                        <span key={customization.id} className="mx-2">
-                          {customization.quantity}x - {customization.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )
-        }
-      }
-
-      const value = line[parsed]
-
-      if (typeof value !== 'undefined') return String(value)
-
-      return ''
-    },
-    []
-  )
 
   if (!order) {
     return (
@@ -176,6 +99,11 @@ export function OrderDetails({
           <p>
             <strong>Telefone:</strong> {order.contact_phone}
           </p>
+          {order.metadata?.localizer && (
+            <p>
+              <strong>Localizador:</strong> {order.metadata?.localizer}
+            </p>
+          )}
         </div>
         <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>
@@ -231,29 +159,7 @@ export function OrderDetails({
         <h3 className="font-bold">Produtos</h3>
       </div>
       <div className="">
-        <Table aria-label="Produtos" selectionMode="none" isStriped>
-          <TableHeader
-            columns={[
-              { key: 'quantity', label: 'quantidade' },
-              { key: 'name', label: 'nome' },
-              { key: 'sku', label: 'sku' },
-              { key: 'ean', label: 'ean' }
-            ]}
-          >
-            {(column) => (
-              <TableColumn key={column.key}>{column.label}</TableColumn>
-            )}
-          </TableHeader>
-          <TableBody items={order?.lines}>
-            {(item) => (
-              <TableRow key={item.id}>
-                {(columnKey) => (
-                  <TableCell>{format(item, columnKey)}</TableCell>
-                )}
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
+        <Items order={order} onUpdate={onClose} />
       </div>
     </div>
   )

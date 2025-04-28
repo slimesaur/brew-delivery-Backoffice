@@ -17,7 +17,9 @@ class BadRequestError extends AppError {
     this.friendlyMessage =
       errorMappingFriendlyMessage[
         this.errorCode as keyof typeof errorMappingFriendlyMessage
-      ] || 'algo deu errado'
+      ] ||
+      data?.message ||
+      'algo deu errado'
   }
 
   static errorCodes = {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDisclosure, Selection } from '@heroui/react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { Order, OrderStatusText } from 'dtos'
 
@@ -33,6 +33,7 @@ export function Orders() {
     }
   } = useData()
   const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
 
   const { onOpen, onClose } = useDisclosure()
 
@@ -79,44 +80,34 @@ export function Orders() {
     (keys: Selection) => {
       const parsed = [...keys]
 
-      if (!parsed.length)
-        setItem({ item: undefined, total: 0, next: 0, previous: 0 })
-      else {
-        const index = data.findIndex((d) => d.id === parsed[0])
-        setItem({
-          item: data[index],
-          total: data.length,
-          next: index + 1,
-          previous: index - 1
-        })
-      }
+      if (parsed.length) navigate(`/?order=${parsed[0].toString()}`)
+      else navigate(`?`)
     },
-    [data]
+    [navigate]
   )
 
   const { hasNext, hasPrevious, onNext, onPrevious } = useMemo(() => {
-    const hasNext = item.next < item.total
-    const hasPrevious = item.previous >= 0
+    const hasNext = Boolean(data[item.next])
+    const hasPrevious = Boolean(data[item.previous])
 
     const onNext = () => {
-      setItem((prev) => ({
-        ...prev,
-        item: data[prev.next],
-        next: prev.next + 1,
-        previous: prev.next - 1
-      }))
+      const id = data[item.next]?.id
+
+      if (!id) return
+
+      navigate(`/?order=${id}`)
     }
 
     const onPrevious = () => {
-      setItem((prev) => ({
-        ...prev,
-        item: data[prev.previous],
-        next: prev.previous + 1,
-        previous: prev.previous - 1
-      }))
+      const id = data[item.previous]?.id
+
+      if (!id) return
+
+      navigate(`/?order=${id}`)
     }
 
     return { hasNext, hasPrevious, onNext, onPrevious }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item, data])
 
   useEffect(() => {
