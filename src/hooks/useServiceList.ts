@@ -72,7 +72,7 @@ export function useServiceList<
   klass: Klass,
   initialData = [],
   params,
-  loadOnStart,
+  loadOnStart = true,
   mode = 'infinity',
   filter = defaultFilter,
   sort
