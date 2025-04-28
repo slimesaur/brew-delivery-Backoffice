@@ -15,7 +15,7 @@ export const getAccountsSchema = paginationParamsSchema.extend({
       phone: z.string().optional(),
       email: z.string().optional(),
       role: z.string().optional(),
-      desactive: z.boolean().optional()
+      desactive: z.coerce.boolean().optional()
     })
     .optional(),
   sort: z

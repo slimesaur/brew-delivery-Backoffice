@@ -12,8 +12,8 @@ export const updateAccountSchema = z.object({
   phone: z.string().optional(),
   document: z.string().optional(),
   company_id: z.string().optional().nullable(),
-  is_admin: z.boolean().optional(),
-  is_blocked: z.boolean().optional()
+  is_admin: z.coerce.boolean().optional(),
+  is_blocked: z.coerce.boolean().optional()
 })
 
 type UpdateAccountResponse = User

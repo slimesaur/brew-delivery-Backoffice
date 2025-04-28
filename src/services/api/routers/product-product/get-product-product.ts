@@ -13,7 +13,7 @@ export const getProductProductsSchema = paginationParamsSchema.extend({
       name: z.string().optional(),
       sku: z.string().optional(),
       category_id: z.string().optional(),
-      desactive: z.boolean().optional(),
+      desactive: z.coerce.boolean().optional(),
       id: z.string().optional()
     })
     .optional(),

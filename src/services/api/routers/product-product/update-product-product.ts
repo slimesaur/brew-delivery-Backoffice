@@ -8,7 +8,7 @@ export const updateProductProductSchema = z.object({
   id: z.string(),
   price: z.coerce.number().optional(),
   metadata: z.record(z.any()).optional(),
-  active: z.boolean().optional()
+  active: z.coerce.boolean().optional()
 })
 
 type UpdateProductProductResponse = ProductProduct

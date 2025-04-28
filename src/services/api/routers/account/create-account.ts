@@ -11,7 +11,8 @@ export const createAccountSchema = z.object({
   phone: z.string(),
   document: z.string(),
   company_id: z.string().optional().nullable(),
-  is_admin: z.coerce.boolean().optional()
+  is_admin: z.coerce.boolean().optional(),
+  is_blocked: z.coerce.boolean().optional()
 })
 
 type CreateAccountResponse = User
