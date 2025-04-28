@@ -5,7 +5,7 @@ import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 import { Account } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Checkbox, Drawer, Input } from 'components'
 
 import {
   useDebounce,
@@ -191,15 +191,15 @@ export function AccountForm({
 
         <p className="flex self-start">Dados do sistema</p>
         <div className="flex w-full flex-row justify-between">
-          <Input
+          <Checkbox
             type="checkbox"
             name="is_admin"
-            label="é administrador?"
-            value={String(values?.is_admin)}
+            value={values?.is_admin}
             onChange={onChange('is_admin')}
-            description="informa se é um usuário administrador"
             className="mr-5 max-w-40"
-          />
+          >
+            informa se é um usuário administrador
+          </Checkbox>
 
           <Autocomplete
             name="company_id"

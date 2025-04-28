@@ -8,7 +8,7 @@ import {
 
 import { Company } from 'dtos'
 
-import { Button, Drawer, Input } from 'components'
+import { Button, Checkbox, Drawer, Input } from 'components'
 
 import { useForm } from 'hooks'
 
@@ -304,12 +304,20 @@ export function StoreForm({
         <p className="flex self-start">Integrações</p>
         <div className="flex w-full justify-between">
           <Input
-            name="foody_token"
-            label="foody token"
-            value={values?.foody_token}
-            onChange={onChange('foody_token')}
-            description="informe o foody token"
+            name="ifood_id"
+            label="id da loja no ifood"
+            value={values?.ifood_id}
+            onChange={onChange('ifood_id')}
+            description="informe o merchant id cadastrado no ifood"
           />
+          <Checkbox
+            type="checkbox"
+            name="ifood_use_delivery"
+            isSelected={values?.ifood_use_delivery}
+            onChange={onChange('ifood_use_delivery')}
+          >
+            usar sistema de entrega do ifood
+          </Checkbox>
         </div>
       </Form>
     </Drawer>

@@ -4,7 +4,7 @@ import { Form } from '@heroui/react'
 
 import { Account } from 'dtos'
 
-import { Drawer, Input } from 'components'
+import { Checkbox, Drawer, Input } from 'components'
 
 import { useForm } from 'hooks'
 
@@ -157,6 +157,15 @@ export function AccountForm({
             onChange={onChange('password')}
             description="informe uma senha segura"
           />
+        </div>
+        <div className="flex w-full flex-row justify-between">
+          <Checkbox
+            name="is_blocked"
+            value={values?.is_blocked}
+            onChange={onChange('is_blocked')}
+          >
+            Usuário bloqueado?
+          </Checkbox>
         </div>
       </Form>
     </Drawer>
