@@ -10,6 +10,10 @@ enum IFoodEvents {
   CONCLUDED = 'CON',
   CANCELLED = 'CAN',
 
+  // Dispute
+  HANDSHAKE_DISPUTE = 'HSD',
+  HANDSHAKE_SETTLEMENT = 'HSS',
+
   // CancellationRequest
   CANCELLATION_REQUESTED = 'CAR',
   CANCELLATION_REQUEST_FAILED = 'CARF',
@@ -87,4 +91,21 @@ enum ChangeType {
   DELETE_OPTIONS = 'DELETE_OPTIONS'
 }
 
-export { IFoodEvents, RequestDriverFailed, OrderPatched, ChangeType }
+enum NegotiationReasons {
+  HIGH_STORE_DEMAND = 'Alta demanda na loja.',
+  STORE_SYSTEM_ISSUES = 'Problemas de sistema na loja.',
+  LACK_OF_DRIVERS = 'Falta de entregadores.',
+  OPERATIONAL_ISSUES = 'Problemas operacionais.',
+  ORDER_OUT_FOR_DELIVERY = 'Pedido saiu para entrega.',
+  DRIVER_IS_ALREADY_AT_THE_ADDRESS = 'Entregador já está no endereço.',
+  OTHER_REASONS = 'Outros motivos.',
+  STORE_INTERNAL_DIFFICULTIES = 'Loja com problemas internos'
+}
+
+export {
+  IFoodEvents,
+  RequestDriverFailed,
+  OrderPatched,
+  ChangeType,
+  NegotiationReasons
+}

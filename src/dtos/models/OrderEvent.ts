@@ -1,19 +1,19 @@
 import { IFoodEvents, IFoodEvent } from './ifood'
 
-type IFoodEventKeys = keyof typeof IFoodEvents
+type IFoodEventKeys = `${IFoodEvents}`
 
 type EventKeys = IFoodEventKeys
 
 type Metadata<T extends EventKeys> = IFoodEvent<T>
 
-export interface OrderEvent<T extends EventKeys = 'PLACED'> {
+export interface OrderEvent<T extends EventKeys = 'PLC'> {
   id: string
   order_id: string
   code: T
   name: string
   description: string
   processed: boolean
-  externalId?: string
+  external_id?: string
   metadata?: Metadata<T>
-  createdAt: Date
+  created_at: Date
 }

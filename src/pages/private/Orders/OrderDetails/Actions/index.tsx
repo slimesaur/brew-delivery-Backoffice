@@ -7,6 +7,10 @@ import { RejectButton } from './RejectButton'
 import { RequestOrderCancellationButton } from './RequestOrderCancellationButton'
 import { StartOrderPreparationButton } from './StartOrderPreparationButton'
 
+// Events
+
+import { Dispute } from './Dispute'
+
 interface Props {
   order: Order
   onUpdate: (order: Order) => void
@@ -21,6 +25,7 @@ export function Actions({ order, onUpdate }: Props) {
       <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
       <DispatchOrderButton order={order} onUpdate={onUpdate} />
       <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
+      <Dispute order={order} onUpdate={onUpdate} />
     </>
   )
 }

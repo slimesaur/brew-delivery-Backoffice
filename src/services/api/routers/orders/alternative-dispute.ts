@@ -5,7 +5,10 @@ import { right } from 'utils/either'
 import { Api } from 'services/api/api'
 
 export const alternativeDisputeSchema = z.object({
-  order_id: z.string()
+  order_id: z.string(),
+  alternative_id: z.string(),
+  dispute_id: z.string(),
+  data: z.any().optional()
 })
 
 type AlternativeDisputeResponse = void
@@ -25,7 +28,7 @@ export class AlternativeDispute extends Api<
 
   protected request: RequestType = async (parsed) => {
     const { data } = await this.api.post<AlternativeDisputeResponse>(
-      `/orders/${parsed.order_id}/accept`,
+      `/orders/${parsed.order_id}/alternative`,
       parsed
     )
 

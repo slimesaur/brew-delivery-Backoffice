@@ -5,7 +5,8 @@ import { Api } from 'services/api/api'
 
 export const acceptDisputeSchema = z.object({
   order_id: z.string(),
-  dispute_id: z.string()
+  dispute_id: z.string(),
+  data: z.any().optional()
 })
 
 export type AcceptDisputeSchema = z.infer<typeof acceptDisputeSchema>
@@ -17,7 +18,8 @@ export class AcceptDispute extends Api<AcceptDisputeSchema, void> {
 
   protected request: RequestType = async (parsed) => {
     await this.api.post(
-      `/orders/${parsed.order_id}/disputes/${parsed.dispute_id}/accept`
+      `/orders/${parsed.order_id}/disputes/${parsed.dispute_id}/accept`,
+      parsed.data
     )
 
     return right(undefined)

@@ -1,12 +1,13 @@
 import {
   ChangeType,
   IFoodEvents,
+  NegotiationReasons,
   OrderPatched,
   RequestDriverFailed
 } from './enums'
 import { IDeliveryAddress, IPayments, IItem, IOption } from './ifood'
 
-type IEventKeys = keyof typeof IFoodEvents
+type IEventKeys = `${IFoodEvents}`
 
 interface IChanged<T extends number | string = number> {
   from: T
@@ -52,18 +53,93 @@ interface IChange<T extends OrderPatched = OrderPatched.EDIT_ITEMS> {
 }
 
 interface IFoodMetadata extends Record<IEventKeys, unknown> {
-  DELIVERY_DROP_CODE_REQUESTED: { CODE: string }
-  ASSIGN_DRIVER: { workerPhone: string; workerName: string }
-  DELIVERY_ADDRESS_CHANGE_REQUESTED: { address: IDeliveryAddress }
-  REQUEST_DRIVER_FAILED: { rejectReaseon: RequestDriverFailed }
-  ORDER_PATCHED: {
+  DDCR: { CODE: string }
+  ADR: { workerPhone: string; workerName: string }
+  DAR: { address: IDeliveryAddress }
+  RDF: { rejectReaseon: RequestDriverFailed }
+  OPA: {
     changes: Array<IChange>
     total: { subtotal: IChanged }
     payments: IPayments
   }
+  HSD: {
+    disputeId: string
+    action:
+      | 'CANCELLATION'
+      | 'PARTIAL_CANCELLATION'
+      | 'PROPOSED_AMOUNT_REFUND'
+      | 'VOID'
+    message: string
+    parentDisputeId?: string
+    alternatives: Array<
+      | {
+          id: string
+          type: 'BENEFIT'
+          metadata: {
+            maxAmount: {
+              value: string
+              currency: string
+            }
+          }
+        }
+      | {
+          id: string
+          type: 'REFUND'
+          maxAmount: {
+            value: string
+            currency: string
+          }
+        }
+      | {
+          id: string
+          type: 'ADDITIONAL_TIME'
+          metadata: {
+            allowedsAdditionalTimeReasons: Array<
+              keyof typeof NegotiationReasons
+            >
+            allowedsAdditionalTimeInMinutes: number[]
+          }
+        }
+    >
+    expiresAt: string
+    createdAt: string
+    handshakeType:
+      | 'AFTER_DELIVERY'
+      | 'DELAY'
+      | 'PREPARATION_TIME'
+      | 'AFTER_DELIVERY_PARTIALLY'
+    handshakeGroup: 'CUSTOMER_ORDER_SUPPORT'
+    timeoutAction: 'ACCEPT_CANCELLATION' | 'REJECT_CANCELLATION' | 'VOID'
+    metadata?: {
+      action?: string
+      item?: {
+        id: string
+        uniqueId: string
+        externalCode: string
+        quantity: number
+        index: number
+        amount: number
+        reason?: string
+      }[]
+      garnishItems?: {
+        id: string
+        parentUniqueId: string
+        externalCode: string
+        quantity: number
+        index: number
+        amount: number
+        reason?: string
+      }[]
+      evidences?: {
+        url: string
+        contentType: string
+      }[]
+      acceptCancellationReasons?: Array<keyof typeof NegotiationReasons>
+    }
+  }
 }
 
-interface IFoodEvent<T extends IEventKeys = 'PLACED'> {
+interface IFoodEvent<T extends IEventKeys = 'PLC'> {
   id: string
   code: IFoodEvents
   fullCode: T

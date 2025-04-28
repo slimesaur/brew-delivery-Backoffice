@@ -140,8 +140,7 @@ export function Orders() {
         previous: index - 1
       })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams])
+  }, [searchParams, data])
 
   useEffect(() => {
     setItem((prev) => {

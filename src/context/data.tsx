@@ -7,10 +7,12 @@ import {
 } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-import { Company, Order } from 'dtos'
+import { Company, Order, OrderEvent } from 'dtos'
 import { useAuth } from './auth'
 import {
   GetCompanies,
+  GetOrderEvents,
+  GetOrderEventsSchema,
   GetOrders,
   GetOrdersSchema,
   WebSocketService
@@ -30,6 +32,11 @@ type DataContextType = {
     GetOrdersSchema['filter'],
     GetOrdersSchema['sort']
   >
+  events: UseServiceList<
+    OrderEvent,
+    GetOrderEventsSchema['filter'],
+    GetOrderEventsSchema['sort']
+  >
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined)
@@ -40,8 +47,29 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const { add } = useNotify()
   const navigate = useNavigate()
 
-  const { updateItem, data, ...orders } = useServiceList({
+  const {
+    updateItem: updateOrder,
+    data: ordersData,
+    ...orders
+  } = useServiceList({
     klass: GetOrders,
+    sort: (a, b) => {
+      const dateA = new Date(a.created_at)
+      const dateB = new Date(b.created_at)
+
+      return dateB.getTime() - dateA.getTime()
+    }
+  })
+
+  const {
+    updateItem: updateEvent,
+    data: eventsData,
+    ...events
+  } = useServiceList({
+    klass: GetOrderEvents,
+    params: {
+      filter: { pending_events: true }
+    },
     sort: (a, b) => {
       const dateA = new Date(a.created_at)
       const dateB = new Date(b.created_at)
@@ -78,28 +106,49 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     if (!loggedIn) return
 
     WebSocketService.start()
-    console.log('🔌 WebSocketService.start()')
 
-    const buffer = new Map<string, Order>()
+    const bufferOrder = new Map<string, Order>()
+    const bufferEvent = new Map<string, OrderEvent>()
     let debounceTimer: NodeJS.Timeout | null = null
-    const DEBOUNCE_INTERVAL = 5 * 1000
+    const DEBOUNCE_INTERVAL = 3 * 1000
 
-    WebSocketService.addListener('order', (data: Array<Order>) => {
-      const parsed = Array.isArray(data) ? data : [data]
+    WebSocketService.addListener('order', (values: Array<Order>) => {
+      const parsed = Array.isArray(values) ? values : [values]
 
-      parsed.forEach((order) => {
-        buffer.set(order.id.toString(), order)
+      parsed.forEach((value) => {
+        bufferOrder.set(value.id.toString(), value)
       })
 
       if (!debounceTimer) {
         debounceTimer = setTimeout(() => {
-          const batchedOrders = Array.from(buffer.values())
+          const batchedOrders = Array.from(bufferOrder.values())
 
-          batchedOrders.forEach((order) => {
-            updateItem(order)
+          batchedOrders.forEach((value) => {
+            updateOrder(value)
           })
 
-          buffer.clear()
+          bufferOrder.clear()
+          debounceTimer = null
+        }, DEBOUNCE_INTERVAL)
+      }
+    })
+
+    WebSocketService.addListener('order:event', (values: Array<OrderEvent>) => {
+      const parsed = Array.isArray(values) ? values : [values]
+
+      parsed.forEach((value) => {
+        bufferEvent.set(value.id.toString(), value)
+      })
+
+      if (!debounceTimer) {
+        debounceTimer = setTimeout(() => {
+          const batchedEvents = Array.from(bufferEvent.values())
+
+          batchedEvents.forEach((value) => {
+            updateEvent(value)
+          })
+
+          bufferEvent.clear()
           debounceTimer = null
         }, DEBOUNCE_INTERVAL)
       }
@@ -107,13 +156,14 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       WebSocketService.removeListener('order')
+      WebSocketService.removeListener('order:event')
       WebSocketService.stop()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, loggedIn])
 
   useEffect(() => {
-    const needActions = data.filter((order) => order.status === 'PENDING')
+    const needActions = ordersData.filter((order) => order.status === 'PENDING')
 
     needActions.map((order) => {
       add({
@@ -130,7 +180,27 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
         sound: true
       })
     })
-  }, [add, data, navigate])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [add, ordersData])
+
+  useEffect(() => {
+    const needActions = eventsData.filter((event) => !event.processed)
+
+    needActions.map((event) => {
+      add({
+        id: event.id,
+        message: 'Há um pedido que precisa de uma ação!!',
+        options: {
+          type: 'info',
+          onClick: () => {
+            navigate(`/?order=${event.order_id}`)
+          }
+        },
+        sound: true
+      })
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [add, eventsData])
 
   return (
     <DataContext.Provider
@@ -139,8 +209,13 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
         setCompany,
         orders: {
           ...orders,
-          data,
-          updateItem
+          data: ordersData,
+          updateItem: updateOrder
+        },
+        events: {
+          ...events,
+          data: eventsData,
+          updateItem: updateEvent
         }
       }}
     >
