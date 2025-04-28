@@ -39,6 +39,8 @@ export function useForm<
 
         if (event.target.type === 'file') {
           value = (event.target.files?.[0] as Values[T]) || (null as Values[T])
+        } else if (event.target.type === 'checkbox') {
+          value = (event.target.checked as Values[T]) || (false as Values[T])
         } else {
           value = event.target.value as Values[T]
         }
