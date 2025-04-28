@@ -1,7 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Avatar, Chip, SortDescriptor, useDisclosure } from '@heroui/react'
+import {
+  Avatar,
+  Chip,
+  SortDescriptor,
+  Tooltip,
+  useDisclosure
+} from '@heroui/react'
 import { toast } from 'react-toastify'
 import { useNavigate } from 'react-router-dom'
+
+import {
+  PencilSquareIcon,
+  EyeIcon,
+  EyeSlashIcon
+} from '@heroicons/react/24/solid'
 
 import { ProductProduct } from 'dtos'
 
@@ -211,9 +223,35 @@ export function Products() {
           />
         ) : (
           ''
-        )
+        ),
+      actions: (_, data) => (
+        <div className="relative flex items-center justify-center gap-2">
+          <button onClick={() => onHandle('edit')(data)}>
+            <Tooltip content="Editar" color="warning">
+              <span className="size-4 cursor-pointer text-lg text-warning-400 active:opacity-50">
+                <PencilSquareIcon className="size-4" />
+              </span>
+            </Tooltip>
+          </button>
+          <button onClick={() => onHandle('delete')(data)}>
+            {data.active ? (
+              <Tooltip content="Desativar" color="danger">
+                <span className="size-4 cursor-pointer text-lg text-danger active:opacity-50">
+                  <EyeSlashIcon className="size-4" />
+                </span>
+              </Tooltip>
+            ) : (
+              <Tooltip content="Ativar" color="success">
+                <span className="size-4 cursor-pointer text-lg text-success active:opacity-50">
+                  <EyeIcon className="size-4" />
+                </span>
+              </Tooltip>
+            )}
+          </button>
+        </div>
+      )
     }
-  }, [])
+  }, [onHandle])
 
   const { hasNext, hasPrevious, onNext, onPrevious } = useMemo(() => {
     const hasNext = item.next < item.total
