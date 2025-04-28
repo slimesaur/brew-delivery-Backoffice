@@ -17,7 +17,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType>(null!)
 
 function ThemeProvider({ children }: { children: ReactNode }) {
-  const { setTheme: setThemeHero, theme } = useThemeHero(ThemeProps.LIGHT)
+  const { setTheme: setThemeHero, theme } = useThemeHero()
   const [state, setState] = useState<Theme>(theme)
 
   const toggle: ThemeContextType['toggle'] = () => {
