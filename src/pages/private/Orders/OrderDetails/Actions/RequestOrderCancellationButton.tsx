@@ -54,7 +54,10 @@ export function RequestOrderCancellationButton({ order, onUpdate }: Props) {
       ? manualReason.trim()
       : reasons.find((r) => r.cancelCodeId === selectedReason)?.description ||
         ''
-    const cancellationCode = isManualInput ? 'MANUAL_CANCEL' : selectedReason!
+
+    const cancellationCode = isManualInput
+      ? reasons.find((r) => r.cancelCodeId === '501')?.cancelCodeId || '501'
+      : selectedReason!
 
     const id = toast.loading('Cancelando pedido...')
 
