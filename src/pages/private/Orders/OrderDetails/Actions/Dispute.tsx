@@ -76,9 +76,15 @@ export function Dispute({ order, onUpdate }: Props) {
     let service
 
     if (mode === 'reject') {
+      if (!value) {
+        toast.error('Necessário informar o motivo da recusa')
+
+        return
+      }
       service = new RejectDispute({
         dispute_id: event.metadata!.metadata.disputeId,
-        order_id: order.id
+        order_id: order.id,
+        reason: value
       })
     } else if (mode === 'accept') {
       service = new AcceptDispute({
@@ -479,7 +485,7 @@ export function Dispute({ order, onUpdate }: Props) {
                 ...prev,
                 reject: {
                   active: state,
-                  value: null
+                  value: prev?.reject?.value || ''
                 }
               }))
             }
@@ -487,6 +493,21 @@ export function Dispute({ order, onUpdate }: Props) {
             Recusar{' '}
             {CANCEL_ACTIONS[event?.metadata?.metadata?.action || 'VOID']}
           </Checkbox>
+
+          <Input
+            className="my-0 w-auto"
+            disabled={!values.reject?.active}
+            placeholder="Descreva o motivo"
+            onValueChange={(value) =>
+              setValues((prev) => ({
+                ...prev,
+                reject: {
+                  active: prev.reject?.active,
+                  value: value
+                }
+              }))
+            }
+          />
         </div>
       </div>
     </Drawer>
