@@ -3,7 +3,8 @@ import {
   useContext,
   useState,
   ReactNode,
-  useEffect
+  useEffect,
+  useMemo
 } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -37,6 +38,11 @@ type DataContextType = {
     GetOrderEventsSchema['filter'],
     GetOrderEventsSchema['sort']
   >
+  ordersMap: {
+    scheduled: Order[]
+    immediate: Order[]
+    event: Order[]
+  }
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined)
@@ -54,8 +60,16 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   } = useServiceList({
     klass: GetOrders,
     sort: (a, b) => {
-      const dateA = new Date(a.created_at)
-      const dateB = new Date(b.created_at)
+      let dateA = new Date(a.created_at)
+      let dateB = new Date(b.created_at)
+
+      if (a.metadata?.isScheduled) {
+        dateA = new Date(a.metadata.startDate)
+      }
+
+      if (b.metadata?.isScheduled) {
+        dateB = new Date(b.metadata.startDate)
+      }
 
       return dateB.getTime() - dateA.getTime()
     }
@@ -77,6 +91,29 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       return dateB.getTime() - dateA.getTime()
     }
   })
+
+  const ordersMap = useMemo(() => {
+    const scheduled: Order[] = []
+    const immediate: Order[] = []
+    const event: Order[] = []
+
+    const set = new Set(eventsData.map((e) => e.order_id))
+
+    ordersData.forEach((order) => {
+      if (
+        !['CANCELLED', 'FINISHED', 'REJECTED'].includes(order.status) &&
+        order.metadata?.isScheduled
+      )
+        scheduled.push(order)
+      else immediate.push(order)
+
+      if (set.has(order.id) || order.status === 'PENDING') {
+        event.push(order)
+      }
+    })
+
+    return { scheduled, immediate, event }
+  }, [eventsData, ordersData])
 
   useEffect(() => {
     const fetchCompany = async () => {
@@ -193,7 +230,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
         options: {
           type: 'info',
           onClick: () => {
-            navigate(`/?order=${event.order_id}`)
+            navigate(`/?order=${event.order_id}&reload=1`)
           }
         },
         sound: true
@@ -216,7 +253,8 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
           ...events,
           data: eventsData,
           updateItem: updateEvent
-        }
+        },
+        ordersMap
       }}
     >
       {children}

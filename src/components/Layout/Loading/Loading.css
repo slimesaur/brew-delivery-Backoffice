@@ -1,0 +1,21 @@
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 12ch;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.typewriter-text {
+  width: 0;
+  animation:
+    typing 5s steps(12, end) forwards,
+    blink 0.75s step-end infinite;
+}

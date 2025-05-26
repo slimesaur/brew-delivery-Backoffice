@@ -1,6 +1,6 @@
 import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/16/solid'
 
-import { Button } from 'components'
+import { Button, Loading } from 'components'
 import { Order } from 'dtos'
 
 import { DateFormats, formatDate } from 'utils'
@@ -22,6 +22,7 @@ interface Props {
   hasPrevious?: boolean
   onNext?: () => void
   onPrevious?: () => void
+  loading?: boolean
 }
 
 export function OrderDetails({
@@ -30,9 +31,18 @@ export function OrderDetails({
   hasNext,
   hasPrevious,
   onNext,
-  onPrevious
+  onPrevious,
+  loading
 }: Props) {
   const color = OrderStatusColor[order?.status || 'DRAFT']
+
+  if (loading) {
+    return (
+      <div className="sticky top-4 flex h-full flex-1 items-center justify-center rounded-lg bg-content1 shadow-md">
+        <Loading size="flex" text="carregando..." disableImage />
+      </div>
+    )
+  }
 
   if (!order) {
     return (
@@ -51,7 +61,21 @@ export function OrderDetails({
       >
         <div className="flex flex-row items-center">
           <h2 className="mr-5 text-lg font-bold">#{order.display_id}</h2>
-          <p>{formatDate(order.created_at, DateFormats.FULL_DATE_TIME)}</p>
+          <p className="mr-5">
+            {formatDate(order.created_at, DateFormats.FULL_DATE_TIME)}
+          </p>
+          {order.metadata?.isScheduled && (
+            <>
+              <h2 className="mr-5 text-lg font-bold">AGENDADO</h2>
+              <h2>
+                INICIAR EM{' '}
+                {formatDate(
+                  order.metadata.startDate,
+                  DateFormats.FULL_DATE_TIME
+                )}
+              </h2>
+            </>
+          )}
         </div>
         <div className="flex flex-row items-center gap-1">
           <Button

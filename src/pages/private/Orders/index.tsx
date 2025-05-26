@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useDisclosure, Selection } from '@heroui/react'
+import {
+  useDisclosure,
+  Selection,
+  Accordion,
+  AccordionItem
+} from '@heroui/react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+
+import { ClockIcon, ShieldExclamationIcon } from '@heroicons/react/24/solid'
 
 import { Order, OrderStatusText } from 'dtos'
 
@@ -9,6 +16,7 @@ import { Table, Column, FormatRow } from 'components/Table'
 import { useData } from 'context/data'
 
 import { DateFormats, formatDate } from 'utils'
+import { GetOrders } from 'services/api'
 
 import { OrderDetails } from './OrderDetails'
 import { OrderStatusColor } from './color'
@@ -30,8 +38,10 @@ export function Orders() {
       loading,
       onLoadMore,
       updateParams
-    }
+    },
+    ordersMap: { scheduled, event }
   } = useData()
+  const [reload, setReload] = useState(false)
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
 
@@ -134,6 +144,34 @@ export function Orders() {
   }, [searchParams, data])
 
   useEffect(() => {
+    const get = async () => {
+      const orderId = searchParams.get('order')
+      const reload = searchParams.get('reload')
+
+      if (reload && orderId) {
+        setReload(true)
+
+        try {
+          const service = new GetOrders({
+            filter: { id: orderId }
+          })
+
+          const result = await service.execute()
+
+          if (result.isRight() && result.value.data.length) {
+            updateItem(result.value.data[0])
+          }
+        } finally {
+          setReload(false)
+        }
+      }
+    }
+
+    get()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams])
+
+  useEffect(() => {
     setItem((prev) => {
       if (prev.item?.id) {
         const index = data.findIndex((d) => d.id === prev.item?.id)
@@ -160,7 +198,7 @@ export function Orders() {
 
         return (
           <div
-            className={`my-3 flex justify-between border-l-3 pl-2 ${color.border} `}
+            className={`my-3 flex justify-between border-l-3 pl-2 ${color.border}`}
           >
             <div className="flex flex-col justify-between">
               <span className="text-lg font-semibold">{model.client_name}</span>
@@ -179,6 +217,114 @@ export function Orders() {
       }
     }
   }, [])
+
+  const topContentChildren = useMemo(() => {
+    return (
+      <Accordion className="bg-content1 p-2">
+        <AccordionItem
+          aria-label="pedidos pendentes"
+          classNames={{ subtitle: 'text-warning' }}
+          startContent={
+            <ShieldExclamationIcon className="size-6 text-warning" />
+          }
+          subtitle={`Há ${event.length} pedido(s) aguardando ação`}
+          title={
+            <p className="flex items-center gap-1">
+              pedidos pendentes
+              <span className="ml-1 text-small text-default-400">
+                ({event.length})
+              </span>
+            </p>
+          }
+        >
+          {event.map((order) => {
+            const color = OrderStatusColor[order.status]
+
+            const selected =
+              typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
+
+            return (
+              <div
+                key={`event_${order.id}`}
+                data-selected={selected ? 'true' : 'false'}
+                className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
+                onClick={() => onHandle(new Set([order.id]))}
+              >
+                <div className="flex flex-col justify-between">
+                  <span className="text-lg font-semibold">
+                    {order.client_name}
+                  </span>
+                  <span className="text-small opacity-70">
+                    {order.display_id}
+                  </span>
+                </div>
+                <div className="flex flex-col items-end justify-between">
+                  <span className={`text-base font-semibold ${color.color}`}>
+                    {OrderStatusText[order.status]}
+                  </span>
+                  <span className="text-small opacity-70">
+                    {formatDate(order.created_at, DateFormats.TODAY_OR_DATE)}
+                  </span>
+                </div>
+              </div>
+            )
+          })}
+        </AccordionItem>
+
+        <AccordionItem
+          aria-label="pedidos agendados"
+          classNames={{ subtitle: 'text-danger' }}
+          startContent={<ClockIcon className="size-6 text-danger" />}
+          subtitle={`Há ${scheduled.length} pedido(s) agendado(s)`}
+          title={
+            <p className="flex items-center gap-1">
+              pedidos agendados
+              <span className="ml-1 text-small text-default-400">
+                ({scheduled.length})
+              </span>
+            </p>
+          }
+        >
+          {scheduled.map((order) => {
+            const color = OrderStatusColor[order.status]
+
+            const selected =
+              typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
+
+            return (
+              <div
+                key={`scheduled_${order.id}`}
+                data-selected={selected ? 'true' : 'false'}
+                className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
+                onClick={() => onHandle(new Set([order.id]))}
+              >
+                <div className="flex flex-col justify-between">
+                  <span className="text-lg font-semibold">
+                    {order.client_name}
+                  </span>
+                  <span className="text-small opacity-70">
+                    {order.display_id}
+                  </span>
+                </div>
+                <div className="flex flex-col items-end justify-between">
+                  <span className={`text-base font-semibold ${color.color}`}>
+                    {OrderStatusText[order.status]}
+                  </span>
+                  <span className="text-small opacity-70">
+                    iniciar em{' '}
+                    {formatDate(
+                      order.metadata.startDate,
+                      DateFormats.TODAY_OR_DATE
+                    )}
+                  </span>
+                </div>
+              </div>
+            )
+          })}
+        </AccordionItem>
+      </Accordion>
+    )
+  }, [onHandle, scheduled, event, selectedKeys])
 
   return (
     <div className="flex h-full flex-row justify-between gap-4">
@@ -203,6 +349,7 @@ export function Orders() {
           isLoading={loading}
           onNew={handleNew}
           rowClassName="border-b-1 border-content1-foreground"
+          topContentChildren={topContentChildren}
         />
       </div>
       <OrderDetails
@@ -212,6 +359,7 @@ export function Orders() {
         hasPrevious={hasPrevious}
         onNext={onNext}
         onPrevious={onPrevious}
+        loading={reload}
       />
     </div>
   )
