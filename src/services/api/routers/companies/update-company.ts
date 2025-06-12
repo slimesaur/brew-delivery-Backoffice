@@ -7,6 +7,7 @@ import { Company } from 'dtos'
 export const updateCompanySchema = z.object({
   id: z.string().optional(),
   name: z.string().optional(),
+  short_name: z.string().optional(),
   cnpj: z.string().optional(),
   phone: z.string().optional(),
   email: z.string().optional(),

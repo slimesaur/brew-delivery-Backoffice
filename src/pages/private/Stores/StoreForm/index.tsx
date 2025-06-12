@@ -141,6 +141,15 @@ export function StoreForm({
           />
 
           <Input
+            name="short_name"
+            label="apelido"
+            value={values?.short_name}
+            onChange={onChange('short_name')}
+            description="informe o apelido"
+            className="mr-5"
+          />
+
+          <Input
             isRequired
             name="cnpj"
             label="CNPJ"

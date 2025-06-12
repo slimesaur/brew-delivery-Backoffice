@@ -6,6 +6,7 @@ import { Company } from 'dtos'
 
 export const createCompanySchema = z.object({
   name: z.string(),
+  short_name: z.string().optional(),
   cnpj: z.string(),
   phone: z.string(),
   email: z.string().email(),
