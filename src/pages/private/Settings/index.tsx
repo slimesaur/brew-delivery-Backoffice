@@ -262,7 +262,7 @@ export function Settings() {
       </div>
 
       <p className="flex self-start">Integrações</p>
-      <div className="flex w-full justify-between">
+      {/* <div className="flex w-full justify-between">
         <Input
           name="foody_token"
           label="foody token"
@@ -270,7 +270,7 @@ export function Settings() {
           onChange={onChange('foody_token')}
           description="informe o foody token"
         />
-      </div>
+      </div> */}
 
       <Button className="flex self-end" type="submit">
         Salvar
