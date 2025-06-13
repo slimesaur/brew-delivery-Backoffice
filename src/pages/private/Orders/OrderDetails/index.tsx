@@ -60,7 +60,7 @@ export function OrderDetails({
         className={`flex flex-row justify-between rounded-t-lg ${color.bg} ${color.color} p-4`}
       >
         <div className="flex flex-row items-center">
-          <h2 className="mr-5 text-lg font-bold">#{order.display_id}</h2>
+          <h2 className="mr-5 text-lg font-bold">{order.display_id}</h2>
           <p className="mr-5">
             {formatDate(order.created_at, DateFormats.FULL_DATE_TIME)}
           </p>
