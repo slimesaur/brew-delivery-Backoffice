@@ -345,7 +345,7 @@ export function Orders() {
           onSearchChange={onSearchChange}
           searchPlaceholder="Pesquise pelo id ou nome do cliente"
           ariaLabel="Listagem de pedidos"
-          emptyContent="Pedido não localziado pelo id ou nome do cliente"
+          emptyContent="Pedido não localizado pelo id ou nome do cliente"
           isLoading={loading}
           onNew={handleNew}
           rowClassName="border-b-1 border-content1-foreground"
