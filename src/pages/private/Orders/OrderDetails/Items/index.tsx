@@ -199,8 +199,7 @@ export function Items({ order, onUpdate }: Props) {
     const current = [
       { key: 'quantity', label: 'quantidade' },
       { key: 'name', label: 'nome' },
-      { key: 'sku', label: 'sku' },
-      { key: 'ean', label: 'ean' }
+      { key: 'sku', label: 'sku' }
     ]
 
     if (
