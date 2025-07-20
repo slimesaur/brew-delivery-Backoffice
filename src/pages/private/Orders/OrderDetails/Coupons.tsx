@@ -7,6 +7,14 @@ interface Props {
   order: Order
 }
 
+const Target: Record<string, string> = {
+  CART: 'Carrinho',
+  DELIVERY: 'Entrega',
+  DELIVERY_FEE: 'Taxa de entrega',
+  DELIVERY_FEE_FREE: 'Taxa de entrega grátis',
+  DELIVERY_FEE_FREE_CART: 'Taxa de entrega grátis no carrinho'
+}
+
 export function Coupons({ order }: Props) {
   const renderCoupon = useCallback(
     (
@@ -16,61 +24,77 @@ export function Coupons({ order }: Props) {
         | IFoodBagMetadata['benefits'][0],
       index: number
     ) => {
-      const value = new Amount({ amount: 0 })
-      const lines: string[] = []
+      const lines: Array<{ texts: string[]; value: Amount }> = []
 
       if ('coupon_id' in coupon) {
-        value.set({ amount: coupon.total })
-        lines.push(coupon.coupon_code || 'Cupom')
-        lines.push(coupon.type)
+        const value = new Amount({ amount: coupon.total })
+        const texts = [coupon.coupon_code || 'Cupom', coupon.type]
+
+        lines.push({
+          texts,
+          value
+        })
       } else if (order.metadata?.type === 'GROCERY') {
         const parsed = coupon as IFoodBagMetadata['benefits'][0]
-        lines.push(`Cupom do tipo ${parsed.target}`)
+
+        const textBase = `Cupom do tipo ${
+          Target[parsed.target] ?? parsed.target
+        }`
 
         parsed.sponsorships.forEach((sponsorship) => {
-          lines.push('\n')
-
-          const amount = new Amount({
-            amount: sponsorship.amount.value
+          const value = new Amount({
+            amount: sponsorship.amount.value,
+            isInteger: true
           })
 
-          value.add(amount)
+          if (!value.float) return
 
-          lines.push(sponsorship.liability)
-          lines.push(amount.formatted)
+          const texts = [textBase, sponsorship.liability]
+
+          lines.push({
+            texts,
+            value
+          })
         })
       } else {
         const parsed = coupon as IFoodDetailMetadata['benefits'][0]
-        lines.push(`Cupom do tipo ${parsed.target}`)
+
+        const textBase = [
+          `Cupom do tipo ${Target[parsed.target] ?? parsed.target}`
+        ]
 
         if (parsed.campaign?.name) {
-          lines.push(`${parsed.campaign.name}`)
+          textBase.push(`${parsed.campaign.name}`)
         }
 
-        value.set({ amount: parsed.value })
-
         parsed.sponsorshipValues?.forEach((sponsorship) => {
-          lines.push('\n')
-
-          const amount = new Amount({
+          const value = new Amount({
             amount: sponsorship.value
           })
 
-          lines.push(sponsorship.name)
-          lines.push(sponsorship.description)
-          lines.push(amount.formatted)
+          if (!value.float) return
+
+          const texts = [...textBase, sponsorship.description]
+
+          lines.push({
+            texts,
+            value
+          })
         })
       }
 
-      return (
+      if (lines.length === 0) return null
+
+      return lines.map((line, i) => (
         <span
+          id={`${order.id}-c-${index}-${i}`}
           className="flex flex-row justify-between uppercase"
-          key={`${order.id}-c-${index}`}
+          key={`${order.id}-c-${index}-${i}`}
         >
-          <div>{lines.join(' - ')}</div>
-          <strong>{value.formatted}</strong>
+          <p>{line.texts.join(' - ')}</p>
+          <strong>{line.value.formatted}</strong>
         </span>
-      )
+      ))
     },
     [order.id, order.metadata?.type]
   )
@@ -90,7 +114,7 @@ export function Coupons({ order }: Props) {
       {coupons?.length ? (
         coupons.map((coupon, index) => renderCoupon(coupon, index))
       ) : (
-        <p>Não há pagamentos para este pedido.</p>
+        <></>
       )}
     </div>
   )
