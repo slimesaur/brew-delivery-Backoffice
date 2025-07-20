@@ -228,7 +228,7 @@ export function Freights() {
         onSearchChange={onSearchChange}
         searchPlaceholder="Pesquise pelo nome ou cnpj"
         ariaLabel="Listagem de taxa de entregas"
-        emptyContent="Taxa de entrega não localziada pelo nome ou CNPJ"
+        emptyContent="Taxa de entrega não localizada pelo nome ou CNPJ"
         isLoading={loading}
         onNew={handleNew}
         onDelete={onHandle('delete')}

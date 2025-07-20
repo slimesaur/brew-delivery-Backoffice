@@ -263,7 +263,7 @@ export function Templates() {
           onSearchChange={onSearchChange}
           searchPlaceholder="Pesquise pelo sku e nome"
           ariaLabel="Listagem de produtos"
-          emptyContent="Produto não localziada por sku e nome"
+          emptyContent="Produto não localizada por sku e nome"
           isLoading={loading}
           onNew={handleNew}
           onDelete={onHandle('delete')}

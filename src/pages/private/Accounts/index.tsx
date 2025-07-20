@@ -271,7 +271,7 @@ export function Accounts() {
         onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo email, telefone ou cpf"
         ariaLabel="Listagem de contas"
-        emptyContent="Conta não localziada email, telefone ou cpf"
+        emptyContent="Conta não localizada email, telefone ou cpf"
         isLoading={loading}
         onNew={handleNew}
         onDelete={onHandle('delete')}

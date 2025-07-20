@@ -243,7 +243,7 @@ export function Customers() {
         onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo email, telefone ou cpf"
         ariaLabel="Listagem de clientes"
-        emptyContent="Cliente não localziada email, telefone ou cpf"
+        emptyContent="Cliente não localizada email, telefone ou cpf"
         isLoading={loading}
         onNew={handleNew}
         onDelete={onHandle('delete')}

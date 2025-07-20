@@ -250,7 +250,7 @@ export function Stores() {
         onToggleActive={onToggleActive}
         searchPlaceholder="Pesquise pelo nome ou cnpj"
         ariaLabel="Listagem de empresas"
-        emptyContent="Empresa não localziada pelo nome ou CNPJ"
+        emptyContent="Empresa não localizada pelo nome ou CNPJ"
         isLoading={loading}
         onNew={handleNew}
         onDelete={onHandle('delete')}
