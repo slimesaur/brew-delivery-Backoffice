@@ -22,6 +22,13 @@ export type OrderDeliveryStatus =
   | 'CANCELLED' // that has been cancelled.
   | 'REJECTED' // that has been rejected.
 
+export type OrderInvoiceStatus =
+  | 'PENDING' // that is waiting for invoice.
+  | 'PROCESSING' // that is being processed for invoice.
+  | 'ISSUED' // that has been issued.
+  | 'CANCELLED' // that has been cancelled.
+  | 'ERROR' // that has an error in the invoice.
+
 export interface Order {
   id: string
   display_id?: string
@@ -56,6 +63,11 @@ export interface Order {
   delivery_state: string
   delivery_country: string
   delivery_id: string
+  invoice_status?: OrderInvoiceStatus
+  invoice_id?: string
+  invoice_issued_at?: string
+  invoice_cancelled_at?: string
+
   client_name: string
   contact_phone: string
   recipient_name: string

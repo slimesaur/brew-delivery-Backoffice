@@ -12,7 +12,11 @@ export const getOrdersSchema = paginationParamsSchema.extend({
     .object({
       display_id: z.string().optional(),
       client_name: z.string().optional(),
-      id: z.string().optional()
+      id: z.string().optional(),
+      invoice: z.string().optional(), // OrderInvoiceStatus and WITH | WITHOUT
+      status: z.string().optional(), // OrderStatus
+      start_date: z.string().optional(),
+      end_date: z.string().optional()
     })
     .optional(),
   sort: z
