@@ -1,3 +1,4 @@
+import { Loading } from 'components'
 import { User } from 'dtos'
 import { AppError } from 'errors'
 import {
@@ -106,7 +107,11 @@ function AuthProvider({ children }: { children: ReactNode }) {
     update
   }
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={value}>
+      {loading ? <Loading /> : children}
+    </AuthContext.Provider>
+  )
 }
 
 function useAuth(ignoreError?: boolean) {
