@@ -331,8 +331,8 @@ export function Categories({ onSelected }: Props) {
           onPrevious={onPrevious}
         />
       )}
-      <div className="relative z-0 mr-4 flex w-80 flex-col overflow-auto rounded-large bg-content1 p-4 shadow-small">
-        <div className="mb-2 flex items-center justify-between gap-4 border-b-1 pb-2">
+      <div className="sticky top-2 z-0 mr-4 flex w-80 flex-col overflow-auto rounded-large bg-content1 p-4 shadow-small">
+        <div className="mb-2 flex items-center justify-between gap-4 border-b-1 bg-content1 pb-2">
           <h2 className="text-sm font-semibold text-foreground-500">
             CATEGORIAS
           </h2>

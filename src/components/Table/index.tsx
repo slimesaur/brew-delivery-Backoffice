@@ -1,5 +1,4 @@
 import { Key, ReactNode, useCallback, useMemo, useState } from 'react'
-import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 
 import {
   Table as TableLib,
@@ -152,11 +151,6 @@ export function Table<
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
     column: initialSort?.column || 'id',
     direction: initialSort?.direction || 'descending'
-  })
-
-  const [loaderRef, scrollerRef] = useInfiniteScroll({
-    hasMore,
-    onLoadMore
   })
 
   const sensors = useSensors(useSensor(PointerSensor))
@@ -408,7 +402,6 @@ export function Table<
         strategy={verticalListSortingStrategy}
       >
         <TableLib
-          baseRef={scrollerRef}
           isHeaderSticky
           aria-label={ariaLabel}
           bottomContentPlacement="outside"
@@ -424,7 +417,15 @@ export function Table<
           bottomContent={
             hasMore ? (
               <div className="flex w-full justify-center">
-                <Spinner ref={loaderRef} color="white" />
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  endContent={<PlusIcon className="size-4" />}
+                  onPress={onLoadMore}
+                  isLoading={isLoading}
+                >
+                  Carregar mais
+                </Button>
               </div>
             ) : null
           }

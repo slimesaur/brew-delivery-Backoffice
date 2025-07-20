@@ -312,7 +312,7 @@ export function Products() {
           onPrevious={onPrevious}
         />
       )}
-      <div className="flex flex-row justify-between">
+      <div className="flex flex-row items-start">
         <Categories onSelected={onHandleCategory} />
         <Table
           items={data.map((d) => ({ ...d, deleted_at: !d.active }))}

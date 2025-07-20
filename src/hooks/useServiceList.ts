@@ -87,6 +87,7 @@ export function useServiceList<
   const [total, setTotal] = useState(0)
   const [totalPages, setTotalPages] = useState(0)
   const isFirst = useRef(true)
+  const inLoading = useRef(false)
 
   const [pagination, setPagination] = useState<PaginationParams<Filter, Sort>>({
     ...defaultPagination,
@@ -103,6 +104,9 @@ export function useServiceList<
     const apiInstance = new Klass(pagination)
 
     const fetchData = async () => {
+      if (inLoading.current) return
+
+      inLoading.current = true
       setLoading(true)
       setError(null)
 
@@ -134,6 +138,7 @@ export function useServiceList<
         setError(err)
       } finally {
         setLoading(false)
+        inLoading.current = false
       }
     }
 
@@ -147,6 +152,7 @@ export function useServiceList<
 
   const updateParams = useCallback(
     (values: Parameters<typeof setPagination>[0]) => {
+      inLoading.current = false
       setData([])
       setPagination(values)
     },

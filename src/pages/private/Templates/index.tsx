@@ -241,7 +241,7 @@ export function Templates() {
           onPrevious={onPrevious}
         />
       )}
-      <div className="flex flex-row justify-between">
+      <div className="flex flex-row items-start">
         <Categories onSelected={onHandleCategory} />
         <Table
           items={data}
