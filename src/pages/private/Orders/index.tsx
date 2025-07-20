@@ -3,15 +3,21 @@ import {
   useDisclosure,
   Selection,
   Accordion,
-  AccordionItem
+  AccordionItem,
+  Input
 } from '@heroui/react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
-import { ClockIcon, ShieldExclamationIcon } from '@heroicons/react/24/solid'
+import {
+  ClockIcon,
+  ShieldExclamationIcon,
+  MagnifyingGlassIcon,
+  FunnelIcon
+} from '@heroicons/react/24/solid'
 
 import { Order, OrderStatusText } from 'dtos'
 
-import { Table, Column, FormatRow } from 'components/Table'
+import { Table, Column, FormatRow, TopContent } from 'components/Table'
 
 import { useData } from 'context/data'
 
@@ -218,113 +224,163 @@ export function Orders() {
     }
   }, [])
 
-  const topContentChildren = useMemo(() => {
-    return (
-      <Accordion className="bg-content1 p-2">
-        <AccordionItem
-          aria-label="pedidos pendentes"
-          classNames={{ subtitle: 'text-warning' }}
-          startContent={
-            <ShieldExclamationIcon className="size-6 text-warning" />
-          }
-          subtitle={`Há ${event.length} pedido(s) aguardando ação`}
-          title={
-            <p className="flex items-center gap-1">
-              pedidos pendentes
-              <span className="ml-1 text-small text-default-400">
-                ({event.length})
-              </span>
-            </p>
-          }
-        >
-          {event.map((order) => {
-            const color = OrderStatusColor[order.status]
-
-            const selected =
-              typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
-
-            return (
-              <div
-                key={`event_${order.id}`}
-                data-selected={selected ? 'true' : 'false'}
-                className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
-                onClick={() => onHandle(new Set([order.id]))}
+  const topContent = useCallback<TopContent<keyof Order>>(
+    ({ searchPlaceholder, filterValue, setFilterValue }) => {
+      return (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-col items-end justify-between gap-3 bg-content1">
+            <Input
+              isClearable
+              className="w-full"
+              placeholder={searchPlaceholder}
+              startContent={<MagnifyingGlassIcon className="size-4" />}
+              value={filterValue}
+              onClear={() => setFilterValue('')}
+              onValueChange={setFilterValue}
+            />
+            <Accordion isCompact>
+              <AccordionItem
+                aria-label="Filtros Avançados"
+                startContent={<FunnelIcon className="size-4" />}
+                classNames={{ title: 'text-small' }}
+                title={
+                  <p className="flex items-center gap-1">
+                    filtros Avançados
+                    <span className="ml-1 text-small text-default-400">
+                      (0)
+                    </span>
+                  </p>
+                }
               >
-                <div className="flex flex-col justify-between">
-                  <span className="text-lg font-semibold">
-                    {order.client_name}
+                <p>Filtros Avançados</p>
+                <p>Filtros Avançados</p>
+                <p>Filtros Avançados</p>
+              </AccordionItem>
+            </Accordion>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-small text-default-400">
+              Total: {total || 0} itens
+            </span>
+          </div>
+          <Accordion className="bg-content1" isCompact>
+            <AccordionItem
+              aria-label="pedidos pendentes"
+              classNames={{
+                subtitle: 'text-warning text-small',
+                title: 'text-small'
+              }}
+              startContent={
+                <ShieldExclamationIcon className="size-6 text-warning" />
+              }
+              subtitle={`Há ${event.length} pedido(s) aguardando ação`}
+              title={
+                <p className="flex items-center gap-1">
+                  pedidos pendentes
+                  <span className="ml-1 text-small text-default-400">
+                    ({event.length})
                   </span>
-                  <span className="text-small opacity-70">
-                    {order.display_id}
-                  </span>
-                </div>
-                <div className="flex flex-col items-end justify-between">
-                  <span className={`text-base font-semibold ${color.color}`}>
-                    {OrderStatusText[order.status]}
-                  </span>
-                  <span className="text-small opacity-70">
-                    {formatDate(order.created_at, DateFormats.TODAY_OR_DATE)}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </AccordionItem>
+                </p>
+              }
+            >
+              {event.map((order) => {
+                const color = OrderStatusColor[order.status]
 
-        <AccordionItem
-          aria-label="pedidos agendados"
-          classNames={{ subtitle: 'text-danger' }}
-          startContent={<ClockIcon className="size-6 text-danger" />}
-          subtitle={`Há ${scheduled.length} pedido(s) agendado(s)`}
-          title={
-            <p className="flex items-center gap-1">
-              pedidos agendados
-              <span className="ml-1 text-small text-default-400">
-                ({scheduled.length})
-              </span>
-            </p>
-          }
-        >
-          {scheduled.map((order) => {
-            const color = OrderStatusColor[order.status]
+                const selected =
+                  typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
 
-            const selected =
-              typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
+                return (
+                  <div
+                    key={`event_${order.id}`}
+                    data-selected={selected ? 'true' : 'false'}
+                    className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
+                    onClick={() => onHandle(new Set([order.id]))}
+                  >
+                    <div className="flex flex-col justify-between">
+                      <span className="text-lg font-semibold">
+                        {order.client_name}
+                      </span>
+                      <span className="text-small opacity-70">
+                        {order.display_id}
+                      </span>
+                    </div>
+                    <div className="flex flex-col items-end justify-between">
+                      <span
+                        className={`text-base font-semibold ${color.color}`}
+                      >
+                        {OrderStatusText[order.status]}
+                      </span>
+                      <span className="text-small opacity-70">
+                        {formatDate(
+                          order.created_at,
+                          DateFormats.TODAY_OR_DATE
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </AccordionItem>
 
-            return (
-              <div
-                key={`scheduled_${order.id}`}
-                data-selected={selected ? 'true' : 'false'}
-                className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
-                onClick={() => onHandle(new Set([order.id]))}
-              >
-                <div className="flex flex-col justify-between">
-                  <span className="text-lg font-semibold">
-                    {order.client_name}
+            <AccordionItem
+              aria-label="pedidos agendados"
+              classNames={{ subtitle: 'text-danger text-small' }}
+              startContent={<ClockIcon className="size-6 text-danger" />}
+              subtitle={`Há ${scheduled.length} pedido(s) agendado(s)`}
+              title={
+                <p className="flex items-center gap-1">
+                  pedidos agendados
+                  <span className="ml-1 text-small text-default-400">
+                    ({scheduled.length})
                   </span>
-                  <span className="text-small opacity-70">
-                    {order.display_id}
-                  </span>
-                </div>
-                <div className="flex flex-col items-end justify-between">
-                  <span className={`text-base font-semibold ${color.color}`}>
-                    {OrderStatusText[order.status]}
-                  </span>
-                  <span className="text-small opacity-70">
-                    iniciar em{' '}
-                    {formatDate(
-                      order.metadata.startDate,
-                      DateFormats.TODAY_OR_DATE
-                    )}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </AccordionItem>
-      </Accordion>
-    )
-  }, [onHandle, scheduled, event, selectedKeys])
+                </p>
+              }
+            >
+              {scheduled.map((order) => {
+                const color = OrderStatusColor[order.status]
+
+                const selected =
+                  typeof selectedKeys !== 'string' && selectedKeys.has(order.id)
+
+                return (
+                  <div
+                    key={`scheduled_${order.id}`}
+                    data-selected={selected ? 'true' : 'false'}
+                    className={`${color} relative my-3 flex justify-between whitespace-normal text-nowrap border-l-3 py-2 pl-2 text-start align-middle text-small font-normal outline-none before:absolute before:inset-0 before:z-0 before:bg-default/60 before:opacity-0 before:content-[''] first:before:rounded-s-lg last:before:rounded-e-lg data-[focus-visible=true]:z-10 data-[selected=true]:text-default-foreground data-[focus-visible=true]:outline-2 data-[focus-visible=true]:outline-offset-2 data-[focus-visible=true]:outline-focus data-[selected=true]:before:opacity-100 group-data-[disabled=true]/tr:cursor-not-allowed group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:bg-default-100 group-aria-[selected=false]/tr:group-data-[hover=true]/tr:before:opacity-70 [&>*]:relative`}
+                    onClick={() => onHandle(new Set([order.id]))}
+                  >
+                    <div className="flex flex-col justify-between">
+                      <span className="text-lg font-semibold">
+                        {order.client_name}
+                      </span>
+                      <span className="text-small opacity-70">
+                        {order.display_id}
+                      </span>
+                    </div>
+                    <div className="flex flex-col items-end justify-between">
+                      <span
+                        className={`text-base font-semibold ${color.color}`}
+                      >
+                        {OrderStatusText[order.status]}
+                      </span>
+                      <span className="text-small opacity-70">
+                        iniciar em{' '}
+                        {formatDate(
+                          order.metadata.startDate,
+                          DateFormats.TODAY_OR_DATE
+                        )}
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </AccordionItem>
+          </Accordion>
+        </div>
+      )
+    },
+    [onHandle, scheduled, event, selectedKeys]
+  )
 
   return (
     <div className="flex h-full flex-row justify-between gap-4">
@@ -349,7 +405,7 @@ export function Orders() {
           isLoading={loading}
           onNew={handleNew}
           rowClassName="border-b-1 border-content1-foreground"
-          topContentChildren={topContentChildren}
+          topContent={topContent}
         />
       </div>
       <OrderDetails
