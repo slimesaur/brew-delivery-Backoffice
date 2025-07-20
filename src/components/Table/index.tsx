@@ -320,7 +320,7 @@ export function Table<
         <div className="flex items-end justify-between gap-3">
           <Input
             isClearable
-            className="w-full sm:max-w-[44%]"
+            className="w-full"
             placeholder={searchPlaceholder}
             startContent={<MagnifyingGlassIcon className="size-4" />}
             value={filterValue}
