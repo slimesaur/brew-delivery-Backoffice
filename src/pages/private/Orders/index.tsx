@@ -4,9 +4,14 @@ import {
   Selection,
   Accordion,
   AccordionItem,
-  Input
+  Input,
+  Select,
+  SelectItem,
+  DatePicker,
+  DateValue
 } from '@heroui/react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { getLocalTimeZone } from '@internationalized/date'
 
 import {
   ClockIcon,
@@ -26,12 +31,35 @@ import { GetOrders } from 'services/api'
 
 import { OrderDetails } from './OrderDetails'
 import { OrderStatusColor } from './color'
+import { Button } from 'components'
 
 const columns: Column<keyof Order>[] = [
   { name: 'UID empresa', uid: 'company_id' },
   { name: 'ID', uid: 'display_id' },
   { name: 'Origem', uid: 'provider' },
   { name: 'Sttaus', uid: 'status' }
+]
+
+const invoiceStatusOptions = [
+  { key: 'WITH', label: 'com nota' },
+  { key: 'WITHOUT', label: 'sem nota' },
+  { key: 'PENDING', label: 'pendente' },
+  { key: 'PROCESSING', label: 'processando' },
+  { key: 'ISSUED', label: 'emitida' },
+  { key: 'CANCELLED', label: 'cancelada' },
+  { key: 'ERROR', label: 'erro' }
+]
+
+const orderStatusOptions = [
+  { key: 'DRAFT', label: 'rascunho' },
+  { key: 'PENDING_PAYMENT', label: 'aguardando pagamento' },
+  { key: 'PROCESSING_PAYMENT', label: 'processando pagamento' },
+  { key: 'PENDING', label: 'pendente' },
+  { key: 'APPROVED', label: 'aprovado' },
+  { key: 'DELIVERING', label: 'entregando' },
+  { key: 'FINISHED', label: 'finalizado' },
+  { key: 'REJECTED', label: 'rejeitado' },
+  { key: 'CANCELLED', label: 'cancelado' }
 ]
 
 export function Orders() {
@@ -55,6 +83,12 @@ export function Orders() {
 
   const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set([]))
 
+  // Estados dos filtros avançados
+  const [invoiceFilters, setInvoiceFilters] = useState<Selection>(new Set([]))
+  const [statusFilters, setStatusFilters] = useState<Selection>(new Set([]))
+  const [startDate, setStartDate] = useState<DateValue | null>(null)
+  const [endDate, setEndDate] = useState<DateValue | null>(null)
+
   const [item, setItem] = useState<{
     item: Order | undefined
     previous: number
@@ -76,6 +110,32 @@ export function Orders() {
     },
     [updateParams]
   )
+
+  const applyAdvancedFilters = useCallback(() => {
+    const invoiceArray = Array.from(invoiceFilters).filter(Boolean)
+    const statusArray = Array.from(statusFilters).filter(Boolean)
+    let startDateString = ''
+    let endDateString = ''
+
+    if (startDate) {
+      startDateString = startDate.toDate(getLocalTimeZone()).toISOString()
+    }
+
+    if (endDate) {
+      endDateString = endDate.toDate(getLocalTimeZone()).toISOString()
+    }
+
+    updateParams((prev) => ({
+      ...prev,
+      filter: {
+        ...prev.filter,
+        invoice: invoiceArray.length > 0 ? invoiceArray.join(',') : undefined,
+        status: statusArray.length > 0 ? statusArray.join(',') : undefined,
+        start_date: startDateString || undefined,
+        end_date: endDateString || undefined
+      }
+    }))
+  }, [invoiceFilters, statusFilters, startDate, endDate, updateParams])
 
   const handleNew = () => {
     setItem({ item: undefined, total: 0, next: 0, previous: 0 })
@@ -178,6 +238,26 @@ export function Orders() {
   }, [searchParams])
 
   useEffect(() => {
+    applyAdvancedFilters()
+  }, [applyAdvancedFilters])
+
+  // Contador de filtros ativos
+  const activeFiltersCount = useMemo(() => {
+    let count = 0
+
+    if (invoiceFilters !== 'all' && Array.from(invoiceFilters).length > 0)
+      count++
+
+    if (statusFilters !== 'all' && Array.from(statusFilters).length > 0) count++
+
+    if (startDate) count++
+
+    if (endDate) count++
+
+    return count
+  }, [invoiceFilters, statusFilters, startDate, endDate])
+
+  useEffect(() => {
     setItem((prev) => {
       if (prev.item?.id) {
         const index = data.findIndex((d) => d.id === prev.item?.id)
@@ -247,14 +327,79 @@ export function Orders() {
                   <p className="flex items-center gap-1">
                     filtros Avançados
                     <span className="ml-1 text-small text-default-400">
-                      (0)
+                      ({activeFiltersCount})
                     </span>
                   </p>
                 }
               >
-                <p>Filtros Avançados</p>
-                <p>Filtros Avançados</p>
-                <p>Filtros Avançados</p>
+                <div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Select
+                      label="nota"
+                      placeholder="selecione o status"
+                      selectionMode="multiple"
+                      selectedKeys={invoiceFilters}
+                      onSelectionChange={setInvoiceFilters}
+                      size="sm"
+                    >
+                      {invoiceStatusOptions.map((option) => (
+                        <SelectItem key={option.key} value={option.key}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </Select>
+
+                    <Select
+                      label="status"
+                      placeholder="selecione o status"
+                      selectionMode="multiple"
+                      selectedKeys={statusFilters}
+                      onSelectionChange={setStatusFilters}
+                      size="sm"
+                    >
+                      {orderStatusOptions.map((option) => (
+                        <SelectItem key={option.key} value={option.key}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </Select>
+
+                    <DatePicker
+                      hideTimeZone
+                      showMonthAndYearPickers
+                      label="início"
+                      description="selecione a data inicial"
+                      value={startDate}
+                      onChange={setStartDate}
+                      size="sm"
+                    />
+
+                    <DatePicker
+                      hideTimeZone
+                      showMonthAndYearPickers
+                      label="fim"
+                      description="selecione a data final"
+                      value={endDate}
+                      onChange={setEndDate}
+                      size="sm"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <Button
+                      size="sm"
+                      color="danger"
+                      variant="flat"
+                      onPress={() => {
+                        setInvoiceFilters(new Set([]))
+                        setStatusFilters(new Set([]))
+                        setStartDate(null)
+                        setEndDate(null)
+                      }}
+                    >
+                      Limpar filtros
+                    </Button>
+                  </div>
+                </div>
               </AccordionItem>
             </Accordion>
           </div>
@@ -379,7 +524,18 @@ export function Orders() {
         </div>
       )
     },
-    [onHandle, scheduled, event, selectedKeys]
+    [
+      onHandle,
+      scheduled,
+      event,
+      selectedKeys,
+      activeFiltersCount,
+      total,
+      endDate,
+      invoiceFilters,
+      startDate,
+      statusFilters
+    ]
   )
 
   return (
