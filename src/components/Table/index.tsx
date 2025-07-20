@@ -77,6 +77,18 @@ export type FormatRow<Data> = {
   ) => JSX.Element | string | number
 }
 
+export type TopContent<Keys extends string> = (props: {
+  columns: Column<Keys>[]
+  visibleColumns: Selection
+  filterValue: string
+  setFilterValue: (value: string) => void
+  searchPlaceholder: string
+  onToggleActive?: (active: boolean) => void
+  hideColumns?: boolean
+  onNew?: () => void
+  total?: number
+}) => ReactNode
+
 interface TableProps<
   Data extends Record<string, any>,
   Keys extends string = keyof Data & 'actions'
@@ -103,6 +115,7 @@ interface TableProps<
   onReorder?: (orderedItems: Data[]) => void
   hideHeader?: boolean
   hideColumns?: boolean
+  topContent?: TopContent<Keys>
   topContentChildren?: ReactNode
   selectionMode?: 'none' | 'single' | 'multiple'
   onSelectionChange?: (data: Selection) => void
@@ -136,6 +149,7 @@ export function Table<
   onReorder,
   hideHeader,
   hideColumns,
+  topContent: topContentByProps,
   topContentChildren,
   onSelectionChange,
   selectedKeys,
@@ -309,6 +323,19 @@ export function Table<
   )
 
   const topContent = useMemo(() => {
+    if (topContentByProps)
+      return topContentByProps({
+        searchPlaceholder,
+        filterValue,
+        setFilterValue,
+        onToggleActive,
+        hideColumns,
+        columns,
+        visibleColumns,
+        onNew,
+        total
+      })
+
     return (
       <div className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-3">
@@ -387,7 +414,8 @@ export function Table<
     visibleColumns,
     onNew,
     total,
-    topContentChildren
+    topContentChildren,
+    topContentByProps
   ])
 
   return (
