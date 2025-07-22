@@ -19,9 +19,7 @@ export const createCompanySchema = z.object({
   postal_code: z.string(),
   latitude: z.coerce.number(),
   longitude: z.coerce.number(),
-  tax: z.coerce.number().optional(),
-  ifood_id: z.string().optional(),
-  ifood_use_delivery: z.coerce.boolean().optional()
+  tax: z.coerce.number().optional()
 })
 
 type CreateCompanyResponse = Company

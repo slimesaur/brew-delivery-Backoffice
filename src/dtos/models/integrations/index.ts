@@ -1,0 +1,84 @@
+export interface ProviderConfiguration {
+  provider: string
+  is_connected: boolean
+  configuration: Record<string, any>
+  connection_status?: string
+}
+
+export type IntegrationType =
+  | 'ifood'
+  | 'foody-delivery'
+  | 'bling'
+  | 'ubereats'
+  | 'rappi'
+
+export interface BaseIntegrationConfig {
+  type: IntegrationType
+  enabled: boolean
+  created_at?: string
+  updated_at?: string
+}
+
+export interface IFoodConfig extends BaseIntegrationConfig {
+  type: 'ifood'
+  configuration: {
+    ifood_id: string
+    ifood_use_delivery: boolean
+  }
+}
+
+export interface FoodyConfig extends BaseIntegrationConfig {
+  type: 'foody-delivery'
+  configuration: {
+    foody_token: string
+    foody_webhook: string
+  }
+}
+
+export interface BlingConfig extends BaseIntegrationConfig {
+  type: 'bling'
+  configuration: {
+    api_key: string
+    client_id: string
+    client_secret: string
+  }
+}
+
+export interface UberEatsConfig extends BaseIntegrationConfig {
+  type: 'ubereats'
+  configuration: {
+    merchant_id: string
+    webhook_url: string
+  }
+}
+
+export interface RappiConfig extends BaseIntegrationConfig {
+  type: 'rappi'
+  configuration: {
+    store_id: string
+    api_token: string
+  }
+}
+
+export type IntegrationConfig =
+  | IFoodConfig
+  | FoodyConfig
+  | BlingConfig
+  | UberEatsConfig
+  | RappiConfig
+
+export interface IntegrationRegistryField {
+  key: string
+  label: string
+  type: 'text' | 'boolean' | 'password' | 'url' | 'select'
+  required: boolean
+  placeholder?: string
+  options?: Array<{ key: string; label: string }>
+}
+export interface IntegrationRegistry {
+  type: IntegrationType
+  name: string
+  description: string
+  icon?: string
+  configFields: IntegrationRegistryField[]
+}

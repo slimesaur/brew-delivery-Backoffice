@@ -1,5 +1,5 @@
 import { Route, Routes, Navigate } from 'react-router-dom'
-import { Root, Error } from 'components/Layout'
+import { Root, Error, Loading } from 'components/Layout'
 
 import {
   Admin,
@@ -13,8 +13,10 @@ import {
   Freights,
   Stores,
   Settings,
-  Profile
+  Profile,
+  Integrations
 } from 'pages/private'
+import { useAuth } from 'context/auth'
 
 export interface ILink {
   need_admin?: boolean
@@ -88,6 +90,13 @@ export const groupLinks: GroupLink[] = [
       { name: 'FRETES', path: '/fretes', element: Freights, need_admin: true },
       { name: 'LOJAS', path: '/lojas', element: Stores, need_admin: true },
       {
+        name: 'INTEGRAÇÕES',
+        path: '/lojas/:id/integracoes',
+        element: Integrations,
+        need_admin: true,
+        hidden: true
+      },
+      {
         name: 'CONFIGURAÇÕES',
         path: '/configuracoes',
         element: Settings,
@@ -108,6 +117,10 @@ const links = groupLinks
   .reduce((acc, cur) => [...acc, ...cur], [])
 
 export function PrivateRoutes() {
+  const { loading } = useAuth()
+
+  if (loading) return <Loading />
+
   return (
     <Routes>
       <Route errorElement={<Error />} element={<Root />}>

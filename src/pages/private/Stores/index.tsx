@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Chip, SortDescriptor, useDisclosure } from '@heroui/react'
 import { toast } from 'react-toastify'
+import { useNavigate } from 'react-router-dom'
 
 import { Company } from 'dtos'
 
@@ -32,14 +33,12 @@ const columns: Column<keyof Company>[] = [
   { name: 'data de criação', uid: 'created_at' },
   { name: 'data de atualização', uid: 'updated_at' },
   { name: 'data de exclusão', uid: 'deleted_at' },
-  { name: 'foody token', uid: 'foody_token' },
-  { name: 'foody webhook', uid: 'foody_webhook' },
-  { name: 'ifood id', uid: 'ifood_id' },
-  { name: 'ifood delivery', uid: 'ifood_use_delivery' },
   { name: 'ações', uid: 'actions' }
 ]
 
 export function Stores() {
+  const navigate = useNavigate()
+
   const {
     data,
     updateItem,
@@ -134,6 +133,8 @@ export function Stores() {
   const onHandle = useCallback(
     (action: 'edit' | 'view' | 'delete') => {
       return (item: Company) => {
+        if (action === 'view')
+          return navigate(`/lojas/${item.id}/integracoes`, { state: item })
         const index = data.findIndex((c) => c.id === item.id)
         setItem({
           item,
@@ -145,7 +146,7 @@ export function Stores() {
         onOpen()
       }
     },
-    [data, onOpen]
+    [data, navigate, onOpen]
   )
 
   const handleNew = () => {
@@ -255,6 +256,7 @@ export function Stores() {
         onNew={handleNew}
         onDelete={onHandle('delete')}
         onEdit={onHandle('edit')}
+        onView={onHandle('view')}
       />
     </>
   )

@@ -20,9 +20,7 @@ export const updateCompanySchema = z.object({
   postal_code: z.string().optional(),
   latitude: z.coerce.number().optional(),
   longitude: z.coerce.number().optional(),
-  tax: z.coerce.number().optional(),
-  ifood_id: z.string().optional(),
-  ifood_use_delivery: z.coerce.boolean().optional()
+  tax: z.coerce.number().optional()
 })
 
 type UpdateCompanyResponse = Company

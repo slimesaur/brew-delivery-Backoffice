@@ -122,6 +122,21 @@ export function RejectButton({ order, onUpdate }: Props) {
         isOpen={isOpen}
         onOpenChange={() => setIsOpen(false)}
         onClose={() => setIsOpen(false)}
+        footer={() => (
+          <div className="mt-4 flex justify-end">
+            <Button
+              variant="bordered"
+              color="danger"
+              className="mr-2"
+              onPress={() => setIsOpen(false)}
+            >
+              Cancelar
+            </Button>
+            <Button variant="solid" color="danger" onPress={onSubmit}>
+              Confirmar Cancelamento
+            </Button>
+          </div>
+        )}
       >
         <>
           <p className="mb-2 flex self-start font-semibold">
@@ -183,20 +198,6 @@ export function RejectButton({ order, onUpdate }: Props) {
               )}
             </>
           )}
-
-          <div className="mt-4 flex justify-end">
-            <Button
-              variant="bordered"
-              color="danger"
-              className="mr-2"
-              onPress={() => setIsOpen(false)}
-            >
-              Cancelar
-            </Button>
-            <Button variant="solid" color="danger" onPress={onSubmit}>
-              Confirmar Cancelamento
-            </Button>
-          </div>
         </>
       </Drawer>
     </>

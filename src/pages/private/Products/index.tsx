@@ -21,7 +21,6 @@ import { Table, Column, FormatRow } from 'components/Table'
 import { ModalDelete } from 'components/Modal'
 import { useServiceList } from 'hooks'
 
-import { useData } from 'context/data'
 import {
   CreateProductProduct,
   GetProductProducts,
@@ -32,6 +31,7 @@ import { generateImageUrl } from 'utils'
 
 import { ProductProductForm } from './ProductProductForm'
 import { Categories } from './Category'
+import { useAuth } from 'context/auth'
 
 const columns: Column<keyof ProductProduct>[] = [
   { name: 'sequencia', uid: 'sequence' },
@@ -49,7 +49,7 @@ const columns: Column<keyof ProductProduct>[] = [
 ]
 
 export function Products() {
-  const { company } = useData()
+  const { user } = useAuth()
   const navigate = useNavigate()
 
   const {
@@ -279,13 +279,13 @@ export function Products() {
   }, [item, data])
 
   useEffect(() => {
-    if (!company) {
+    if (!user?.company_id) {
       navigate('/perfil')
       toast.error(
         'Necessário estar vinculado a uma loja para acessar essa tela!'
       )
     }
-  }, [company, navigate])
+  }, [navigate, user?.company_id])
 
   return (
     <>

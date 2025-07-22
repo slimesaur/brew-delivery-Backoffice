@@ -18,8 +18,4 @@ export interface Company {
   created_at: Date
   updated_at: Date
   deleted_at?: Date | null
-  foody_token?: string
-  foody_webhook?: string
-  ifood_id?: string
-  ifood_use_delivery?: boolean
 }
