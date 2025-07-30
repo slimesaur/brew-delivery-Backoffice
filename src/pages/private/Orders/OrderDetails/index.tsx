@@ -128,6 +128,11 @@ export function OrderDetails({
               <strong>Localizador:</strong> {order.metadata?.localizer}
             </p>
           )}
+          {order.observation && (
+            <p>
+              <strong>Observações:</strong> {order.observation}
+            </p>
+          )}
         </div>
         <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>
