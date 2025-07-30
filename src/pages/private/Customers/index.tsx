@@ -20,6 +20,8 @@ const columns: Column<keyof Account>[] = [
   { name: 'documento', uid: 'document' },
   { name: 'última compra', uid: 'last_purchase_date' },
   { name: 'total de compras', uid: 'total_purchases' },
+  { name: 'total de pedidos', uid: 'total_orders' },
+  { name: 'ticket medio', uid: 'average_ticket' },
   { name: 'bloqueado', uid: 'is_blocked' },
   { name: 'criado em', uid: 'created_at' },
   { name: 'atualizado em', uid: 'updated_at' },
@@ -225,12 +227,10 @@ export function Customers() {
         columns={columns}
         initialColumns={[
           'name',
-          'email',
           'phone',
-          'document',
-          'total_purchases',
+          'total_orders',
+          'average_ticket',
           'last_purchase_date',
-          'is_blocked',
           'actions'
         ]}
         format={format}

@@ -13,6 +13,8 @@ export interface User {
   is_blocked: boolean
   last_purchase_date?: Date
   total_purchases?: number
+  total_orders?: number
+  average_ticket?: number
 }
 
 export type Account = User
