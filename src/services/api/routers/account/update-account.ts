@@ -31,7 +31,7 @@ export class UpdateAccount extends Api<
   protected request: RequestType = async ({ id, ...parsed }) => {
     const { data } = await this.api.patch<UpdateAccountResponse>(
       `/accounts/${id}`,
-      parsed
+      { ...parsed, company_id: parsed.company_id || null }
     )
 
     return right(data)
