@@ -58,32 +58,51 @@ export const INTEGRATION_REGISTRY: Record<
       }
     ]
   },
-  bling: {
-    type: 'bling',
-    name: 'Bling ERP',
-    description: 'Integração com sistema de gestão Bling',
-    icon: '📊',
+  'bling-orders': {
+    type: 'bling-orders',
+    name: 'Bling ERP - Pedidos',
+    description:
+      'Integração com sistema de gestão Bling para gerenciar pedidos',
+    icon: '📦',
+    requiresOAuth: true,
     configFields: [
       {
-        key: 'api_key',
-        label: 'Chave da API',
-        type: 'password',
-        required: true,
-        placeholder: 'Digite a chave da API do Bling'
-      },
-      {
-        key: 'client_id',
+        key: 'clientId',
         label: 'Client ID',
         type: 'text',
         required: true,
-        placeholder: 'Digite o Client ID'
+        placeholder: 'Digite o Client ID do Bling'
       },
       {
-        key: 'client_secret',
+        key: 'clientSecret',
         label: 'Client Secret',
         type: 'password',
         required: true,
-        placeholder: 'Digite o Client Secret'
+        placeholder: 'Digite o Client Secret do Bling'
+      }
+    ]
+  },
+  'bling-inventory': {
+    type: 'bling-inventory',
+    name: 'Bling ERP - Estoque',
+    description:
+      'Integração com sistema de gestão Bling para controle de estoque',
+    icon: '📊',
+    requiresOAuth: true,
+    configFields: [
+      {
+        key: 'clientId',
+        label: 'Client ID',
+        type: 'text',
+        required: true,
+        placeholder: 'Digite o Client ID do Bling'
+      },
+      {
+        key: 'clientSecret',
+        label: 'Client Secret',
+        type: 'password',
+        required: true,
+        placeholder: 'Digite o Client Secret do Bling'
       }
     ]
   },

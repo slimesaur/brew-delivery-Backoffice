@@ -58,13 +58,13 @@ export function Drawer({
   return (
     <DrawerLib
       size="5xl"
-      hideCloseButton
       backdrop="blur"
       classNames={{
         base: 'data-[placement=right]:sm:m-2 data-[placement=left]:sm:m-2  rounded-medium'
       }}
       isOpen={isOpen}
       onOpenChange={onOpenChange}
+      isDismissable={false}
     >
       <DrawerContent>
         <DrawerHeader className="absolute inset-x-0 top-0 z-50 flex flex-row justify-between gap-2 border-b border-default-200/50 bg-content1/50 p-2 backdrop-blur-lg backdrop-saturate-150">

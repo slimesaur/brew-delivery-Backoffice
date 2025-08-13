@@ -8,7 +8,8 @@ export interface ProviderConfiguration {
 export type IntegrationType =
   | 'ifood'
   | 'foody-delivery'
-  | 'bling'
+  | 'bling-orders'
+  | 'bling-inventory'
   | 'ubereats'
   | 'rappi'
 
@@ -35,10 +36,17 @@ export interface FoodyConfig extends BaseIntegrationConfig {
   }
 }
 
-export interface BlingConfig extends BaseIntegrationConfig {
-  type: 'bling'
+export interface BlingOrdersConfig extends BaseIntegrationConfig {
+  type: 'bling-orders'
   configuration: {
-    api_key: string
+    client_id: string
+    client_secret: string
+  }
+}
+
+export interface BlingInventoryConfig extends BaseIntegrationConfig {
+  type: 'bling-inventory'
+  configuration: {
     client_id: string
     client_secret: string
   }
@@ -63,7 +71,8 @@ export interface RappiConfig extends BaseIntegrationConfig {
 export type IntegrationConfig =
   | IFoodConfig
   | FoodyConfig
-  | BlingConfig
+  | BlingOrdersConfig
+  | BlingInventoryConfig
   | UberEatsConfig
   | RappiConfig
 
@@ -80,5 +89,6 @@ export interface IntegrationRegistry {
   name: string
   description: string
   icon?: string
+  requiresOAuth?: boolean
   configFields: IntegrationRegistryField[]
 }

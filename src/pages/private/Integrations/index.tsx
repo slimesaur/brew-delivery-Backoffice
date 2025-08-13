@@ -112,7 +112,9 @@ export function Integrations() {
               <CardHeader className="flex gap-3">
                 <div className="text-2xl">{integration.icon}</div>
                 <div className="flex flex-1 flex-col">
-                  <p className="text-md font-semibold">{integration.name}</p>
+                  <p className="text-medium font-semibold">
+                    {integration.name}
+                  </p>
                   <p className="text-small text-default-500">
                     {integration.description}
                   </p>
