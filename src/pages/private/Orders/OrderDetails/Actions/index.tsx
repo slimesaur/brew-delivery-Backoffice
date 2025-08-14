@@ -6,6 +6,8 @@ import { MarkOrderReadyButton } from './MarkOrderReadyButton'
 import { RejectButton } from './RejectButton'
 import { RequestOrderCancellationButton } from './RequestOrderCancellationButton'
 import { StartOrderPreparationButton } from './StartOrderPreparationButton'
+import { IssueInvoiceButton } from './IssueInvoiceButton'
+import { ReleaseStockButton } from './ReleaseStockButton'
 
 // Events
 
@@ -18,14 +20,20 @@ interface Props {
 
 export function Actions({ order, onUpdate }: Props) {
   return (
-    <>
-      <AcceptButton order={order} onUpdate={onUpdate} />
-      <RejectButton order={order} onUpdate={onUpdate} />
-      <StartOrderPreparationButton order={order} onUpdate={onUpdate} />
-      <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
-      <DispatchOrderButton order={order} onUpdate={onUpdate} />
-      <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
-      <Dispute order={order} onUpdate={onUpdate} />
-    </>
+    <div className="flex flex-1 justify-between">
+      <div>
+        <IssueInvoiceButton order={order} onUpdate={onUpdate} />
+        <ReleaseStockButton order={order} onUpdate={onUpdate} />
+      </div>
+      <div>
+        <AcceptButton order={order} onUpdate={onUpdate} />
+        <RejectButton order={order} onUpdate={onUpdate} />
+        <StartOrderPreparationButton order={order} onUpdate={onUpdate} />
+        <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
+        <DispatchOrderButton order={order} onUpdate={onUpdate} />
+        <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
+        <Dispute order={order} onUpdate={onUpdate} />
+      </div>
+    </div>
   )
 }

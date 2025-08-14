@@ -1,4 +1,10 @@
-import { ChevronUpIcon, ChevronDownIcon } from '@heroicons/react/16/solid'
+import {
+  ChevronUpIcon,
+  ChevronDownIcon,
+  ExclamationTriangleIcon,
+  InformationCircleIcon
+} from '@heroicons/react/16/solid'
+import { Popover, PopoverTrigger, PopoverContent } from '@heroui/react'
 
 import { Button, Loading } from 'components'
 import { Order } from 'dtos'
@@ -76,6 +82,70 @@ export function OrderDetails({
               </h2>
             </>
           )}
+
+          {order.invoice_status === 'ERROR' &&
+            order.metadata?.invoice_error && (
+              <Popover placement="bottom">
+                <PopoverTrigger>
+                  <button className="ml-4">
+                    <ExclamationTriangleIcon className="size-5 text-red-500 hover:text-red-600" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent>
+                  <div className="px-1 py-2">
+                    <div className="text-small font-bold text-red-500">
+                      NF com Erro
+                    </div>
+                    <div className="text-tiny">
+                      {order.metadata.invoice_error}
+                    </div>
+                  </div>
+                </PopoverContent>
+              </Popover>
+            )}
+
+          {order.invoice_status === 'PROCESSING' && (
+            <Popover placement="bottom">
+              <PopoverTrigger>
+                <button className="ml-4">
+                  <InformationCircleIcon className="size-5 text-yellow-500 hover:text-yellow-600" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent>
+                <div className="px-1 py-2">
+                  <div className="text-small font-bold text-yellow-500">
+                    NF em Processamento
+                  </div>
+                  <div className="text-tiny">
+                    Pedido criado, mas ainda falta lançar a conta
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+          )}
+
+          {order.lines.some(
+            (line) =>
+              !line.metadata?.blingDepositId && line.metadata?.blingError
+          ) && (
+            <Popover placement="bottom">
+              <PopoverTrigger>
+                <button className="ml-4">
+                  <ExclamationTriangleIcon className="size-5 text-orange-500 hover:text-orange-600" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent>
+                <div className="px-1 py-2">
+                  <div className="text-small font-bold text-orange-500">
+                    Estoque com Erro
+                  </div>
+                  <div className="text-tiny">
+                    Alguns produtos não foram lançados no estoque
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+          )}
         </div>
         <div className="flex flex-row items-center gap-1">
           <Button
@@ -100,18 +170,14 @@ export function OrderDetails({
       </div>
       <div className="p-4">
         <div className="flex justify-between">
-          <div className="">
-            <OrderPDF order={order}>
-              {(onPrint) => (
-                <Button variant="bordered" color="default" onPress={onPrint}>
-                  Imprimir
-                </Button>
-              )}
-            </OrderPDF>
-          </div>
-          <div>
-            <Actions order={order} onUpdate={onClose} />
-          </div>
+          <OrderPDF order={order}>
+            {(onPrint) => (
+              <Button variant="bordered" color="default" onPress={onPrint}>
+                Imprimir
+              </Button>
+            )}
+          </OrderPDF>
+          <Actions order={order} onUpdate={onClose} />
         </div>
         <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>

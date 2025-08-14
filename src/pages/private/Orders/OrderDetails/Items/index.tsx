@@ -6,11 +6,18 @@ import {
   TableColumn,
   TableHeader,
   TableRow,
-  Tooltip
+  Tooltip,
+  Popover,
+  PopoverTrigger,
+  PopoverContent
 } from '@heroui/react'
 import { toast } from 'react-toastify'
 
-import { PencilSquareIcon, TrashIcon } from '@heroicons/react/24/solid'
+import {
+  PencilSquareIcon,
+  TrashIcon,
+  ExclamationTriangleIcon
+} from '@heroicons/react/24/solid'
 
 import { ModalDelete } from 'components/Modal'
 
@@ -102,6 +109,33 @@ export function Items({ order, onUpdate }: Props) {
   const format = useCallback(
     (line: OrderLine, columnKey: Key): JSX.Element | string | number => {
       const parsed = columnKey as keyof OrderLine
+
+      if (columnKey === 'status') {
+        // Verificar se tem erro de estoque
+        if (!line.metadata?.blingDepositId && line.metadata?.blingError) {
+          return (
+            <Popover placement="left">
+              <PopoverTrigger>
+                <button>
+                  <ExclamationTriangleIcon className="size-4 cursor-pointer text-orange-500 hover:text-orange-600" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent>
+                <div className="px-1 py-2">
+                  <div className="text-small font-bold text-orange-500">
+                    Erro no Estoque
+                  </div>
+                  <div className="text-tiny">
+                    Não foi possível enviar o estoque do produto
+                  </div>
+                </div>
+              </PopoverContent>
+            </Popover>
+          )
+        }
+
+        return ''
+      }
 
       if (columnKey === 'action') {
         if (order.provider === 'IFOOD' && order.metadata?.allowEdit) {
@@ -199,7 +233,8 @@ export function Items({ order, onUpdate }: Props) {
     const current = [
       { key: 'quantity', label: 'quantidade' },
       { key: 'name', label: 'nome' },
-      { key: 'sku', label: 'sku' }
+      { key: 'sku', label: 'sku' },
+      { key: 'status', label: '#' }
     ]
 
     if (
