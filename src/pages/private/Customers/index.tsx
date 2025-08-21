@@ -11,6 +11,7 @@ import { useServiceList } from 'hooks'
 import { GetAccounts, ToggleAccount } from 'services/api'
 
 import { AccountForm } from './AccountForm'
+import { Amount } from 'utils'
 
 const columns: Column<keyof Account>[] = [
   { name: 'UID', uid: 'id' },
@@ -19,8 +20,8 @@ const columns: Column<keyof Account>[] = [
   { name: 'telefone', uid: 'phone' },
   { name: 'documento', uid: 'document' },
   { name: 'última compra', uid: 'last_purchase_date' },
-  { name: 'total de compras', uid: 'total_purchases' },
   { name: 'total de pedidos', uid: 'total_orders' },
+  { name: 'total de compras', uid: 'total_purchases' },
   { name: 'ticket medio', uid: 'average_ticket' },
   { name: 'bloqueado', uid: 'is_blocked' },
   { name: 'criado em', uid: 'created_at' },
@@ -168,7 +169,9 @@ export function Customers() {
         >
           {value ? 'Sim' : 'Não'}
         </Chip>
-      )
+      ),
+      average_ticket: (value) => new Amount({ amount: value || 0 }).formatted,
+      total_purchases: (value) => new Amount({ amount: value || 0 }).formatted
     }
   }, [])
 
@@ -229,6 +232,7 @@ export function Customers() {
           'name',
           'phone',
           'total_orders',
+          'total_purchases',
           'average_ticket',
           'last_purchase_date',
           'actions'

@@ -82,6 +82,30 @@ export const INTEGRATION_REGISTRY: Record<
       }
     ]
   },
+  'bling-invoice': {
+    type: 'bling-invoice',
+    name: 'Bling ERP - NF',
+    description:
+      'Integração com sistema de gestão Bling para gerenciar emissão fiscal',
+    icon: '📦',
+    requiresOAuth: true,
+    configFields: [
+      {
+        key: 'clientId',
+        label: 'Client ID',
+        type: 'text',
+        required: true,
+        placeholder: 'Digite o Client ID do Bling'
+      },
+      {
+        key: 'clientSecret',
+        label: 'Client Secret',
+        type: 'password',
+        required: true,
+        placeholder: 'Digite o Client Secret do Bling'
+      }
+    ]
+  },
   'bling-inventory': {
     type: 'bling-inventory',
     name: 'Bling ERP - Estoque',

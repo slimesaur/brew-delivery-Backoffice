@@ -10,6 +10,7 @@ export type IntegrationType =
   | 'foody-delivery'
   | 'bling-orders'
   | 'bling-inventory'
+  | 'bling-invoice'
   | 'ubereats'
   | 'rappi'
 

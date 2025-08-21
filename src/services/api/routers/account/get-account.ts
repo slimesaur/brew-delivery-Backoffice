@@ -23,6 +23,8 @@ export const getAccountsSchema = paginationParamsSchema.extend({
       name: z.string().optional(),
       email: z.string().optional(),
       phone: z.string().optional(),
+      total_orders: z.string().optional(),
+      average_ticket: z.string().optional(),
       total_purchases: z.string().optional(),
       last_purchase_date: z.string().optional()
     })
