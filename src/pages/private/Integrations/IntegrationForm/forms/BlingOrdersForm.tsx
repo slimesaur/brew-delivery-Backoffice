@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Pagination, Spinner } from '@heroui/react'
+import { Button, Spinner } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Select } from 'components'
@@ -33,128 +33,108 @@ export function BlingOrdersForm({
 
   const [selectedSeller, setSelectedSeller] = useState<
     string | number | undefined
-  >(config?.configuration?.sellerId)
+  >()
 
   const [selectedPayment, setSelectedPayment] = useState<
     string | number | undefined
-  >(config?.configuration?.paymentId)
+  >()
   const [isLoadingSellers, setIsLoadingSellers] = useState(false)
   const [isLoadingPayments, setIsLoadingPayments] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [currentPage, setCurrentPage] = useState(1)
-  const [totalPages, setTotalPages] = useState(1)
-  const [currentPaymentPage, setCurrentPaymentPage] = useState(1)
-  const [totalPaymentPages, setTotalPaymentPages] = useState(1)
 
-  const itemsPerPage = 10
+  const itemsPerPage = 80
 
-  // Initialize selected seller and payment from config
+  // Log config for debugging
   useEffect(() => {
-    if (config?.configuration?.sellerId) {
-      setSelectedSeller(config.configuration.sellerId)
-    }
-
-    if (config?.configuration?.paymentId) {
-      setSelectedPayment(config.configuration.paymentId)
-    }
+    console.log(config)
   }, [config])
 
-  const loadSellers = useCallback(
-    async (page: number = 1) => {
-      setIsLoadingSellers(true)
+  const loadSellers = useCallback(async () => {
+    setIsLoadingSellers(true)
 
-      const id = toast.loading('Carregando vendedores...')
+    const id = toast.loading('Carregando vendedores...')
 
-      try {
-        const service = new TriggerIntegrationAction({
-          company_id: companyId,
-          provider: 'bling-orders',
-          action: 'list-sellers',
-          data: {
-            page,
-            limit: itemsPerPage
-          }
-        })
-
-        const result = await service.execute()
-        toast.dismiss(id)
-
-        if (result.isRight()) {
-          const sellersData = result.value.data || []
-          const total = sellersData || 0
-
-          setSellers(sellersData)
-          setTotalPages(Math.ceil(total / itemsPerPage))
-
-          if (sellersData.length === 0) {
-            toast.warning('Nenhum vendedor encontrado')
-          }
-        } else if (result.isLeft()) {
-          const [message] = result.value.toFormattedToast()
-          toast.error(message)
+    try {
+      const service = new TriggerIntegrationAction({
+        company_id: companyId,
+        provider: 'bling-orders',
+        action: 'list-sellers',
+        data: {
+          page: 1,
+          limit: itemsPerPage
         }
-      } catch (error) {
-        toast.dismiss(id)
-        toast.error('Erro ao carregar vendedores')
-      } finally {
-        setIsLoadingSellers(false)
-      }
-    },
-    [companyId]
-  )
+      })
 
-  const loadPayments = useCallback(
-    async (page: number = 1) => {
-      setIsLoadingPayments(true)
-      const id = toast.loading('Carregando formas de pagamento...')
+      const result = await service.execute()
+      toast.dismiss(id)
 
-      try {
-        const service = new TriggerIntegrationAction({
-          company_id: companyId,
-          provider: 'bling-orders',
-          action: 'list-payments',
-          data: {
-            page,
-            limit: itemsPerPage
-          }
-        })
+      if (result.isRight()) {
+        const sellersData = result.value.data || []
 
-        const result = await service.execute()
-        toast.dismiss(id)
+        setSellers(sellersData)
 
-        if (result.isRight()) {
-          const paymentsData = result.value.data || []
-          const total = paymentsData || 0
-
-          setPayments(paymentsData)
-          setTotalPaymentPages(Math.ceil(total / itemsPerPage))
-
-          if (paymentsData.length === 0) {
-            toast.warning('Nenhuma forma de pagamento encontrada')
-          }
-        } else if (result.isLeft()) {
-          const [message] = result.value.toFormattedToast()
-          toast.error(message)
+        if (sellersData.length === 0) {
+          toast.warning('Nenhum vendedor encontrado')
         }
-      } catch (error) {
-        toast.dismiss(id)
-        toast.error('Erro ao carregar formas de pagamento')
-      } finally {
-        setIsLoadingPayments(false)
+      } else if (result.isLeft()) {
+        const [message] = result.value.toFormattedToast()
+        toast.error(message)
       }
-    },
-    [companyId]
-  )
+    } catch (error) {
+      toast.dismiss(id)
+      toast.error('Erro ao carregar vendedores')
+    } finally {
+      setIsLoadingSellers(false)
+    }
+  }, [companyId])
 
-  // Load sellers on mount and page change
-  useEffect(() => {
-    loadSellers(currentPage)
-  }, [currentPage, loadSellers])
+  const loadPayments = useCallback(async () => {
+    setIsLoadingPayments(true)
+    const id = toast.loading('Carregando formas de pagamento...')
 
-  // Load payments on mount and page change
+    try {
+      const service = new TriggerIntegrationAction({
+        company_id: companyId,
+        provider: 'bling-orders',
+        action: 'list-payments',
+        data: {
+          page: 1,
+          limit: itemsPerPage
+        }
+      })
+
+      const result = await service.execute()
+      toast.dismiss(id)
+
+      if (result.isRight()) {
+        const paymentsData = result.value.data || []
+
+        setPayments(paymentsData)
+
+        if (paymentsData.length === 0) {
+          toast.warning('Nenhuma forma de pagamento encontrada')
+        }
+      } else if (result.isLeft()) {
+        const [message] = result.value.toFormattedToast()
+        toast.error(message)
+      }
+    } catch (error) {
+      toast.dismiss(id)
+      toast.error('Erro ao carregar formas de pagamento')
+    } finally {
+      setIsLoadingPayments(false)
+    }
+  }, [companyId])
+
+  // Load sellers on mount
   useEffect(() => {
-    loadPayments(currentPaymentPage)
-  }, [currentPaymentPage, loadPayments])
+    loadSellers()
+  }, [loadSellers])
+
+  // Load payments on mount
+  useEffect(() => {
+    loadPayments()
+  }, [loadPayments])
 
   const handleSaveConfiguration = useCallback(async () => {
     if (!selectedSeller) {
@@ -267,23 +247,19 @@ export function BlingOrdersForm({
                 <Select
                   label="Selecione o vendedor"
                   placeholder="Escolha um vendedor"
-                  selectedKey={selectedSeller}
-                  options={sellerOptions}
-                  onSelectionChange={(key) =>
-                    setSelectedSeller(key || undefined)
+                  defaultSelectedKey={
+                    config?.configuration?.sellerId
+                      ? String(config.configuration.sellerId)
+                      : undefined
                   }
+                  selectedKey={
+                    selectedSeller ? String(selectedSeller) : undefined
+                  }
+                  options={sellerOptions}
+                  onSelectionChange={(key) => {
+                    setSelectedSeller(key || undefined)
+                  }}
                 />
-
-                {totalPages > 1 && (
-                  <div className="mt-4 flex justify-center">
-                    <Pagination
-                      total={totalPages}
-                      page={currentPage}
-                      onChange={setCurrentPage}
-                      size="sm"
-                    />
-                  </div>
-                )}
               </>
             )}
           </div>
@@ -301,23 +277,19 @@ export function BlingOrdersForm({
                 <Select
                   label="Selecione a forma de pagamento"
                   placeholder="Escolha uma forma de pagamento"
-                  selectedKey={selectedPayment}
-                  options={paymentOptions}
-                  onSelectionChange={(key) =>
-                    setSelectedPayment(key || undefined)
+                  defaultSelectedKey={
+                    config?.configuration?.paymentId
+                      ? String(config.configuration.paymentId)
+                      : undefined
                   }
+                  selectedKey={
+                    selectedPayment ? String(selectedPayment) : undefined
+                  }
+                  options={paymentOptions}
+                  onSelectionChange={(key) => {
+                    setSelectedPayment(key || undefined)
+                  }}
                 />
-
-                {totalPaymentPages > 1 && (
-                  <div className="mt-4 flex justify-center">
-                    <Pagination
-                      total={totalPaymentPages}
-                      page={currentPaymentPage}
-                      onChange={setCurrentPaymentPage}
-                      size="sm"
-                    />
-                  </div>
-                )}
               </>
             )}
           </div>
@@ -334,7 +306,7 @@ export function BlingOrdersForm({
 
             <Button
               variant="flat"
-              onPress={() => loadSellers(currentPage)}
+              onPress={() => loadSellers()}
               isLoading={isLoadingSellers}
             >
               Recarregar Vendedores
@@ -342,7 +314,7 @@ export function BlingOrdersForm({
 
             <Button
               variant="flat"
-              onPress={() => loadPayments(currentPaymentPage)}
+              onPress={() => loadPayments()}
               isLoading={isLoadingPayments}
             >
               Recarregar Formas de Pagamento

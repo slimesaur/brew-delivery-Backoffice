@@ -2,6 +2,7 @@ import { ComponentType } from 'react'
 import { ProviderConfiguration } from 'dtos/models/integrations'
 
 import { BlingOrdersForm } from './BlingOrdersForm'
+import { BlingInvoiceForm } from './BlingInvoiceForm'
 import { BlingInventoryForm } from './BlingInventoryForm'
 import { DefaultIntegrationForm } from './DefaultIntegrationForm'
 
@@ -19,6 +20,7 @@ const INTEGRATION_FORMS_MAP: Record<
   ComponentType<IntegrationFormProps>
 > = {
   'bling-orders': BlingOrdersForm as ComponentType<IntegrationFormProps>,
+  'bling-invoice': BlingInvoiceForm as ComponentType<IntegrationFormProps>,
   'bling-inventory': BlingInventoryForm as ComponentType<IntegrationFormProps>,
   default: DefaultIntegrationForm
 }

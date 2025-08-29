@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button, Pagination, Spinner } from '@heroui/react'
+import { Button, Spinner } from '@heroui/react'
 import { toast } from 'react-toastify'
 
 import { Select } from 'components'
@@ -27,68 +27,59 @@ export function BlingInventoryForm({
 
   const [selectedDeposit, setSelectedDeposit] = useState<
     string | number | undefined
-  >(config?.configuration?.depositId)
+  >()
   const [isLoadingDeposits, setIsLoadingDeposits] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [currentDepositPage, setCurrentDepositPage] = useState(1)
-  const [totalDepositPages, setTotalDepositPages] = useState(1)
 
-  const itemsPerPage = 10
+  const itemsPerPage = 80
 
-  // Initialize selected deposit from config
+  // Log config for debugging
   useEffect(() => {
-    if (config?.configuration?.depositId) {
-      setSelectedDeposit(config.configuration.depositId)
-    }
+    console.log(config)
   }, [config])
 
-  const loadDeposits = useCallback(
-    async (page: number = 1) => {
-      setIsLoadingDeposits(true)
-      const id = toast.loading('Carregando formas depositos...')
+  const loadDeposits = useCallback(async () => {
+    setIsLoadingDeposits(true)
+    const id = toast.loading('Carregando formas depositos...')
 
-      try {
-        const service = new TriggerIntegrationAction({
-          company_id: companyId,
-          provider: 'bling-inventory',
-          action: 'list-deposits',
-          data: {
-            page,
-            limit: itemsPerPage
-          }
-        })
-
-        const result = await service.execute()
-        toast.dismiss(id)
-
-        if (result.isRight()) {
-          const depositsData = result.value.data || []
-          const total = depositsData || 0
-
-          setDeposits(depositsData)
-          setTotalDepositPages(Math.ceil(total / itemsPerPage))
-
-          if (depositsData.length === 0) {
-            toast.warning('Nenhum deposito encontrada')
-          }
-        } else if (result.isLeft()) {
-          const [message] = result.value.toFormattedToast()
-          toast.error(message)
+    try {
+      const service = new TriggerIntegrationAction({
+        company_id: companyId,
+        provider: 'bling-inventory',
+        action: 'list-deposits',
+        data: {
+          page: 1,
+          limit: itemsPerPage
         }
-      } catch (error) {
-        toast.dismiss(id)
-        toast.error('Erro ao carregar depositos')
-      } finally {
-        setIsLoadingDeposits(false)
-      }
-    },
-    [companyId]
-  )
+      })
 
-  // Load deposits on mount and page change
+      const result = await service.execute()
+      toast.dismiss(id)
+
+      if (result.isRight()) {
+        const depositsData = result.value.data || []
+
+        setDeposits(depositsData)
+
+        if (depositsData.length === 0) {
+          toast.warning('Nenhum deposito encontrada')
+        }
+      } else if (result.isLeft()) {
+        const [message] = result.value.toFormattedToast()
+        toast.error(message)
+      }
+    } catch (error) {
+      toast.dismiss(id)
+      toast.error('Erro ao carregar depositos')
+    } finally {
+      setIsLoadingDeposits(false)
+    }
+  }, [companyId])
+
+  // Load deposits on mount
   useEffect(() => {
-    loadDeposits(currentDepositPage)
-  }, [currentDepositPage, loadDeposits])
+    loadDeposits()
+  }, [loadDeposits])
 
   const handleSaveConfiguration = useCallback(async () => {
     if (!selectedDeposit) {
@@ -183,23 +174,19 @@ export function BlingInventoryForm({
                 <Select
                   label="Selecione o deposito"
                   placeholder="Escolha um deposito"
-                  selectedKey={selectedDeposit}
-                  options={depositOptions}
-                  onSelectionChange={(key) =>
-                    setSelectedDeposit(key || undefined)
+                  defaultSelectedKey={
+                    config?.configuration?.depositId
+                      ? String(config.configuration.depositId)
+                      : undefined
                   }
+                  selectedKey={
+                    selectedDeposit ? String(selectedDeposit) : undefined
+                  }
+                  options={depositOptions}
+                  onSelectionChange={(key) => {
+                    setSelectedDeposit(key || undefined)
+                  }}
                 />
-
-                {totalDepositPages > 1 && (
-                  <div className="mt-4 flex justify-center">
-                    <Pagination
-                      total={totalDepositPages}
-                      page={currentDepositPage}
-                      onChange={setCurrentDepositPage}
-                      size="sm"
-                    />
-                  </div>
-                )}
               </>
             )}
           </div>
@@ -216,7 +203,7 @@ export function BlingInventoryForm({
 
             <Button
               variant="flat"
-              onPress={() => loadDeposits(currentDepositPage)}
+              onPress={() => loadDeposits()}
               isLoading={isLoadingDeposits}
             >
               Recarregar Depositos
