@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useState,
-  createContext,
-  useContext,
-  ReactNode
-} from 'react'
+import { createContext, useContext, ReactNode, useRef } from 'react'
 
 import { useTheme as useThemeHero, ThemeProps, Theme } from '@heroui/use-theme'
 
@@ -18,22 +12,22 @@ const ThemeContext = createContext<ThemeContextType>(null!)
 
 function ThemeProvider({ children }: { children: ReactNode }) {
   const { setTheme: setThemeHero, theme } = useThemeHero()
-  const [state, setState] = useState<Theme>(theme)
+  const currentTheme = useRef(theme)
 
   const toggle: ThemeContextType['toggle'] = () => {
-    setState((prev) =>
-      prev === ThemeProps.DARK ? ThemeProps.LIGHT : ThemeProps.DARK
-    )
+    const newTheme =
+      currentTheme.current === ThemeProps.DARK
+        ? ThemeProps.LIGHT
+        : ThemeProps.DARK
+
+    currentTheme.current = newTheme
+    setThemeHero(newTheme)
   }
 
   const setTheme: ThemeContextType['setTheme'] = (value) => {
-    setState(value)
+    currentTheme.current = value
+    setThemeHero(value)
   }
-
-  useEffect(() => {
-    setThemeHero(state)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state])
 
   const value: ThemeContextType = {
     setTheme,
