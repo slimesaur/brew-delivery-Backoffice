@@ -27,7 +27,7 @@ import {
   ToggleProductProduct
 } from 'services/api'
 
-import { generateImageUrl } from 'utils'
+import { Amount, generateImageUrl } from 'utils'
 
 import { ProductProductForm } from './ProductProductForm'
 import { Categories } from './Category'
@@ -36,10 +36,10 @@ import { useAuth } from 'context/auth'
 const columns: Column<keyof ProductProduct>[] = [
   { name: 'sequencia', uid: 'sequence' },
   { name: 'UID', uid: 'id' },
+  { name: 'imagem', uid: 'attachment_url' },
   { name: 'nome', uid: 'name' },
   { name: 'descrição', uid: 'description' },
   { name: 'sku', uid: 'sku' },
-  { name: 'imagem', uid: 'attachment_url' },
   { name: 'preço sugerido', uid: 'standard_price' },
   { name: 'preço de venda', uid: 'price' },
   { name: 'status', uid: 'active' },
@@ -212,7 +212,10 @@ export function Products() {
           {value ? 'Ativo' : 'Inativado'}
         </Chip>
       ),
-      price: (_, model) => (model.price ? model.price : model.standard_price),
+      price: (_, model) =>
+        new Amount({ amount: model.price ? model.price : model.standard_price })
+          .formatted,
+      standard_price: (value) => new Amount({ amount: value }).formatted,
       attachment_url: (value) =>
         value ? (
           <Avatar

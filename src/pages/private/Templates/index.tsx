@@ -12,16 +12,16 @@ import { GetProductTemplates, ToggleProductTemplate } from 'services/api'
 
 import { ProductTemplateForm } from './ProductTemplateForm'
 import { Categories } from './Category'
-import { generateImageUrl } from 'utils'
+import { Amount, generateImageUrl } from 'utils'
 
 const columns: Column<keyof ProductTemplate>[] = [
   { name: 'sequencia', uid: 'sequence' },
   { name: 'UID', uid: 'id' },
+  { name: 'imagem', uid: 'attachment_url' },
   { name: 'nome', uid: 'name' },
   { name: 'descrição', uid: 'description' },
   { name: 'sku', uid: 'sku' },
-  { name: 'imagem', uid: 'attachment_url' },
-  { name: 'standardPrice', uid: 'standard_price' },
+  { name: 'preço', uid: 'standard_price' },
   { name: 'status', uid: 'deleted_at' },
   { name: 'criado em', uid: 'created_at' },
   { name: 'atualizado em', uid: 'updated_at' },
@@ -177,6 +177,8 @@ export function Templates() {
           {value ? 'Inativo' : 'Ativado'}
         </Chip>
       ),
+      standard_price: (value) => new Amount({ amount: value }).formatted,
+
       attachment_url: (value) =>
         value ? (
           <Avatar
