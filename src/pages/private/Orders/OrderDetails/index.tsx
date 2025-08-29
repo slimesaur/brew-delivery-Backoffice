@@ -210,7 +210,7 @@ export function OrderDetails({
           <p>
             <strong>Endereço:</strong> {order.delivery_address},{' '}
             {order.delivery_number}, {order.delivery_neighborhood},{' '}
-            {order.delivery_city}
+            {order.delivery_postal_code} - {order.delivery_city}
             {order.delivery_complement && (
               <>
                 <br />
