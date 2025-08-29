@@ -4,12 +4,12 @@ import {
   ExclamationTriangleIcon,
   InformationCircleIcon
 } from '@heroicons/react/16/solid'
-import { Popover, PopoverTrigger, PopoverContent } from '@heroui/react'
+import { Popover, PopoverTrigger, PopoverContent, Chip } from '@heroui/react'
 
 import { Button, Loading } from 'components'
 import { Order } from 'dtos'
 
-import { DateFormats, formatDate } from 'utils'
+import { DateFormats, formatDate, formatText } from 'utils'
 
 import { OrderStatusColor } from '../color'
 
@@ -41,6 +41,7 @@ export function OrderDetails({
   loading
 }: Props) {
   const color = OrderStatusColor[order?.status || 'DRAFT']
+  const localizer = String(order?.localizer || order?.metadata?.localizer || '')
 
   if (loading) {
     return (
@@ -70,6 +71,16 @@ export function OrderDetails({
           <p className="mr-5">
             {formatDate(order.created_at, DateFormats.FULL_DATE_TIME)}
           </p>
+          {localizer && (
+            <Chip
+              color={color.chip}
+              variant="dot"
+              size="md"
+              className={color.chipBorder}
+            >
+              {formatText(localizer, '#### ####')}
+            </Chip>
+          )}
           {order.metadata?.isScheduled && (
             <>
               <h2 className="mr-5 text-lg font-bold">AGENDADO</h2>
@@ -189,11 +200,6 @@ export function OrderDetails({
           <p>
             <strong>Telefone:</strong> {order.contact_phone}
           </p>
-          {order.metadata?.localizer && (
-            <p>
-              <strong>Localizador:</strong> {order.metadata?.localizer}
-            </p>
-          )}
           {order.observation && (
             <p>
               <strong>Observações:</strong> {order.observation}

@@ -67,6 +67,7 @@ export interface Order {
   invoice_id?: string
   invoice_issued_at?: string
   invoice_cancelled_at?: string
+  localizer?: string
 
   client_name: string
   contact_phone: string

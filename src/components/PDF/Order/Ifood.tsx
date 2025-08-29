@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { Order } from 'dtos'
-import { formatDate } from 'utils'
+import { formatDate, formatText } from 'utils'
 
 import logo from 'assets/logo.png'
 
@@ -40,6 +40,13 @@ const IfoodPDF = forwardRef<HTMLDivElement, NFeProps>(({ order }, ref) => {
         <p className="font-bold">
           Pedido: {order.display_id?.replace('IF', '')}
         </p>
+        <p>
+          Localizador:{' '}
+          {formatText(
+            order.localizer || order?.metadata?.localizer || '',
+            '#### ####'
+          )}
+        </p>
         <p>data: {formatDate(order.updated_at)}</p>
         <hr className="my-3 border-1 border-t border-black" />
 
@@ -49,11 +56,14 @@ const IfoodPDF = forwardRef<HTMLDivElement, NFeProps>(({ order }, ref) => {
           {order.delivery_neighborhood} - {order.delivery_postal_code}
         </p>
         {order.delivery_complement && (
-          <p className="font-bold">Complemento: {order.delivery_complement}</p>
+          <p>Complemento: {order.delivery_complement}</p>
         )}
-        <p>nome: {order.client_name}</p>
-        <p>telefone: {order.contact_phone}</p>
-        <p>documento: {order.recipient_document}</p>
+        <hr className="my-3 border-1 border-t border-black" />
+
+        <p className="font-bold">nome: {order.client_name || ''}</p>
+        <p>telefone: {order.contact_phone || ''}</p>
+        <p>documento: {order.recipient_document || ''}</p>
+        <p>observações: {order.observation || ''}</p>
         <hr className="my-3 border-1 border-t border-black" />
 
         {/* Valores */}
