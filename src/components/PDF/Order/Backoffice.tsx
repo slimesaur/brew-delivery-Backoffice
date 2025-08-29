@@ -17,7 +17,11 @@ const BackofficePDF = forwardRef<HTMLDivElement, NFeProps>(({ order }, ref) => {
     }
 
     return (
-      <img src={logo} alt="Logo" className="mb-4 max-h-14 object-contain" />
+      <img
+        src={logo}
+        alt="Logo"
+        className="mb-4 max-h-14 object-contain brightness-0"
+      />
     )
   }
 
@@ -38,9 +42,16 @@ const BackofficePDF = forwardRef<HTMLDivElement, NFeProps>(({ order }, ref) => {
         <hr className="my-3 border-1 border-t border-black" />
 
         {/* Cliente Info */}
-        <p className="font-bold">Endereço: {order.delivery_address}</p>
+        <p className="font-bold">
+          Endereço: {order.delivery_address}, {order.delivery_number},{' '}
+          {order.delivery_neighborhood} - {order.delivery_postal_code}
+        </p>
+        {order.delivery_complement && (
+          <p className="font-bold">Complemento: {order.delivery_complement}</p>
+        )}
         <p>nome: {order.client_name}</p>
         <p>telefone: {order.contact_phone}</p>
+        <p>documento: {order.recipient_document}</p>
         <hr className="my-3 border-1 border-t border-black" />
 
         {/* Valores */}

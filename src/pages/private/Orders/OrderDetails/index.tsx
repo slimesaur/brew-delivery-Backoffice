@@ -203,7 +203,8 @@ export function OrderDetails({
         <div className="mt-5 border-l-2 border-l-danger pl-2">
           <p>
             <strong>Endereço:</strong> {order.delivery_address},{' '}
-            {order.delivery_neighborhood}, {order.delivery_city}
+            {order.delivery_number}, {order.delivery_neighborhood},{' '}
+            {order.delivery_city}
             {order.delivery_complement && (
               <>
                 <br />
