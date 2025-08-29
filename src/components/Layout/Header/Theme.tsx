@@ -2,7 +2,6 @@ import { SunIcon, MoonIcon } from '@heroicons/react/24/solid'
 
 import { Tooltip, useSwitch, VisuallyHidden } from '@heroui/react'
 import { useTheme, ThemeProps } from 'context/theme'
-import { useEffect } from 'react'
 
 export function Theme() {
   const { toggle, theme } = useTheme()
@@ -14,13 +13,9 @@ export function Theme() {
     getInputProps,
     getWrapperProps
   } = useSwitch({
-    defaultSelected: theme === ThemeProps.DARK
+    defaultSelected: theme === ThemeProps.DARK,
+    onChange: toggle
   })
-
-  useEffect(() => {
-    toggle()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSelected])
 
   return (
     <Tooltip content={`Tema do site`}>
