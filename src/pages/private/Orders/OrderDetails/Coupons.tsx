@@ -34,53 +34,58 @@ export function Coupons({ order }: Props) {
           texts,
           value
         })
-      } else if (order.metadata?.type === 'GROCERY') {
-        const parsed = coupon as IFoodBagMetadata['benefits'][0]
-
-        const textBase = `Cupom do tipo ${
-          Target[parsed.target] ?? parsed.target
-        }`
-
-        parsed.sponsorships.forEach((sponsorship) => {
-          const value = new Amount({
-            amount: sponsorship.amount.value,
-            isInteger: true
-          })
-
-          if (!value.float) return
-
-          const texts = [textBase, sponsorship.liability]
-
-          lines.push({
-            texts,
-            value
-          })
-        })
       } else {
-        const parsed = coupon as IFoodDetailMetadata['benefits'][0]
+        if (
+          order.metadata?.type === 'GROCERY' &&
+          (coupon as any)?.sponsorships
+        ) {
+          const parsed = coupon as IFoodBagMetadata['benefits'][0]
 
-        const textBase = [
-          `Cupom do tipo ${Target[parsed.target] ?? parsed.target}`
-        ]
+          const textBase = `Cupom do tipo ${
+            Target[parsed.target] ?? parsed.target
+          }`
 
-        if (parsed.campaign?.name) {
-          textBase.push(`${parsed.campaign.name}`)
+          parsed.sponsorships.forEach((sponsorship) => {
+            const value = new Amount({
+              amount: sponsorship.amount.value,
+              isInteger: true
+            })
+
+            if (!value.float) return
+
+            const texts = [textBase, sponsorship.liability]
+
+            lines.push({
+              texts,
+              value
+            })
+          })
+        } else {
+          const parsed = coupon as IFoodDetailMetadata['benefits'][0]
+
+          const textBase = [
+            `Cupom do tipo ${Target[parsed.target] ?? parsed.target}`
+          ]
+
+          if (parsed.campaign?.name) {
+            textBase.push(`${parsed.campaign.name}`)
+          }
+
+          parsed.sponsorshipValues?.forEach((sponsorship) => {
+            const value = new Amount({
+              amount: sponsorship.value
+            })
+
+            if (!value.float) return
+
+            const texts = [...textBase, sponsorship.description]
+
+            lines.push({
+              texts,
+              value
+            })
+          })
         }
-
-        parsed.sponsorshipValues?.forEach((sponsorship) => {
-          const value = new Amount({
-            amount: sponsorship.value
-          })
-
-          if (!value.float) return
-
-          const texts = [...textBase, sponsorship.description]
-
-          lines.push({
-            texts,
-            value
-          })
-        })
       }
 
       if (lines.length === 0) return null
