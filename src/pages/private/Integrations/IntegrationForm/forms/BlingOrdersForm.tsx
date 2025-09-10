@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Button, Spinner } from '@heroui/react'
 import { toast } from 'react-toastify'
 
-import { Select } from 'components'
+import { Select, Input } from 'components'
 import { ProviderConfiguration } from 'dtos/models/integrations'
 import { INTEGRATION_REGISTRY } from 'dtos/models/integrations/registry'
 import { TriggerIntegrationAction, SaveIntegration } from 'services/api'
@@ -38,6 +38,10 @@ export function BlingOrdersForm({
   const [selectedPayment, setSelectedPayment] = useState<
     string | number | undefined
   >()
+
+  const [blingId, setBlingId] = useState<string>(
+    config?.configuration?.blingId || ''
+  )
   const [isLoadingSellers, setIsLoadingSellers] = useState(false)
   const [isLoadingPayments, setIsLoadingPayments] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
@@ -149,6 +153,12 @@ export function BlingOrdersForm({
       return
     }
 
+    if (!blingId.trim()) {
+      toast.error('Informe o ID do Bling')
+
+      return
+    }
+
     setIsSaving(true)
 
     const id = toast.loading('Salvando configuração...')
@@ -167,7 +177,8 @@ export function BlingOrdersForm({
         sellerId: seller.id,
         sellerName: seller.name,
         paymentId: payment.id,
-        paymentName: payment.name
+        paymentName: payment.name,
+        blingId: blingId.trim().toUpperCase()
       }
 
       INTEGRATION_REGISTRY['bling-orders'].configFields.forEach(({ key }) => {
@@ -200,6 +211,7 @@ export function BlingOrdersForm({
   }, [
     selectedSeller,
     selectedPayment,
+    blingId,
     sellers,
     payments,
     config?.configuration,
@@ -234,6 +246,20 @@ export function BlingOrdersForm({
         </div>
 
         <div className="space-y-4">
+          <div>
+            <label className="mb-2 block text-small font-medium">
+              ID do Bling *
+            </label>
+            <Input
+              label="ID do Bling"
+              placeholder="Ex: BREW, SMOK, etc..."
+              value={blingId}
+              onValueChange={setBlingId}
+              description="Código curto para identificar esta integração Bling"
+              isRequired
+            />
+          </div>
+
           <div>
             <label className="mb-2 block text-small font-medium">
               Vendedor Padrão

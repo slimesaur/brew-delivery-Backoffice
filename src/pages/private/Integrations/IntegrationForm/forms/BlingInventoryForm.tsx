@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Button, Spinner } from '@heroui/react'
 import { toast } from 'react-toastify'
 
-import { Select } from 'components'
+import { Select, Input } from 'components'
 import { ProviderConfiguration } from 'dtos/models/integrations'
 import { INTEGRATION_REGISTRY } from 'dtos/models/integrations/registry'
 import { TriggerIntegrationAction, SaveIntegration } from 'services/api'
@@ -28,6 +28,10 @@ export function BlingInventoryForm({
   const [selectedDeposit, setSelectedDeposit] = useState<
     string | number | undefined
   >()
+
+  const [blingId, setBlingId] = useState<string>(
+    config?.configuration?.blingId || ''
+  )
   const [isLoadingDeposits, setIsLoadingDeposits] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
 
@@ -83,7 +87,13 @@ export function BlingInventoryForm({
 
   const handleSaveConfiguration = useCallback(async () => {
     if (!selectedDeposit) {
-      toast.error('Selecione uma forma de pagamento')
+      toast.error('Selecione um depósito')
+
+      return
+    }
+
+    if (!blingId.trim()) {
+      toast.error('Informe o ID do Bling')
 
       return
     }
@@ -100,7 +110,8 @@ export function BlingInventoryForm({
       const configuration: Record<string, any> = {
         ...config?.configuration,
         depositId: deposit.id,
-        depositName: deposit.name
+        depositName: deposit.name,
+        blingId: blingId.trim().toUpperCase()
       }
 
       INTEGRATION_REGISTRY['bling-inventory'].configFields.forEach(
@@ -134,6 +145,7 @@ export function BlingInventoryForm({
     }
   }, [
     selectedDeposit,
+    blingId,
     deposits,
     config?.configuration,
     config?.is_connected,
@@ -161,6 +173,20 @@ export function BlingInventoryForm({
         </div>
 
         <div className="space-y-4">
+          <div>
+            <label className="mb-2 block text-small font-medium">
+              ID do Bling *
+            </label>
+            <Input
+              label="ID do Bling"
+              placeholder="Ex: BREW, SMOK, etc..."
+              value={blingId}
+              onValueChange={setBlingId}
+              description="Código curto para identificar esta integração Bling"
+              isRequired
+            />
+          </div>
+
           <div>
             <label className="mb-2 block text-small font-medium">
               Deposito Padrão

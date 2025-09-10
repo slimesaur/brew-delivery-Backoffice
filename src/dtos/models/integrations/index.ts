@@ -42,6 +42,7 @@ export interface BlingOrdersConfig extends BaseIntegrationConfig {
   configuration: {
     client_id: string
     client_secret: string
+    blingId?: string
   }
 }
 
@@ -50,6 +51,16 @@ export interface BlingInventoryConfig extends BaseIntegrationConfig {
   configuration: {
     client_id: string
     client_secret: string
+    blingId?: string
+  }
+}
+
+export interface BlingInvoiceConfig extends BaseIntegrationConfig {
+  type: 'bling-invoice'
+  configuration: {
+    client_id: string
+    client_secret: string
+    blingId?: string
   }
 }
 
@@ -74,6 +85,7 @@ export type IntegrationConfig =
   | FoodyConfig
   | BlingOrdersConfig
   | BlingInventoryConfig
+  | BlingInvoiceConfig
   | UberEatsConfig
   | RappiConfig
 

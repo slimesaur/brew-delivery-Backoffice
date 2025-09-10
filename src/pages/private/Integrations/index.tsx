@@ -5,7 +5,8 @@ import {
   CardHeader,
   Button,
   Chip,
-  useDisclosure
+  useDisclosure,
+  Spinner
 } from '@heroui/react'
 import { PlusIcon, CogIcon } from '@heroicons/react/24/outline'
 import { useParams } from 'react-router-dom'
@@ -13,9 +14,10 @@ import { toast } from 'react-toastify'
 
 import { ProviderConfiguration } from 'dtos/models/integrations'
 import { getAllIntegrations } from 'dtos/models/integrations/registry'
+import { Company } from 'dtos'
 
 import { IntegrationForm } from './IntegrationForm'
-import { GetIntegrations } from 'services/api'
+import { GetIntegrations, GetCompanies } from 'services/api'
 
 export function Integrations() {
   const params = useParams()
@@ -25,6 +27,8 @@ export function Integrations() {
   const [activeIntegrations, setActiveIntegrations] = useState<
     ProviderConfiguration[]
   >([])
+  const [company, setCompany] = useState<Company | null>(null)
+  const [isLoadingCompany, setIsLoadingCompany] = useState(true)
 
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(
     null
@@ -59,7 +63,7 @@ export function Integrations() {
   )
 
   useEffect(() => {
-    const get = async () => {
+    const getIntegrations = async () => {
       const service = new GetIntegrations({
         company_id: params!.id as string
       })
@@ -85,7 +89,38 @@ export function Integrations() {
       }
     }
 
-    void get()
+    const getCompany = async () => {
+      setIsLoadingCompany(true)
+
+      const service = new GetCompanies({
+        filter: { id: params!.id as string }
+      })
+
+      const result = await service.execute()
+
+      if (result.isRight()) {
+        setCompany(result.value.data[0] || null)
+      } else if (result.isLeft()) {
+        const [message, ...infos] = result.value.toFormattedToast()
+
+        toast.error(message, {
+          data: result.value,
+          onClick: () => {
+            navigator.clipboard.writeText(result.value.toFormattedJSON())
+            toast.info('Erro copiado para a área de transferência')
+          }
+        })
+
+        infos.forEach((info) => {
+          toast.error(info)
+        })
+      }
+
+      setIsLoadingCompany(false)
+    }
+
+    void getIntegrations()
+    void getCompany()
   }, [params])
 
   return (
@@ -99,6 +134,48 @@ export function Integrations() {
           </p>
         </div>
       </div>
+
+      {/* Company Information Card */}
+      {isLoadingCompany ? (
+        <Card>
+          <CardBody className="flex items-center justify-center p-8">
+            <Spinner size="lg" />
+            <p className="ml-4 text-default-500">
+              Carregando informações da empresa...
+            </p>
+          </CardBody>
+        </Card>
+      ) : company ? (
+        <Card>
+          <CardHeader>
+            <h3 className="text-lg font-semibold">Informações da Empresa</h3>
+          </CardHeader>
+          <CardBody className="pt-0">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div>
+                <p className="text-sm text-default-500">Nome da Empresa</p>
+                <p className="font-medium">{company.name}</p>
+              </div>
+              <div>
+                <p className="text-sm text-default-500">CNPJ</p>
+                <p className="font-medium">{company.cnpj}</p>
+              </div>
+              <div>
+                <p className="text-sm text-default-500">Apelido</p>
+                <p className="font-medium">{company.short_name}</p>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+      ) : (
+        <Card>
+          <CardBody>
+            <p className="text-center text-default-500">
+              Não foi possível carregar as informações da empresa
+            </p>
+          </CardBody>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {availableIntegrations.map((integration) => {
