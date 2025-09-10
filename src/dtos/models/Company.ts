@@ -1,5 +1,6 @@
 export interface Company {
   id: string
+  short_name: string
   name: string
   cnpj: string
   phone: string

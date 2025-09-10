@@ -15,6 +15,7 @@ import { StoreForm } from './StoreForm'
 
 const columns: Column<keyof Company>[] = [
   { name: 'UID', uid: 'id' },
+  { name: 'apelido', uid: 'short_name' },
   { name: 'nome', uid: 'name' },
   { name: 'CNPJ', uid: 'cnpj' },
   { name: 'telefone', uid: 'phone' },
@@ -234,6 +235,7 @@ export function Stores() {
         columns={columns}
         format={format}
         initialColumns={[
+          'short_name',
           'name',
           'cnpj',
           'phone',
