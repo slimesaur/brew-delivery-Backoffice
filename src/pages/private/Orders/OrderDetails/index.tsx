@@ -2,9 +2,17 @@ import {
   ChevronUpIcon,
   ChevronDownIcon,
   ExclamationTriangleIcon,
-  InformationCircleIcon
+  InformationCircleIcon,
+  ClockIcon,
+  PrinterIcon
 } from '@heroicons/react/16/solid'
-import { Popover, PopoverTrigger, PopoverContent, Chip } from '@heroui/react'
+import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  Chip,
+  useDisclosure
+} from '@heroui/react'
 
 import { Button, Loading } from 'components'
 import { Order } from 'dtos'
@@ -20,6 +28,7 @@ import { Payments } from './Payments'
 import { Coupons } from './Coupons'
 import { Taxes } from './Taxes'
 import { Items } from './Items'
+import { OrderEventsModal } from './OrderEventsModal'
 
 interface Props {
   order?: Order
@@ -40,6 +49,7 @@ export function OrderDetails({
   onPrevious,
   loading
 }: Props) {
+  const { isOpen, onOpen, onOpenChange } = useDisclosure()
   const color = OrderStatusColor[order?.status || 'DRAFT']
   const localizer = String(order?.localizer || order?.metadata?.localizer || '')
 
@@ -181,13 +191,28 @@ export function OrderDetails({
       </div>
       <div className="p-4">
         <div className="flex justify-between">
-          <OrderPDF order={order}>
-            {(onPrint) => (
-              <Button variant="bordered" color="default" onPress={onPrint}>
-                Imprimir
-              </Button>
-            )}
-          </OrderPDF>
+          <div className="flex gap-2">
+            <OrderPDF order={order}>
+              {(onPrint) => (
+                <Button
+                  variant="bordered"
+                  color="default"
+                  onPress={onPrint}
+                  startContent={<PrinterIcon className="size-4" />}
+                >
+                  Imprimir
+                </Button>
+              )}
+            </OrderPDF>
+            <Button
+              variant="bordered"
+              color="default"
+              startContent={<ClockIcon className="size-4" />}
+              onPress={onOpen}
+            >
+              Eventos
+            </Button>
+          </div>
           <Actions order={order} onUpdate={onClose} />
         </div>
         <div className="mt-5 border-l-2 border-l-danger pl-2">
@@ -263,6 +288,12 @@ export function OrderDetails({
       <div className="">
         <Items order={order} onUpdate={onClose} />
       </div>
+
+      <OrderEventsModal
+        order={order}
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+      />
     </div>
   )
 }

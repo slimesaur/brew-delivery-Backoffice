@@ -10,6 +10,7 @@ import {
 export const getOrderEventsSchema = paginationParamsSchema.extend({
   filter: z
     .object({
+      order_id: z.string().optional(),
       pending_events: z.coerce.boolean().optional()
     })
     .optional(),
