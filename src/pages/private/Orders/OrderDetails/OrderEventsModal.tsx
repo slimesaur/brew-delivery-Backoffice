@@ -13,7 +13,9 @@ import {
   CardHeader,
   Accordion,
   AccordionItem,
-  ModalProps
+  ModalProps,
+  Tabs,
+  Tab
 } from '@heroui/react'
 import { ClipboardDocumentIcon, CheckIcon } from '@heroicons/react/24/solid'
 import { toast } from 'react-toastify'
@@ -31,6 +33,7 @@ export function OrderEventsModal({ order, ...props }: Props) {
   const [copiedEventId, setCopiedEventId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [events, setEvents] = useState<OrderEvent[]>()
+  const [selectedTab, setSelectedTab] = useState('all')
 
   const handleCopyJSON = async (event: OrderEvent) => {
     try {
@@ -50,6 +53,30 @@ export function OrderEventsModal({ order, ...props }: Props) {
     </Chip>
   )
 
+  const getEventColor = (event: OrderEvent) => {
+    if (event.code.startsWith('BLING_')) {
+      return event.code.includes('ERROR') ? 'danger' : 'secondary'
+    }
+
+    return 'primary'
+  }
+
+  const filteredEvents = events?.filter((event) => {
+    if (selectedTab === 'all') return true
+
+    if (selectedTab === 'bling') return event.code.startsWith('BLING_')
+
+    if (selectedTab === 'ifood') return !event.code.startsWith('BLING_')
+
+    return true
+  })
+
+  const blingEventsCount =
+    events?.filter((e) => e.code.startsWith('BLING_')).length || 0
+
+  const ifoodEventsCount =
+    events?.filter((e) => !e.code.startsWith('BLING_')).length || 0
+
   useEffect(() => {
     const get = async () => {
       try {
@@ -65,6 +92,7 @@ export function OrderEventsModal({ order, ...props }: Props) {
 
         if (result.isLeft()) {
           toast.error('Não foi possível recuperar os eventos')
+
           return
         }
 
@@ -107,15 +135,47 @@ export function OrderEventsModal({ order, ...props }: Props) {
 
               {!loading && events && events.length > 0 && (
                 <div className="space-y-4">
-                  {events.map((event) => (
+                  <Tabs
+                    selectedKey={selectedTab}
+                    onSelectionChange={(key) => setSelectedTab(key as string)}
+                    aria-label="Filtro de eventos"
+                    className="mb-4"
+                  >
+                    <Tab key="all" title={`Todos (${events.length})`} />
+                    {blingEventsCount > 0 && (
+                      <Tab key="bling" title={`Bling (${blingEventsCount})`} />
+                    )}
+                    {ifoodEventsCount > 0 && (
+                      <Tab key="ifood" title={`iFood (${ifoodEventsCount})`} />
+                    )}
+                  </Tabs>
+
+                  {filteredEvents?.map((event) => (
                     <Card key={event.id} className="w-full">
                       <CardHeader className="flex items-start justify-between">
                         <div className="flex flex-col gap-2">
                           <div className="flex items-center gap-2">
-                            <Code size="sm" className="font-semibold">
+                            <Code
+                              size="sm"
+                              className="font-semibold"
+                              color={getEventColor(event)}
+                            >
                               {event.code}
                             </Code>
                             {getProcessedChip(event.processed)}
+                            {event.code.startsWith('BLING_') && (
+                              <Chip
+                                size="sm"
+                                variant="flat"
+                                color={
+                                  event.code.includes('ERROR')
+                                    ? 'danger'
+                                    : 'secondary'
+                                }
+                              >
+                                Bling
+                              </Chip>
+                            )}
                           </div>
                           <h4 className="text-large font-bold">{event.name}</h4>
                           <p className="text-default-500">

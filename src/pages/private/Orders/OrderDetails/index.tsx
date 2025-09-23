@@ -1,18 +1,11 @@
 import {
   ChevronUpIcon,
   ChevronDownIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
   ClockIcon,
-  PrinterIcon
+  PrinterIcon,
+  ExclamationTriangleIcon
 } from '@heroicons/react/16/solid'
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  Chip,
-  useDisclosure
-} from '@heroui/react'
+import { Chip, useDisclosure, Badge, Button as HeroButton } from '@heroui/react'
 
 import { Button, Loading } from 'components'
 import { Order } from 'dtos'
@@ -29,6 +22,8 @@ import { Coupons } from './Coupons'
 import { Taxes } from './Taxes'
 import { Items } from './Items'
 import { OrderEventsModal } from './OrderEventsModal'
+import { BlingErrorsModal } from './BlingErrorsModal'
+import { getBlingErrors } from 'utils/bling'
 
 interface Props {
   order?: Order
@@ -50,8 +45,15 @@ export function OrderDetails({
   loading
 }: Props) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure()
+
+  const {
+    isOpen: isErrorModalOpen,
+    onOpen: onErrorModalOpen,
+    onOpenChange: onErrorModalOpenChange
+  } = useDisclosure()
   const color = OrderStatusColor[order?.status || 'DRAFT']
   const localizer = String(order?.localizer || order?.metadata?.localizer || '')
+  const blingErrors = order ? getBlingErrors(order) : []
 
   if (loading) {
     return (
@@ -104,68 +106,25 @@ export function OrderDetails({
             </>
           )}
 
-          {order.invoice_status === 'ERROR' &&
-            order.metadata?.invoice_error && (
-              <Popover placement="bottom">
-                <PopoverTrigger>
-                  <button className="ml-4">
-                    <ExclamationTriangleIcon className="size-5 text-red-500 hover:text-red-600" />
-                  </button>
-                </PopoverTrigger>
-                <PopoverContent>
-                  <div className="px-1 py-2">
-                    <div className="text-small font-bold text-red-500">
-                      NF com Erro
-                    </div>
-                    <div className="text-tiny">
-                      {order.metadata.invoice_error}
-                    </div>
-                  </div>
-                </PopoverContent>
-              </Popover>
-            )}
-
-          {order.invoice_status === 'PROCESSING' && (
-            <Popover placement="bottom">
-              <PopoverTrigger>
-                <button className="ml-4">
-                  <InformationCircleIcon className="size-5 text-yellow-500 hover:text-yellow-600" />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent>
-                <div className="px-1 py-2">
-                  <div className="text-small font-bold text-yellow-500">
-                    NF em Processamento
-                  </div>
-                  <div className="text-tiny">
-                    Pedido criado, mas ainda falta lançar a conta
-                  </div>
-                </div>
-              </PopoverContent>
-            </Popover>
-          )}
-
-          {order.lines.some(
-            (line) =>
-              !line.metadata?.blingDepositId && line.metadata?.blingError
-          ) && (
-            <Popover placement="bottom">
-              <PopoverTrigger>
-                <button className="ml-4">
-                  <ExclamationTriangleIcon className="size-5 text-orange-500 hover:text-orange-600" />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent>
-                <div className="px-1 py-2">
-                  <div className="text-small font-bold text-orange-500">
-                    Estoque com Erro
-                  </div>
-                  <div className="text-tiny">
-                    Alguns produtos não foram lançados no estoque
-                  </div>
-                </div>
-              </PopoverContent>
-            </Popover>
+          {blingErrors.length > 0 && (
+            <div className="ml-4">
+              <Badge
+                content={blingErrors.length}
+                color="danger"
+                shape="circle"
+                size="sm"
+              >
+                <HeroButton
+                  isIconOnly
+                  variant="light"
+                  size="sm"
+                  onPress={onErrorModalOpen}
+                  className="text-danger hover:bg-danger-50"
+                >
+                  <ExclamationTriangleIcon className="size-5" />
+                </HeroButton>
+              </Badge>
+            </div>
           )}
         </div>
         <div className="flex flex-row items-center gap-1">
@@ -293,6 +252,12 @@ export function OrderDetails({
         order={order}
         isOpen={isOpen}
         onOpenChange={onOpenChange}
+      />
+
+      <BlingErrorsModal
+        order={order}
+        isOpen={isErrorModalOpen}
+        onOpenChange={onErrorModalOpenChange}
       />
     </div>
   )

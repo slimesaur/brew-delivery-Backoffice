@@ -1,10 +1,15 @@
 import { IFoodEvents, IFoodEvent } from './ifood'
+import { BlingEventKeys, BlingEventMetadata } from './bling'
 
 type IFoodEventKeys = `${IFoodEvents}`
 
-type EventKeys = IFoodEventKeys
+type EventKeys = IFoodEventKeys | BlingEventKeys | string
 
-type Metadata<T extends EventKeys> = IFoodEvent<T>
+type Metadata<T extends EventKeys> = T extends IFoodEventKeys
+  ? IFoodEvent<T>
+  : T extends BlingEventKeys
+    ? BlingEventMetadata
+    : any
 
 export interface OrderEvent<T extends EventKeys = 'PLC'> {
   id: string
