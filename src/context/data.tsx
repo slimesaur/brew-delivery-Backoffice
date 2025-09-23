@@ -4,7 +4,8 @@ import {
   useState,
   ReactNode,
   useEffect,
-  useMemo
+  useMemo,
+  useCallback
 } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -20,6 +21,7 @@ import {
 } from 'services/api'
 import { useServiceList, UseServiceList } from 'hooks'
 import { useNotify } from './notify'
+import { usePolling } from 'hooks/usePolling'
 
 type CompanyOrNull = Company | null
 
@@ -149,6 +151,22 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     let debounceTimer: NodeJS.Timeout | null = null
     const DEBOUNCE_INTERVAL = 3 * 1000
 
+    WebSocketService.addListener('disconnect', () => {
+      add({
+        id: 'websocket-disconnect',
+        message: 'Conexão com o servidor perdida, clique para reiniciar',
+        options: {
+          type: 'warning',
+          isLoading: false,
+          autoClose: false,
+          onClick: () => {
+            WebSocketService.stop()
+            WebSocketService.start()
+          }
+        }
+      })
+    })
+
     WebSocketService.addListener('order', (values: Array<Order>) => {
       const parsed = Array.isArray(values) ? values : [values]
 
@@ -238,6 +256,39 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [add, eventsData])
+
+  const fetchOrderEvents = useCallback(async () => {
+    if (!loggedIn || loading) return
+
+    console.log('fetchOrderevents')
+
+    try {
+      const service = new GetOrderEvents({
+        filter: { pending_events: true },
+        limit: 100,
+        page: 0
+      })
+
+      const result = await service.execute()
+
+      if (result.isRight()) {
+        const { data: newEvents } = result.value
+
+        newEvents.forEach((newEvent) => {
+          updateEvent(newEvent)
+        })
+      }
+    } catch (error) {
+      console.error('Erro no polling de order events:', error)
+    }
+  }, [loggedIn, loading, updateEvent])
+
+  usePolling({
+    callback: fetchOrderEvents,
+    interval: 60 * 1000,
+    enabled: loggedIn && !loading,
+    immediate: false
+  })
 
   return (
     <DataContext.Provider
