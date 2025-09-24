@@ -15,7 +15,7 @@ export function App() {
       </Provider>
 
       <ToastContainer
-        position="bottom-right"
+        position="top-center"
         autoClose={7000}
         hideProgressBar={false}
         newestOnTop={false}
