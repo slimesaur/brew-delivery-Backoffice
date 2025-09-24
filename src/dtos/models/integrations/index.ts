@@ -105,3 +105,36 @@ export interface IntegrationRegistry {
   requiresOAuth?: boolean
   configFields: IntegrationRegistryField[]
 }
+
+export interface IFoodIntegrationData {
+  company_id: string
+  company_name: string
+  is_connected: boolean
+  connection_status: string
+  configuration: {
+    ifoodId: string
+    [key: string]: any
+  }
+}
+
+export interface BlingIntegrationData {
+  company_id: string
+  company_name: string
+  is_connected: boolean
+  connection_status: string
+  configuration: {
+    clientId: string
+    hasToken: boolean
+    tokenExpiration?: string
+    blingId?: string
+    [key: string]: any
+  }
+}
+
+export interface GenericIntegrationData {
+  company_id: string
+  company_name: string
+  is_connected: boolean
+  connection_status: string
+  configuration: Record<string, any>
+}

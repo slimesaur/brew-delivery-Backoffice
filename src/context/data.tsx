@@ -260,8 +260,6 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const fetchOrderEvents = useCallback(async () => {
     if (!loggedIn || loading) return
 
-    console.log('fetchOrderevents')
-
     try {
       const service = new GetOrderEvents({
         filter: { pending_events: true },

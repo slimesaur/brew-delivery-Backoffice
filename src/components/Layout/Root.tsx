@@ -1,6 +1,8 @@
 import { Outlet } from 'react-router-dom'
 import { Divider } from '@heroui/react'
 
+import { IFoodWidget } from 'components'
+
 import { useTheme, ThemeProps } from 'context/theme'
 import { useAuth } from 'context/auth'
 
@@ -23,6 +25,7 @@ export function Root() {
             <div className="mt-4 px-4">
               <Outlet />
             </div>
+            <IFoodWidget />
           </>
         ) : (
           <Outlet />
