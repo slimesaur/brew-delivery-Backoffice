@@ -148,7 +148,7 @@ export function Products() {
     toast.dismiss(id)
 
     if (result.isRight()) {
-      updateItem(result.value, item.next - 1)
+      updateItem({ ...item.item, active: !item.item.active }, item.next - 1)
       toast.success('Produto atualizada com sucesso!')
       onClose()
     } else if (result.isLeft()) {

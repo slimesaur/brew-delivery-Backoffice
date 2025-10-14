@@ -3662,6 +3662,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/google.maps@npm:^3.58.1":
+  version: 3.58.1
+  resolution: "@types/google.maps@npm:3.58.1"
+  checksum: 7ad5bd9566ffa0396485c432368e45c43e3fe1ecc2b89324f257a49d9abbe03dfe046a771d82ae1808fa0fb6e04e6ffca870c7f2295fef73a6015a678b067364
+  languageName: node
+  linkType: hard
+
 "@types/json-schema@npm:^7.0.12":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
@@ -4248,6 +4255,7 @@ __metadata:
     "@heroui/use-theme": ^2.1.2
     "@testing-library/jest-dom": ^6.6.3
     "@testing-library/react": ^14.3.1
+    "@types/google.maps": ^3.58.1
     "@types/leaflet": ^1.9.17
     "@types/node": ^20.17.9
     "@types/react": ^18.3.14

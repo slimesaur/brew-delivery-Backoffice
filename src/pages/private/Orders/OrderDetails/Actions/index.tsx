@@ -1,6 +1,7 @@
 import { Order } from 'dtos'
 
 import { AcceptButton } from './AcceptButton'
+import { CompleteOrderButton } from './CompleteOrderButton'
 import { DispatchOrderButton } from './DispatchOrderButton'
 import { MarkOrderReadyButton } from './MarkOrderReadyButton'
 import { RejectButton } from './RejectButton'
@@ -31,6 +32,7 @@ export function Actions({ order, onUpdate }: Props) {
         <StartOrderPreparationButton order={order} onUpdate={onUpdate} />
         <MarkOrderReadyButton order={order} onUpdate={onUpdate} />
         <DispatchOrderButton order={order} onUpdate={onUpdate} />
+        <CompleteOrderButton order={order} onUpdate={onUpdate} />
         <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
         <Dispute order={order} onUpdate={onUpdate} />
       </div>

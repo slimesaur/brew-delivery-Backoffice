@@ -1,6 +1,7 @@
 import { Logo } from './Logo'
 import { StatusIndicator } from './Status'
 import { LocationSelector } from './LocationSelector'
+import { NewOrderButton } from './NewOrderButton'
 import { UserProfile } from './UserProfile'
 import { Theme } from './Theme'
 import { Song } from './Song'
@@ -13,6 +14,7 @@ export function Header() {
           <div className="flex items-center space-x-6">
             <Logo />
             <LocationSelector />
+            <NewOrderButton />
           </div>
 
           <div className="flex items-center space-x-6">

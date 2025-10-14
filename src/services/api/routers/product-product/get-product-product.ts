@@ -14,7 +14,8 @@ export const getProductProductsSchema = paginationParamsSchema.extend({
       sku: z.string().optional(),
       category_id: z.string().optional(),
       desactive: z.coerce.boolean().optional(),
-      id: z.string().optional()
+      id: z.string().optional(),
+      company_id: z.string().optional()
     })
     .optional(),
   sort: z

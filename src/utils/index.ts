@@ -5,6 +5,7 @@ export * from './debounce'
 export * from './either'
 export * from './isEqual'
 export * from './fetchPostalCode'
+export * from './geocodeAddress'
 export * from './getEmptyValuesFromSchema'
 export * from './generateImageUrl'
 

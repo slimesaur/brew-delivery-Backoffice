@@ -9,13 +9,13 @@ const lineSchema = z.object({
   coupon_id: z.string().nullable().optional(),
   sku: z.string().optional(),
   name: z.string().optional(),
-  quantity: z.number().min(1),
-  unit_price: z.number().min(0),
-  subtotal: z.number().min(0).optional(),
-  fixed_discount: z.number().min(0).optional(),
-  percentage_discount: z.number().min(0).optional(),
-  discount: z.number().min(0).optional(),
-  total: z.number().min(0).optional()
+  quantity: z.coerce.number().min(1),
+  unit_price: z.coerce.number().min(0),
+  subtotal: z.coerce.number().min(0).optional(),
+  fixed_discount: z.coerce.number().min(0).optional(),
+  percentage_discount: z.coerce.number().min(0).optional(),
+  discount: z.coerce.number().min(0).optional(),
+  total: z.coerce.number().min(0).optional()
 })
 
 const couponSchema = z.object({
@@ -27,10 +27,17 @@ const couponSchema = z.object({
     'PERCENT_SHIPPING',
     'FIXED_SHIPPING'
   ]),
-  total: z.number().min(0)
+  total: z.coerce.number().min(0)
+})
+
+const paymentSchema = z.object({
+  method: z.enum(['CREDIT_CARD', 'PIX', 'ON_DELIVERY']),
+  amount: z.coerce.number().min(0),
+  metadata: z.record(z.any()).optional().default({})
 })
 
 export const createOrderSchema = z.object({
+  company_id: z.string(),
   provider: z
     .enum([
       'APP',
@@ -42,8 +49,8 @@ export const createOrderSchema = z.object({
       'OTHER'
     ])
     .default('BACKOFFICE'),
-  latitude: z.number(),
-  longitude: z.number(),
+  latitude: z.coerce.number(),
+  longitude: z.coerce.number(),
   delivery_address: z.string(),
   delivery_number: z.string(),
   delivery_neighborhood: z.string(),
@@ -57,12 +64,14 @@ export const createOrderSchema = z.object({
   recipient_name: z.string(),
   recipient_phone: z.string(),
   recipient_document: z.string(),
-  delivery_fee: z.number().optional(),
-  discount: z.number().optional(),
-  subtotal: z.number().optional(),
-  total: z.number().optional(),
+  delivery_fee: z.coerce.number().optional(),
+  discount: z.coerce.number().optional(),
+  subtotal: z.coerce.number().optional(),
+  total: z.coerce.number().optional(),
+  use_custom_delivery_fee: z.boolean().optional().default(false),
   lines: z.array(lineSchema),
-  coupons: z.array(couponSchema)
+  coupons: z.array(couponSchema),
+  payments: z.array(paymentSchema)
 })
 
 type CreateOrderResponse = Order

@@ -3,13 +3,12 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
-import { ProductProduct } from 'dtos'
 
 export const toggleProductProductSchema = z.object({
   product_product_id: z.string()
 })
 
-type ToggleProductProductResponse = ProductProduct
+type ToggleProductProductResponse = null
 
 export type ToggleProductProductSchema = z.infer<
   typeof toggleProductProductSchema
