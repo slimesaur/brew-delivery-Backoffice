@@ -246,7 +246,7 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
 
           <div className="flex items-center justify-end border-t p-3">
             <p className="text-lg font-semibold">
-              Total: {new Amount({ amount: total }).formatted}
+              Subtotal: {new Amount({ amount: total }).formatted}
             </p>
           </div>
         </div>
