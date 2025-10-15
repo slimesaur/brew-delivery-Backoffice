@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { toast } from 'react-toastify'
 import {
   Form,
@@ -108,7 +108,6 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
 
   const debouncedPhone = useDebounce(phoneSearch, 500)
 
-  // Debounce para cotação automática
   const debouncedQuoteData = useDebounce(
     JSON.stringify({
       latitude: values.latitude,
@@ -148,12 +147,9 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
           const customers = result.value.data
           setPhoneResults(customers)
 
-          // Se encontrou exatamente 1, seleciona automaticamente
           if (customers.length === 1) {
             handleSelectCustomer(customers[0])
-          }
-          // Se encontrou mais de 1, abre modal
-          else if (customers.length > 1) {
+          } else if (customers.length > 1) {
             onCustomerModalOpen()
           }
         }
@@ -257,14 +253,15 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
         setValue('subtotal', quote.subtotal, true)
         setValue('total', quote.total, true)
 
-        toast.success(
-          `Frete calculado: ${
-            new Amount({ amount: quote.delivery_fee }).formatted
-          }`,
-          {
-            autoClose: 2000
-          }
-        )
+        const quotedLines = quote.lines.map((line) => ({
+          product_id: line.product_id,
+          name: line.name || '',
+          sku: line.sku || '',
+          quantity: line.quantity,
+          unit_price: new Amount({ amount: line.unit_price }).float,
+          subtotal: new Amount({ amount: line.subtotal }).float
+        }))
+        setValue('lines', quotedLines as any, true)
       } else if (result.isLeft()) {
         const [message, ...infos] = result.value.toFormattedToast()
 
@@ -285,12 +282,10 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     }
   }, [values, setValue, useCustomDeliveryFee])
 
-  // Auto-quote quando latitude/longitude/lines mudarem
   useEffect(() => {
     if (debouncedQuoteData && isOpen) {
       quoteOrder()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedQuoteData, isOpen])
 
   const handleLinesChange = (lines: OrderLine[]) => {
@@ -307,26 +302,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
 
     const subtotal = lines.reduce((acc, line) => acc + line.subtotal, 0)
     setValue('subtotal', new Amount({ amount: subtotal }).float, true)
-
-    const total = subtotal + (values.delivery_fee || 0) - (values.discount || 0)
-    setValue('total', new Amount({ amount: total }).float, true)
   }
-
-  const calculatedTotal = useMemo(() => {
-    const subtotal = new Amount({
-      amount: values.subtotal || 0,
-      isInteger: true
-    })
-    const deliveryFee = new Amount({ amount: values.delivery_fee || 0 })
-    const discount = new Amount({ amount: values.discount || 0 })
-
-    return subtotal.add(deliveryFee).sub(discount).float
-  }, [values.subtotal, values.delivery_fee, values.discount])
-
-  useEffect(() => {
-    const total = calculatedTotal
-    setValue('total', new Amount({ amount: total }).float, true)
-  }, [calculatedTotal, setValue])
 
   const onSubmit = async (data: CreateOrderSchema) => {
     if (!selectedCompany) {
@@ -356,7 +332,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     const payments = [
       {
         method: paymentMethod,
-        amount: new Amount({ amount: calculatedTotal }).float,
+        amount: new Amount({ amount: values.total }).float,
         metadata: {}
       }
     ]
@@ -639,7 +615,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                 <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
                   <span className="font-semibold">Total</span>
                   <span className="text-xl font-bold">
-                    {new Amount({ amount: calculatedTotal }).formatted}
+                    {new Amount({ amount: values.total }).formatted}
                   </span>
                 </div>
               </div>
