@@ -73,8 +73,7 @@ export const groupLinks: GroupLink[] = [
         name: 'CUPONS',
         path: '/cupons',
         element: Coupons,
-        need_admin: true,
-        hidden: true
+        need_admin: true
       }
     ]
   },

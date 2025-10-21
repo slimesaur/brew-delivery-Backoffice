@@ -8,6 +8,7 @@ export * from './fetchPostalCode'
 export * from './geocodeAddress'
 export * from './getEmptyValuesFromSchema'
 export * from './generateImageUrl'
+export * from './generate-coupon-description'
 
 // formats
 export * from './formatDate'

@@ -26,6 +26,8 @@ export interface Coupon {
   deleted_at?: Date
   created_at: Date
   updated_at: Date
+  company_id?: string
+  company_name?: string
   users?: { id: string; name: string }[]
   categories?: { id: string; name: string }[]
   products?: { id: string; name: string }[]

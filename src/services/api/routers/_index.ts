@@ -1,6 +1,7 @@
 export * from './account'
 export * from './auth'
 export * from './companies'
+export * from './coupons'
 export * from './freights'
 export * from './product-template'
 export * from './product-product'

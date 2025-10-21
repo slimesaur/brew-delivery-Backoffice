@@ -10,7 +10,7 @@ import {
 } from '@heroui/react'
 import { useNavigate } from 'react-router-dom'
 
-import { Drawer, Input, Checkbox } from 'components'
+import { Drawer, Input, Checkbox, CustomerSearchModal } from 'components'
 import { useForm, useDebounce } from 'hooks'
 import { Account, Company } from 'dtos'
 import { Amount } from 'utils'
@@ -25,7 +25,6 @@ import {
   GetAccounts
 } from 'services/api'
 
-import { CustomerSearchModal } from './CustomerSearchModal'
 import { ProductLinesList } from './ProductLinesList'
 import { AddressForm } from './AddressForm'
 
@@ -286,6 +285,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     if (debouncedQuoteData && isOpen) {
       quoteOrder()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedQuoteData, isOpen])
 
   const handleLinesChange = (lines: OrderLine[]) => {
