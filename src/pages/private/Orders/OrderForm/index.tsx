@@ -6,13 +6,15 @@ import {
   Button,
   Divider,
   Select as HeroSelect,
-  SelectItem
+  SelectItem,
+  RadioGroup,
+  Radio
 } from '@heroui/react'
 import { useNavigate } from 'react-router-dom'
 
 import { Drawer, Input, Checkbox, CustomerSearchModal } from 'components'
 import { useForm, useDebounce } from 'hooks'
-import { Account, Company } from 'dtos'
+import { Account, Company, DeliveryType } from 'dtos'
 import { Amount } from 'utils'
 import { useData } from 'context/data'
 
@@ -26,6 +28,7 @@ import {
 } from 'services/api'
 
 import { ProductLinesList } from './ProductLinesList'
+import { CouponsList } from './CouponsList'
 import { AddressForm } from './AddressForm'
 
 interface Props {
@@ -65,6 +68,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     initialValues: {
       company_id: '',
       provider: 'BACKOFFICE',
+      delivery_type: 'DELIVERY',
       latitude: 0,
       longitude: 0,
       delivery_address: '',
@@ -104,6 +108,9 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
   >('')
   const [isQuoting, setIsQuoting] = useState(false)
   const [useCustomDeliveryFee, setUseCustomDeliveryFee] = useState(false)
+  const [deliveryType, setDeliveryType] = useState<DeliveryType>('DELIVERY')
+  const [isManualCustomer, setIsManualCustomer] = useState(false)
+  const [manualCustomerCPF, setManualCustomerCPF] = useState('')
 
   const debouncedPhone = useDebounce(phoneSearch, 500)
 
@@ -112,6 +119,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       latitude: values.latitude,
       longitude: values.longitude,
       lines: values.lines,
+      coupons: values.coupons,
       company_id: values.company_id
     }),
     500
@@ -196,13 +204,19 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
   }, [debouncedPhone, searchByPhone])
 
   const quoteOrder = useCallback(async () => {
-    if (
-      !values.company_id ||
-      !values.latitude ||
-      !values.longitude ||
-      values.lines.length === 0
-    ) {
-      return
+    if (deliveryType === 'DELIVERY') {
+      if (
+        !values.company_id ||
+        !values.latitude ||
+        !values.longitude ||
+        values.lines.length === 0
+      ) {
+        return
+      }
+    } else {
+      if (!values.company_id || values.lines.length === 0) {
+        return
+      }
     }
 
     setIsQuoting(true)
@@ -217,6 +231,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
           | 'RAPPI'
           | 'DELIVERY_CENTER'
           | 'OTHER',
+        delivery_type: deliveryType,
         latitude: values.latitude,
         longitude: values.longitude,
         delivery_address: values.delivery_address,
@@ -226,12 +241,11 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
         delivery_state: values.delivery_state,
         delivery_country: values.delivery_country,
         delivery_postal_code: values.delivery_postal_code,
-        client_id: values.client_id || 'temp',
-        client_name: values.client_name || 'temp',
-        contact_phone: values.contact_phone || 'temp',
-        recipient_name: values.recipient_name || 'temp',
-        recipient_phone: values.recipient_phone || 'temp',
-        recipient_document: values.recipient_document || 'temp',
+        client_id: values.client_id,
+        client_name: values.client_name || 'Consuimidor não identificado',
+        recipient_name: values.recipient_name || 'Consuimidor não identificado',
+        recipient_phone: values.recipient_phone,
+        recipient_document: values.recipient_document,
         delivery_fee: values.delivery_fee,
         discount: values.discount,
         subtotal: values.subtotal,
@@ -279,7 +293,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     } finally {
       setIsQuoting(false)
     }
-  }, [values, setValue, useCustomDeliveryFee])
+  }, [values, setValue, useCustomDeliveryFee, deliveryType])
 
   useEffect(() => {
     if (debouncedQuoteData && isOpen) {
@@ -304,6 +318,18 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     setValue('subtotal', new Amount({ amount: subtotal }).float, true)
   }
 
+  const handleCouponsChange = (
+    coupons: Array<{
+      coupon_id: string
+      code: string
+      name: string
+      type: string
+      total?: number
+    }>
+  ) => {
+    setValue('coupons', coupons as any)
+  }
+
   const onSubmit = async (data: CreateOrderSchema) => {
     if (!selectedCompany) {
       toast.error('Selecione uma loja para o pedido')
@@ -311,8 +337,8 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       return
     }
 
-    if (!selectedCustomer) {
-      toast.error('Selecione um cliente')
+    if (deliveryType === 'DELIVERY' && !selectedCustomer && !isManualCustomer) {
+      toast.error('Selecione um cliente ou use "Consumidor Final"')
 
       return
     }
@@ -381,6 +407,9 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       setPhoneResults([])
       setPaymentMethod('')
       setUseCustomDeliveryFee(false)
+      setDeliveryType('DELIVERY')
+      setIsManualCustomer(false)
+      setManualCustomerCPF('')
     }
   }, [isOpen, reset])
 
@@ -449,10 +478,77 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
 
             <Divider />
 
+            {/* Seção Tipo de Entrega */}
+            <div>
+              <p className="mb-3 flex self-start font-semibold">
+                Tipo de Pedido
+              </p>
+              <RadioGroup
+                value={deliveryType}
+                onValueChange={(value) => {
+                  const newType = value as DeliveryType
+                  setDeliveryType(newType)
+                  setValue('delivery_type', newType)
+
+                  // Clear address fields if switching from DELIVERY to other type
+                  if (newType !== 'DELIVERY' && deliveryType === 'DELIVERY') {
+                    setValue('delivery_address', '')
+                    setValue('delivery_number', '')
+                    setValue('delivery_neighborhood', '')
+                    setValue('delivery_city', '')
+                    setValue('delivery_state', '')
+                    setValue('delivery_postal_code', '')
+                    setValue('latitude', 0)
+                    setValue('longitude', 0)
+                  }
+                }}
+              >
+                <Radio value={'DELIVERY'}>
+                  <div>
+                    <p className="font-semibold">🚚 Delivery (Entrega)</p>
+                    <p className="text-small text-default-500">
+                      Pedido será entregue no endereço do cliente
+                    </p>
+                  </div>
+                </Radio>
+                <Radio value={'TAKEOUT'}>
+                  <div>
+                    <p className="font-semibold">🏪 Takeout (Retirada)</p>
+                    <p className="text-small text-default-500">
+                      Cliente retira o pedido na loja
+                    </p>
+                  </div>
+                </Radio>
+                <Radio value={'INDOOR'}>
+                  <div>
+                    <p className="font-semibold">🍽️ Indoor (Consumo Local)</p>
+                    <p className="text-small text-default-500">
+                      Pedido será consumido no local
+                    </p>
+                  </div>
+                </Radio>
+                <Radio value={'DINE_IN'}>
+                  <div>
+                    <p className="font-semibold">🪑 Dine In (Mesa)</p>
+                    <p className="text-small text-default-500">
+                      Pedido para mesa no restaurante
+                    </p>
+                  </div>
+                </Radio>
+              </RadioGroup>
+            </div>
+
+            <Divider />
+
             {/* Seção Cliente */}
             <div>
-              <p className="mb-3 flex self-start font-semibold">Cliente</p>
-              {!selectedCustomer ? (
+              <p className="mb-3 flex self-start font-semibold">
+                Cliente
+                {deliveryType === 'DELIVERY' && (
+                  <span className="ml-1 text-danger">*</span>
+                )}
+              </p>
+              {!selectedCustomer && !isManualCustomer ? (
                 <div className="flex flex-col gap-3">
                   <div className="flex gap-2">
                     <Input
@@ -462,6 +558,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                       value={phoneSearch}
                       onChange={(e) => setPhoneSearch(e.target.value)}
                       description="Digite o telefone para buscar o cliente"
+                      isDisabled={isManualCustomer}
                       endContent={
                         searchingPhone && (
                           <div className="pointer-events-none flex items-center">
@@ -481,6 +578,24 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                     </Button>
                   </div>
 
+                  <div className="flex gap-2">
+                    <Button
+                      variant="flat"
+                      color="secondary"
+                      onPress={() => {
+                        setIsManualCustomer(true)
+                        setValue('client_name', 'Consumidor Final')
+                        setValue('client_id', '')
+                        setValue('contact_phone', '00000000000')
+                        setValue('recipient_name', 'Consumidor Final')
+                        setValue('recipient_phone', '00000000000')
+                      }}
+                      className="w-full"
+                    >
+                      Usar "Consumidor Final"
+                    </Button>
+                  </div>
+
                   {phoneSearch &&
                     !searchingPhone &&
                     phoneResults.length === 0 &&
@@ -490,28 +605,67 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                       </p>
                     )}
                 </div>
-              ) : (
-                <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
-                  <div>
-                    <p className="text-lg font-semibold">
-                      {selectedCustomer.name}
-                    </p>
-                    <p className="text-small text-default-500">
-                      Telefone: {selectedCustomer.phone}
-                    </p>
+              ) : isManualCustomer ? (
+                <div className="rounded-lg border bg-default-50 p-4">
+                  <div className="mb-3 flex items-center justify-between">
+                    <div>
+                      <p className="text-lg font-semibold">Consumidor Final</p>
+                      <p className="text-small text-default-500">
+                        Cliente não identificado
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="flat"
+                      onPress={() => {
+                        setIsManualCustomer(false)
+                        setManualCustomerCPF('')
+                        setValue('client_name', '')
+                        setValue('client_id', '')
+                        setValue('contact_phone', '')
+                        setValue('recipient_name', '')
+                        setValue('recipient_phone', '')
+                        setValue('recipient_document', '')
+                      }}
+                    >
+                      Alterar
+                    </Button>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="flat"
-                    onPress={() => {
-                      setSelectedCustomer(null)
-                      setPhoneSearch('')
-                      setPhoneResults([])
+                  <Input
+                    label="CPF (opcional)"
+                    placeholder="000.000.000-00"
+                    value={manualCustomerCPF}
+                    onChange={(e) => {
+                      setManualCustomerCPF(e.target.value)
+                      setValue('recipient_document', e.target.value)
                     }}
-                  >
-                    Alterar
-                  </Button>
+                    description="Informe o CPF caso o cliente queira identificar-se"
+                  />
                 </div>
+              ) : (
+                selectedCustomer && (
+                  <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
+                    <div>
+                      <p className="text-lg font-semibold">
+                        {selectedCustomer.name}
+                      </p>
+                      <p className="text-small text-default-500">
+                        Telefone: {selectedCustomer.phone}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="flat"
+                      onPress={() => {
+                        setSelectedCustomer(null)
+                        setPhoneSearch('')
+                        setPhoneResults([])
+                      }}
+                    >
+                      Alterar
+                    </Button>
+                  </div>
+                )
               )}
             </div>
 
@@ -540,33 +694,59 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
 
             <Divider />
 
-            {/* Seção Endereço de Entrega */}
+            {/* Seção Cupons */}
             <div>
               <p className="mb-3 flex self-start font-semibold">
-                Endereço de Entrega
+                Cupons de Desconto
               </p>
-              <AddressForm
-                values={{
-                  delivery_address: values.delivery_address,
-                  delivery_number: values.delivery_number,
-                  delivery_neighborhood: values.delivery_neighborhood,
-                  delivery_city: values.delivery_city,
-                  delivery_state: values.delivery_state,
-                  delivery_postal_code: values.delivery_postal_code,
-                  latitude: values.latitude,
-                  longitude: values.longitude
-                }}
-                onChange={onChange}
-                setValue={setValue}
-                errors={errors}
-                onCoordinatesChange={(lat, lng) => {
-                  setValue('latitude', lat, true)
-                  setValue('longitude', lng, true)
-                }}
+              <CouponsList
+                companyId={selectedCompany?.id}
+                coupons={values.coupons.map((c: any) => ({
+                  coupon_id: c.coupon_id,
+                  code: c.code || '',
+                  name: c.name || '',
+                  type: c.type,
+                  total: c.total
+                }))}
+                onChange={handleCouponsChange}
               />
             </div>
 
             <Divider />
+
+            {/* Seção Endereço de Entrega - Apenas para DELIVERY */}
+            {deliveryType === 'DELIVERY' && (
+              <>
+                <div>
+                  <p className="mb-3 flex self-start font-semibold">
+                    Endereço de Entrega
+                    <span className="ml-1 text-danger">*</span>
+                  </p>
+                  <AddressForm
+                    values={{
+                      delivery_address: values.delivery_address,
+                      delivery_number: values.delivery_number,
+                      delivery_neighborhood: values.delivery_neighborhood,
+                      delivery_city: values.delivery_city,
+                      delivery_state: values.delivery_state,
+                      delivery_postal_code: values.delivery_postal_code,
+                      latitude: values.latitude,
+                      longitude: values.longitude
+                    }}
+                    onChange={onChange}
+                    setValue={setValue}
+                    errors={errors}
+                    onCoordinatesChange={(lat, lng) => {
+                      setValue('latitude', lat, true)
+                      setValue('longitude', lng, true)
+                    }}
+                    isRequired={true}
+                  />
+                </div>
+
+                <Divider />
+              </>
+            )}
 
             {/* Seção Valores */}
             <div>
@@ -580,26 +760,29 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
               </div>
               <div className="flex flex-col gap-3">
                 <div className="flex w-full flex-row gap-3">
-                  <div className="flex flex-1 flex-col gap-2">
-                    <Input
-                      type="number"
-                      name="delivery_fee"
-                      label="Taxa de Entrega"
-                      value={String(values.delivery_fee || 0)}
-                      onChange={onChange('delivery_fee')}
-                      startContent={<span className="text-small">R$</span>}
-                      isDisabled={isQuoting}
-                    />
-                    <Checkbox
-                      isSelected={useCustomDeliveryFee}
-                      onValueChange={(checked) => {
-                        setUseCustomDeliveryFee(checked)
-                        setValue('use_custom_delivery_fee', checked)
-                      }}
-                    >
-                      Editar frete manualmente
-                    </Checkbox>
-                  </div>
+                  {/* Taxa de Entrega - Apenas para DELIVERY */}
+                  {deliveryType === 'DELIVERY' && (
+                    <div className="flex flex-1 flex-col gap-2">
+                      <Input
+                        type="number"
+                        name="delivery_fee"
+                        label="Taxa de Entrega"
+                        value={String(values.delivery_fee || 0)}
+                        onChange={onChange('delivery_fee')}
+                        startContent={<span className="text-small">R$</span>}
+                        isDisabled={isQuoting}
+                      />
+                      <Checkbox
+                        isSelected={useCustomDeliveryFee}
+                        onValueChange={(checked) => {
+                          setUseCustomDeliveryFee(checked)
+                          setValue('use_custom_delivery_fee', checked)
+                        }}
+                      >
+                        Editar frete manualmente
+                      </Checkbox>
+                    </div>
+                  )}
 
                   <Input
                     type="number"

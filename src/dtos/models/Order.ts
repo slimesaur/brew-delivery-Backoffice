@@ -29,11 +29,14 @@ export type OrderInvoiceStatus =
   | 'CANCELLED' // that has been cancelled.
   | 'ERROR' // that has an error in the invoice.
 
+export type DeliveryType = 'DELIVERY' | 'INDOOR' | 'TAKEOUT' | 'DINE_IN'
+
 export interface Order {
   id: string
   display_id?: string
   external_id?: string
   provider: string
+  delivery_type?: DeliveryType
   status: OrderStatus
   delivery_status?: OrderDeliveryStatus
   created_at: string

@@ -26,13 +26,15 @@ interface AddressFormProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   errors?: any
   onCoordinatesChange?: (lat: number, lng: number) => void
+  isRequired?: boolean
 }
 
 export function AddressForm({
   values,
   onChange,
   setValue,
-  onCoordinatesChange
+  onCoordinatesChange,
+  isRequired = true
 }: AddressFormProps) {
   const [showMap, setShowMap] = useState(false)
   const [isLoadingPostalCode, setIsLoadingPostalCode] = useState(false)
@@ -140,7 +142,7 @@ export function AddressForm({
       {/* Postal Code and Number */}
       <div className="flex w-full gap-2">
         <Input
-          isRequired
+          isRequired={isRequired}
           name="delivery_postal_code"
           label="CEP"
           value={values.delivery_postal_code}
@@ -159,7 +161,7 @@ export function AddressForm({
           {!isLoadingPostalCode && <ArrowPathIcon className="size-4" />}
         </Button>
         <Input
-          isRequired
+          isRequired={isRequired}
           name="delivery_number"
           label="Número"
           value={values.delivery_number}
@@ -170,7 +172,7 @@ export function AddressForm({
 
       {/* Address */}
       <Input
-        isRequired
+        isRequired={isRequired}
         name="delivery_address"
         label="Endereço"
         value={values.delivery_address}
@@ -180,7 +182,7 @@ export function AddressForm({
       {/* Neighborhood, City and State */}
       <div className="flex w-full flex-row gap-3">
         <Input
-          isRequired
+          isRequired={isRequired}
           name="delivery_neighborhood"
           label="Bairro"
           value={values.delivery_neighborhood}
@@ -189,7 +191,7 @@ export function AddressForm({
         />
 
         <Input
-          isRequired
+          isRequired={isRequired}
           name="delivery_city"
           label="Cidade"
           value={values.delivery_city}
@@ -198,7 +200,7 @@ export function AddressForm({
         />
 
         <Input
-          isRequired
+          isRequired={isRequired}
           name="delivery_state"
           label="Estado"
           value={values.delivery_state}

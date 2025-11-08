@@ -9,7 +9,7 @@ import { useDebounce, useEffectIgnoreFirst, useServiceList } from 'hooks'
 interface UserItem {
   id: string
   name: string
-  phone: string
+  phone?: string
 }
 
 interface Props {

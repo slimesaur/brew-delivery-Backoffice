@@ -23,11 +23,11 @@ export const createCouponSchema = z
     minimum_orders: z.coerce.number().optional(),
     is_single_use: z.coerce.boolean().optional(),
     limit_of_uses: z.coerce.number().optional(),
-    expires_at: z.string().optional().nullable(),
+    expires_at: z.string(),
     company_id: z.string().optional().nullable(),
-    users: z.array(z.object({ id: z.string() })).optional(),
-    categories: z.array(z.object({ id: z.string() })).optional(),
-    products: z.array(z.object({ id: z.string() })).optional()
+    user_ids: z.array(z.string()).optional(),
+    category_ids: z.array(z.string()).optional(),
+    product_ids: z.array(z.string()).optional()
   })
   .refine(
     (data) => {
@@ -61,15 +61,15 @@ export const createCouponSchema = z
   )
   .refine(
     (data) => {
-      const hasCategories = data.categories && data.categories.length > 0
-      const hasProducts = data.products && data.products.length > 0
+      const hasCategories = data.category_ids && data.category_ids.length > 0
+      const hasProducts = data.product_ids && data.product_ids.length > 0
 
       return hasCategories || hasProducts
     },
     {
       message:
         'O cupom deve ter pelo menos uma categoria ou um produto vinculado',
-      path: ['categories']
+      path: ['category_ids']
     }
   )
 

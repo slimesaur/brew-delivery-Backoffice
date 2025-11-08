@@ -18,13 +18,7 @@ import { generateCouponDescription } from 'utils'
 
 import { z } from 'zod'
 
-import {
-  CreateCoupon,
-  CreateCouponSchema,
-  UpdateCoupon,
-  GetCompanies,
-  UpdateCouponSchema
-} from 'services/api'
+import { CreateCoupon, UpdateCoupon, GetCompanies } from 'services/api'
 
 import { UsersList } from './UsersList'
 import { CategoriesList } from './CategoriesList'
@@ -49,9 +43,17 @@ const createCouponFormSchema = z.object({
   minimum_orders: z.coerce.number().optional(),
   is_single_use: z.coerce.boolean().optional(),
   limit_of_uses: z.coerce.number().optional(),
-  expires_at: z.string().optional().nullable(),
+  expires_at: z.string(),
   company_id: z.string().optional().nullable(),
-  users: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  users: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        phone: z.string().optional()
+      })
+    )
+    .optional(),
   categories: z
     .array(z.object({ id: z.string(), name: z.string() }))
     .optional(),
@@ -79,14 +81,26 @@ const updateCouponFormSchema = z.object({
   minimum_orders: z.coerce.number().optional(),
   is_single_use: z.coerce.boolean().optional(),
   limit_of_uses: z.coerce.number().optional(),
-  expires_at: z.string().optional().nullable(),
+  expires_at: z.string(),
   company_id: z.string().optional().nullable(),
-  users: z.array(z.object({ id: z.string(), name: z.string() })).optional(),
+  users: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        phone: z.string().optional()
+      })
+    )
+    .optional(),
   categories: z
     .array(z.object({ id: z.string(), name: z.string() }))
     .optional(),
   products: z.array(z.object({ id: z.string(), name: z.string() })).optional()
 })
+
+type CreateCouponFormData = z.infer<typeof createCouponFormSchema>
+
+type UpdateCouponFormData = z.infer<typeof updateCouponFormSchema>
 
 interface Props {
   coupon?: Coupon
@@ -171,20 +185,33 @@ export function CouponForm({
     setValue
   ])
 
-  const onSubmit = async (data: UpdateCouponSchema | CreateCouponSchema) => {
+  const onSubmit = async (
+    data: UpdateCouponFormData | CreateCouponFormData
+  ) => {
     const id = toast.loading('Salvando cupom...')
+
+    // Transformar objetos { id, name } em arrays de IDs para a API
+    const transformedData = {
+      ...data,
+      user_ids: data.users?.map((u) => u.id),
+      category_ids: data.categories?.map((c) => c.id),
+      product_ids: data.products?.map((p) => p.id),
+      users: undefined,
+      categories: undefined,
+      products: undefined
+    }
 
     let result
 
     if (coupon) {
       const service = new UpdateCoupon({
         id: coupon.id,
-        ...data
+        ...transformedData
       })
 
       result = await service.execute()
     } else {
-      const service = new CreateCoupon(data as CreateCouponSchema)
+      const service = new CreateCoupon(transformedData as CreateCouponSchema)
 
       result = await service.execute()
     }
