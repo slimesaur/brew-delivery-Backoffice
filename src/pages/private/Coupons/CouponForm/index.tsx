@@ -18,7 +18,12 @@ import { generateCouponDescription } from 'utils'
 
 import { z } from 'zod'
 
-import { CreateCoupon, UpdateCoupon, GetCompanies } from 'services/api'
+import {
+  CreateCoupon,
+  UpdateCoupon,
+  GetCompanies,
+  CreateCouponSchema
+} from 'services/api'
 
 import { UsersList } from './UsersList'
 import { CategoriesList } from './CategoriesList'
