@@ -8,7 +8,8 @@ import {
   Select,
   SelectItem,
   DatePicker,
-  DateValue
+  DateValue,
+  Button as HeroButton
 } from '@heroui/react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { getLocalTimeZone } from '@internationalized/date'
@@ -17,7 +18,8 @@ import {
   ClockIcon,
   ShieldExclamationIcon,
   MagnifyingGlassIcon,
-  FunnelIcon
+  FunnelIcon,
+  PrinterIcon
 } from '@heroicons/react/24/solid'
 
 import { Order, OrderStatusText } from 'dtos'
@@ -88,6 +90,7 @@ export function Orders() {
   const [statusFilters, setStatusFilters] = useState<Selection>(new Set([]))
   const [startDate, setStartDate] = useState<DateValue | null>(null)
   const [endDate, setEndDate] = useState<DateValue | null>(null)
+  const [couponFilter, setCouponFilter] = useState<string>('')
 
   const [item, setItem] = useState<{
     item: Order | undefined
@@ -129,13 +132,21 @@ export function Orders() {
       ...prev,
       filter: {
         ...prev.filter,
+        coupon: couponFilter || undefined,
         invoice: invoiceArray.length > 0 ? invoiceArray.join(',') : undefined,
         status: statusArray.length > 0 ? statusArray.join(',') : undefined,
         start_date: startDateString || undefined,
         end_date: endDateString || undefined
       }
     }))
-  }, [invoiceFilters, statusFilters, startDate, endDate, updateParams])
+  }, [
+    invoiceFilters,
+    statusFilters,
+    startDate,
+    endDate,
+    couponFilter,
+    updateParams
+  ])
 
   const handleNew = () => {
     setItem({ item: undefined, total: 0, next: 0, previous: 0 })
@@ -160,6 +171,45 @@ export function Orders() {
       else navigate(`?`)
     },
     [navigate]
+  )
+
+  const handlePrintNFCe = useCallback(
+    (order: Order, event: React.MouseEvent) => {
+      event.stopPropagation()
+
+      const invoicePdfUrl = order.metadata?.invoice_pdf
+
+      if (!invoicePdfUrl) {
+        return
+      }
+
+      try {
+        const printWindow = window.open(
+          invoicePdfUrl,
+          '_blank',
+          'width=800,height=600'
+        )
+
+        if (printWindow) {
+          printWindow.onload = () => {
+            printWindow.print()
+          }
+
+          printWindow.onafterprint = () => {
+            printWindow.close()
+          }
+
+          setTimeout(() => {
+            if (!printWindow.closed) {
+              printWindow.close()
+            }
+          }, 60000)
+        }
+      } catch (error) {
+        console.error('Erro ao abrir PDF da NFCe:', error)
+      }
+    },
+    []
   )
 
   const { hasNext, hasPrevious, onNext, onPrevious } = useMemo(() => {
@@ -245,6 +295,8 @@ export function Orders() {
   const activeFiltersCount = useMemo(() => {
     let count = 0
 
+    if (couponFilter) count++
+
     if (invoiceFilters !== 'all' && Array.from(invoiceFilters).length > 0)
       count++
 
@@ -255,7 +307,7 @@ export function Orders() {
     if (endDate) count++
 
     return count
-  }, [invoiceFilters, statusFilters, startDate, endDate])
+  }, [couponFilter, invoiceFilters, statusFilters, startDate, endDate])
 
   useEffect(() => {
     setItem((prev) => {
@@ -334,6 +386,15 @@ export function Orders() {
               >
                 <div>
                   <div className="grid grid-cols-2 gap-4">
+                    <Input
+                      label="cupom"
+                      placeholder="digite o código do cupom"
+                      value={couponFilter}
+                      onValueChange={setCouponFilter}
+                      size="sm"
+                      isClearable
+                    />
+
                     <Select
                       label="nota"
                       placeholder="selecione o status"
@@ -367,8 +428,8 @@ export function Orders() {
                     <DatePicker
                       hideTimeZone
                       showMonthAndYearPickers
-                      label="início"
-                      description="selecione a data inicial"
+                      label="data inicial"
+                      // description="selecione a data inicial"
                       value={startDate}
                       onChange={setStartDate}
                       size="sm"
@@ -377,8 +438,8 @@ export function Orders() {
                     <DatePicker
                       hideTimeZone
                       showMonthAndYearPickers
-                      label="fim"
-                      description="selecione a data final"
+                      label="data final"
+                      // description="selecione a data final"
                       value={endDate}
                       onChange={setEndDate}
                       size="sm"
@@ -390,6 +451,7 @@ export function Orders() {
                       color="danger"
                       variant="flat"
                       onPress={() => {
+                        setCouponFilter('')
                         setInvoiceFilters(new Set([]))
                         setStatusFilters(new Set([]))
                         setStartDate(null)
@@ -449,12 +511,26 @@ export function Orders() {
                         {order.display_id}
                       </span>
                     </div>
-                    <div className="flex flex-col items-end justify-between">
-                      <span
-                        className={`text-base font-semibold ${color.color}`}
-                      >
-                        {OrderStatusText[order.status]}
-                      </span>
+                    <div className="flex flex-col items-end justify-between gap-1">
+                      <div className="flex items-center gap-2">
+                        {order.metadata?.invoice_pdf && (
+                          <HeroButton
+                            isIconOnly
+                            size="sm"
+                            variant="light"
+                            color="secondary"
+                            onPress={(e) => handlePrintNFCe(order, e as any)}
+                            title="Imprimir NFCe"
+                          >
+                            <PrinterIcon className="size-4" />
+                          </HeroButton>
+                        )}
+                        <span
+                          className={`text-base font-semibold ${color.color}`}
+                        >
+                          {OrderStatusText[order.status]}
+                        </span>
+                      </div>
                       <span className="text-small opacity-70">
                         {formatDate(
                           order.created_at,
@@ -502,12 +578,26 @@ export function Orders() {
                         {order.display_id}
                       </span>
                     </div>
-                    <div className="flex flex-col items-end justify-between">
-                      <span
-                        className={`text-base font-semibold ${color.color}`}
-                      >
-                        {OrderStatusText[order.status]}
-                      </span>
+                    <div className="flex flex-col items-end justify-between gap-1">
+                      <div className="flex items-center gap-2">
+                        {order.metadata?.invoice_pdf && (
+                          <HeroButton
+                            isIconOnly
+                            size="sm"
+                            variant="light"
+                            color="secondary"
+                            onPress={(e) => handlePrintNFCe(order, e as any)}
+                            title="Imprimir NFCe"
+                          >
+                            <PrinterIcon className="size-4" />
+                          </HeroButton>
+                        )}
+                        <span
+                          className={`text-base font-semibold ${color.color}`}
+                        >
+                          {OrderStatusText[order.status]}
+                        </span>
+                      </div>
                       <span className="text-small opacity-70">
                         iniciar em{' '}
                         {formatDate(
@@ -526,11 +616,13 @@ export function Orders() {
     },
     [
       onHandle,
+      handlePrintNFCe,
       scheduled,
       event,
       selectedKeys,
       activeFiltersCount,
       total,
+      couponFilter,
       endDate,
       invoiceFilters,
       startDate,

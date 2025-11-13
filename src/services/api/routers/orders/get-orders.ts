@@ -10,8 +10,11 @@ import {
 export const getOrdersSchema = paginationParamsSchema.extend({
   filter: z
     .object({
+      coupon: z.string().optional(),
       display_id: z.string().optional(),
       client_name: z.string().optional(),
+      client_id: z.string().optional(),
+      pending_events: z.string().optional(),
       id: z.string().optional(),
       invoice: z.string().optional(), // OrderInvoiceStatus and WITH | WITHOUT
       status: z.string().optional(), // OrderStatus

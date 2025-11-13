@@ -184,6 +184,16 @@ export function ProductTemplateForm({
           />
         </div>
 
+        <div className="flex w-full flex-row justify-between">
+          <Input
+            name="ean"
+            label="EAN (Código de Barras)"
+            value={values?.ean}
+            onChange={onChange('ean')}
+            description="Informe o código de barras do produto (opcional)"
+          />
+        </div>
+
         <p className="flex self-start">Categoria</p>
         <div className="flex w-full flex-row justify-between">
           <Autocomplete

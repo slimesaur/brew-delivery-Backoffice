@@ -17,6 +17,7 @@ import { OrderStatusColor } from '../color'
 import { OrderPDF } from 'components'
 
 import { Actions } from './Actions'
+import { PrintNFCeButton } from './Actions/PrintNFCeButton'
 import { Payments } from './Payments'
 import { Coupons } from './Coupons'
 import { Taxes } from './Taxes'
@@ -163,6 +164,7 @@ export function OrderDetails({
                 </Button>
               )}
             </OrderPDF>
+            <PrintNFCeButton order={order} />
             <Button
               variant="bordered"
               color="default"

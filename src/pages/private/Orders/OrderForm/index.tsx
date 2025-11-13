@@ -144,7 +144,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       setSearchingPhone(true)
       try {
         const service = new GetAccounts({
-          filter: { phone, role: 'customer' },
+          filter: { search: phone, role: 'customer' },
           limit: 10
         })
 
@@ -519,7 +519,8 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                     </p>
                   </div>
                 </Radio>
-                <Radio value={'INDOOR'}>
+                {/* Temporariamente desabilitado - INDOOR e DINE_IN */}
+                {/* <Radio value={'INDOOR'}>
                   <div>
                     <p className="font-semibold">🍽️ Indoor (Consumo Local)</p>
                     <p className="text-small text-default-500">
@@ -534,7 +535,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                       Pedido para mesa no restaurante
                     </p>
                   </div>
-                </Radio>
+                </Radio> */}
               </RadioGroup>
             </div>
 
@@ -592,7 +593,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
                       }}
                       className="w-full"
                     >
-                      Usar "Consumidor Final"
+                      Usar &quot;Consumidor Final&quot;
                     </Button>
                   </div>
 

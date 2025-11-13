@@ -14,6 +14,7 @@ export const updateProductTemplateSchema = z.object({
     .union([z.coerce.number(), z.undefined()])
     .transform((val) => (val === undefined || isNaN(val) ? 0 : val)),
   sku: z.string().optional(),
+  ean: z.string().optional(),
   category_id: z.string().optional(),
   sub_category_id: z.string().optional(),
   description: z.string().optional().nullable(),

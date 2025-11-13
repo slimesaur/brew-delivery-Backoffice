@@ -21,6 +21,7 @@ const columns: Column<keyof ProductTemplate>[] = [
   { name: 'nome', uid: 'name' },
   { name: 'descrição', uid: 'description' },
   { name: 'sku', uid: 'sku' },
+  { name: 'ean', uid: 'ean' },
   { name: 'preço', uid: 'standard_price' },
   { name: 'status', uid: 'deleted_at' },
   { name: 'criado em', uid: 'created_at' },
@@ -251,6 +252,8 @@ export function Templates() {
           initialColumns={[
             'name',
             'attachment_url',
+            'sku',
+            'ean',
             'standard_price',
             'deleted_at',
             'actions'

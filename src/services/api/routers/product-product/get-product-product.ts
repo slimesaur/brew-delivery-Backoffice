@@ -10,6 +10,7 @@ import {
 export const getProductProductsSchema = paginationParamsSchema.extend({
   filter: z
     .object({
+      search: z.string().optional(),
       name: z.string().optional(),
       sku: z.string().optional(),
       category_id: z.string().optional(),

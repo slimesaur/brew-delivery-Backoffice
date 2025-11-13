@@ -61,7 +61,7 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
       ...prev,
       filter: {
         ...prev.filter,
-        name: textDebounce,
+        search: textDebounce,
         desactive: false,
         company_id: companyId
       }

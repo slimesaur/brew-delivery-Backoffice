@@ -2,6 +2,7 @@ export interface ProductTemplate {
   id: string
   name: string
   sku?: string
+  ean?: string
   description?: string
   sequence?: number
   attachment_url?: string

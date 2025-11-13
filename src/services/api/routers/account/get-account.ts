@@ -10,6 +10,7 @@ import {
 export const getAccountsSchema = paginationParamsSchema.extend({
   filter: z
     .object({
+      search: z.string().optional(),
       name: z.string().optional(),
       document: z.string().optional(),
       phone: z.string().optional(),

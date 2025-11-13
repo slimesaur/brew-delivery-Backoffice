@@ -51,8 +51,7 @@ export function CustomerSearchModal({
     try {
       const service = new GetAccounts({
         filter: {
-          phone: searchTerm,
-          email: searchTerm,
+          search: searchTerm,
           role: 'customer'
         },
         limit: 10
