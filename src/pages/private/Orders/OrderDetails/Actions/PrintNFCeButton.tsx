@@ -45,7 +45,6 @@ export function PrintNFCeButton({ order }: Props) {
   return (
     <Button
       variant="bordered"
-      color="secondary"
       onPress={handlePrintNFCe}
       startContent={<PrinterIcon className="size-4" />}
     >
