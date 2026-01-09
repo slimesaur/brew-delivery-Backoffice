@@ -31,7 +31,10 @@ export function StepSection({
       : 'bg-default-50'
 
   return (
-    <div id={stepId} className={`relative rounded-lg border ${borderClass}`}>
+    <div
+      id={stepId}
+      className={`relative rounded-lg border ${borderClass} w-full`}
+    >
       {/* Header da seção */}
       <div
         className={`flex items-center gap-3 rounded-t-lg px-4 py-3 ${headerBgClass}`}

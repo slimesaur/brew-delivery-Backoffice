@@ -615,7 +615,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
         }
       >
         <Form
-          className="flex size-full flex-col"
+          className="flex size-full flex-col items-center"
           validationBehavior="native"
           validationErrors={errors}
         >
@@ -634,7 +634,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
           </div>
 
           {/* All Steps in Vertical Scroll */}
-          <div className="flex flex-1 flex-col gap-4 py-4">
+          <div className="flex w-full flex-1 flex-col gap-4 py-4">
             {/* Step 1: Store Selection */}
             {visibleSteps.some((s) => s.id === 'store') && (
               <StepSection
