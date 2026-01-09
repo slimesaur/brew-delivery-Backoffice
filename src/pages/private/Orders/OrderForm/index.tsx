@@ -611,6 +611,10 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
               setValue('recipient_phone', '00000000000')
             }}
             isManualCustomer={isManualCustomer}
+            recipientDocument={values.recipient_document}
+            onRecipientDocumentChange={(value) =>
+              setValue('recipient_document', value)
+            }
           />
         }
       >

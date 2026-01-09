@@ -20,6 +20,9 @@ interface WizardFooterProps {
   onOpenCustomerModal: () => void
   onUseManualCustomer: () => void
   isManualCustomer: boolean
+  // CPF field
+  recipientDocument: string
+  onRecipientDocumentChange: (value: string) => void
 }
 
 export function WizardFooter({
@@ -36,7 +39,9 @@ export function WizardFooter({
   onClearCustomer,
   onOpenCustomerModal,
   onUseManualCustomer,
-  isManualCustomer
+  isManualCustomer,
+  recipientDocument,
+  onRecipientDocumentChange
 }: WizardFooterProps) {
   const hasCustomer = selectedCustomer || isManualCustomer
   const isPhoneRequired = deliveryType === 'DELIVERY'
@@ -104,6 +109,17 @@ export function WizardFooter({
           </>
         )}
       </div>
+
+      {/* CPF Field - shown when customer is selected */}
+      {hasCustomer && (
+        <Input
+          label="CPF na Nota"
+          placeholder="000.000.000-00"
+          value={recipientDocument}
+          onChange={(e) => onRecipientDocumentChange(e.target.value)}
+          description="Opcional - CPF para emissão da nota fiscal"
+        />
+      )}
 
       {/* Order Summary Row */}
       <div className="flex items-center justify-between gap-4">
