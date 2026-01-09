@@ -27,17 +27,15 @@ export class GetIntegrations extends Api<
 
   protected request: RequestType = async (parsed) => {
     const { company_id, provider, deleted } = parsed
-    const searchParams = new URLSearchParams()
-
-    if (provider) searchParams.set('provider', provider)
-
-    if (deleted) searchParams.set('deleted', deleted)
-
-    const params = searchParams.toString()
-    const query = params ? `?${params}` : ''
 
     const { data } = await this.api.get<GetIntegrationsResponse>(
-      `/companies/${company_id}/integrations${query}`
+      `/companies/${company_id}/integrations`,
+      {
+        params: {
+          provider,
+          deleted
+        }
+      }
     )
 
     return right(data)

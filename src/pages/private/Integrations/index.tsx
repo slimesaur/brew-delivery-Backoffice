@@ -157,13 +157,11 @@ export function Integrations() {
     [toggleIntegration, showActive]
   )
 
-  // Após salvar, fecha o formulário e recarrega
   const handleSaveIntegration = useCallback(async () => {
     onFormClose()
     await fetchIntegrations({ deleted: showActive ? undefined : 'all' })
   }, [onFormClose, fetchIntegrations, showActive])
 
-  // Alterna entre mostrar apenas ativos ou todos
   const handleToggleActive = useCallback(
     async (active: boolean) => {
       setShowActive(active)
