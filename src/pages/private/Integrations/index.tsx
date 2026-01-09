@@ -37,9 +37,10 @@ const statusLabelMap: Record<IntegrationStatus, string> = {
   ERROR: 'Erro'
 }
 
-// Tipo para a linha da tabela (integração do banco + ícone do registry)
+// Tipo para a linha da tabela (integração do banco + ícone do registry + deleted_at para Table)
 interface IntegrationRow extends Integration {
   icon: string
+  deleted_at?: string
 }
 
 type IntegrationColumnKey =
@@ -76,7 +77,7 @@ export function Integrations() {
     integrations,
     loading: isLoadingIntegrations,
     fetchIntegrations,
-    deleteIntegration
+    toggleIntegration
   } = useIntegrations(companyId)
 
   const [company, setCompany] = useState<Company | null>(null)
@@ -129,23 +130,28 @@ export function Integrations() {
     [onFormOpen]
   )
 
-  // Exclui uma integração
-  const handleDeleteIntegration = useCallback(
+  // Ativa/Desativa uma integração
+  const handleToggleIntegration = useCallback(
     async (integration: IntegrationRow) => {
+      const isInactive = integration.status === 'INACTIVE'
+      const action = isInactive ? 'ativar' : 'desativar'
+
       const confirmed = window.confirm(
-        `Deseja realmente excluir a integração "${integration.name}"?`
+        `Deseja realmente ${action} a integração "${integration.name}"?`
       )
 
       if (!confirmed) return
 
       try {
-        await deleteIntegration(integration.id)
-        toast.success('Integração excluída com sucesso!')
+        await toggleIntegration(integration.id)
+        toast.success(
+          `Integração ${isInactive ? 'ativada' : 'desativada'} com sucesso!`
+        )
       } catch {
         // Erro já tratado no hook
       }
     },
-    [deleteIntegration]
+    [toggleIntegration]
   )
 
   // Após salvar, fecha o formulário e recarrega
@@ -190,10 +196,13 @@ export function Integrations() {
   }, [companyId, fetchIntegrations])
 
   // Dados da tabela: integrações do banco + lookup do ícone
+  // deleted_at é usado pelo Table para mostrar ícone de ativar/desativar
   const tableData: IntegrationRow[] = useMemo(() => {
     return integrations.map((integration) => ({
       ...integration,
-      icon: getIntegrationConfig(integration.provider as any)?.icon || '📦'
+      icon: getIntegrationConfig(integration.provider as any)?.icon || '📦',
+      deleted_at:
+        integration.status === 'INACTIVE' ? integration.updated_at : undefined
     }))
   }, [integrations])
 
@@ -288,7 +297,7 @@ export function Integrations() {
         hideColumns
         onNew={handleNewIntegration}
         onEdit={handleEditIntegration}
-        onDelete={handleDeleteIntegration}
+        onDelete={handleToggleIntegration}
       />
 
       {/* Modal de seleção de tipo */}

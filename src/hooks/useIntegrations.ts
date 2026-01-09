@@ -14,7 +14,7 @@ import {
   GetIntegration,
   CreateIntegration,
   UpdateIntegration,
-  DeleteIntegration,
+  ToggleIntegration,
   GetOAuthUrl,
   AuthenticateIntegration,
   GetIntegrationStatus,
@@ -152,12 +152,12 @@ export function useIntegrations(companyId: string) {
     [companyId, fetchIntegrations]
   )
 
-  const deleteIntegration = useCallback(
+  const toggleIntegration = useCallback(
     async (integrationId: string) => {
       setLoading(true)
 
       try {
-        const service = new DeleteIntegration({
+        const service = new ToggleIntegration({
           company_id: companyId,
           integration_id: integrationId
         })
@@ -166,6 +166,8 @@ export function useIntegrations(companyId: string) {
 
         if (result.isRight()) {
           await fetchIntegrations()
+
+          return result.value
         } else {
           const [message] = result.value.toFormattedToast()
           setError(message)
@@ -286,7 +288,7 @@ export function useIntegrations(companyId: string) {
     getIntegrationByProvider,
     createIntegration,
     updateIntegration,
-    deleteIntegration,
+    toggleIntegration,
     getAuthUrl,
     authenticate,
     getStatus,
