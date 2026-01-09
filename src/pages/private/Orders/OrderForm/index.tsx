@@ -617,26 +617,24 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
             }
           />
         }
+        header={
+          <StepProgressBar
+            steps={visibleSteps}
+            currentStepId={
+              visibleSteps.find((s) => !completedSteps.has(s.id))?.id ||
+              visibleSteps[visibleSteps.length - 1]?.id
+            }
+            completedSteps={completedSteps}
+            isStepAccessible={isStepAccessible}
+            onStepClick={handleStepClick}
+          />
+        }
       >
         <Form
-          className="flex size-full flex-col items-center"
+          className="flex size-full flex-col items-center pt-10"
           validationBehavior="native"
           validationErrors={errors}
         >
-          {/* Step Progress Bar - Fixed */}
-          <div className="sticky top-0 z-20 -mx-4 border-b bg-content1">
-            <StepProgressBar
-              steps={visibleSteps}
-              currentStepId={
-                visibleSteps.find((s) => !completedSteps.has(s.id))?.id ||
-                visibleSteps[visibleSteps.length - 1]?.id
-              }
-              completedSteps={completedSteps}
-              isStepAccessible={isStepAccessible}
-              onStepClick={handleStepClick}
-            />
-          </div>
-
           {/* All Steps in Vertical Scroll */}
           <div className="flex w-full flex-1 flex-col gap-4 py-4">
             {/* Step 1: Store Selection */}
