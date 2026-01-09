@@ -1,11 +1,24 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Button, Input, Autocomplete, AutocompleteItem } from '@heroui/react'
+import {
+  Button,
+  Input,
+  Autocomplete,
+  AutocompleteItem,
+  useDisclosure
+} from '@heroui/react'
 import { useInfiniteScroll } from '@heroui/use-infinite-scroll'
 import { PlusIcon, TrashIcon } from '@heroicons/react/24/solid'
+import { toast } from 'react-toastify'
 
-import { GetProductProducts } from 'services/api'
+import {
+  CreateProductProduct,
+  GetProductProducts,
+  ToggleProductProduct
+} from 'services/api'
+import { ModalDelete } from 'components/Modal/Delete'
 import { Amount } from 'utils'
 import { useDebounce, useEffectIgnoreFirst, useServiceList } from 'hooks'
+import { ProductProduct } from 'dtos'
 
 interface OrderLine {
   product_id: string
@@ -28,6 +41,15 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
   const [selectedProductId, setSelectedProductId] = useState<string>('')
   const [quantity, setQuantity] = useState<number>(1)
   const [unitPrice, setUnitPrice] = useState<number>(0)
+
+  const [pendingInactiveProduct, setPendingInactiveProduct] =
+    useState<ProductProduct | null>(null)
+
+  const {
+    isOpen: isActivateModalOpen,
+    onOpen: onActivateModalOpen,
+    onOpenChange: onActivateModalOpenChange
+  } = useDisclosure()
 
   const {
     data: products,
@@ -68,11 +90,7 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
     }))
   }, [textDebounce])
 
-  const handleAddProduct = () => {
-    const product = products.find((p) => p.id === selectedProductId)
-
-    if (!product) return
-
+  const addProductToLines = (product: (typeof products)[0]) => {
     const subtotal = quantity * unitPrice
 
     const newLine: OrderLine = {
@@ -89,6 +107,61 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
     setSelectedProductId('')
     setQuantity(1)
     setUnitPrice(0)
+  }
+
+  const handleActivateAndAdd = async () => {
+    if (!pendingInactiveProduct) return
+
+    let result
+
+    if (
+      pendingInactiveProduct.id === pendingInactiveProduct.product_template_id
+    ) {
+      const service = new CreateProductProduct({
+        price: 0,
+        product_template_id: pendingInactiveProduct.id,
+        active: true,
+        company_id: companyId
+      })
+
+      result = await service.execute()
+    } else {
+      const service = new ToggleProductProduct({
+        product_product_id: pendingInactiveProduct.id
+      })
+      result = await service.execute()
+    }
+
+    if (result.isLeft()) {
+      toast.error('Erro ao ativar o produto')
+      setPendingInactiveProduct(null)
+
+      return
+    }
+
+    const product = products.find((p) => p.id === pendingInactiveProduct.id)
+
+    if (product) {
+      addProductToLines(product)
+    }
+
+    toast.success('Produto ativado com sucesso')
+    setPendingInactiveProduct(null)
+  }
+
+  const handleAddProduct = () => {
+    const product = products.find((p) => p.id === selectedProductId)
+
+    if (!product) return
+
+    if (!product.active) {
+      setPendingInactiveProduct(product)
+      onActivateModalOpen()
+
+      return
+    }
+
+    addProductToLines(product)
   }
 
   const handleRemoveLine = (index: number) => {
@@ -119,6 +192,64 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
 
   return (
     <div className="flex flex-col gap-4">
+      {lines.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <p className="font-semibold">Produtos Adicionados</p>
+            <p className="text-small text-default-500">
+              {lines.length} produto(s)
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {lines.map((line, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-between rounded-lg border p-3"
+              >
+                <div className="flex-1">
+                  <p className="font-semibold">{line.name}</p>
+                  <p className="text-small text-default-500">SKU: {line.sku}</p>
+                  <p className="text-small">
+                    {new Amount({ amount: line.unit_price }).formatted} x{' '}
+                    {line.quantity} ={' '}
+                    {new Amount({ amount: line.subtotal }).formatted}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    size="sm"
+                    value={String(line.quantity)}
+                    onValueChange={(v) =>
+                      handleUpdateQuantity(index, Number(v) || 0)
+                    }
+                    min="1"
+                    className="w-20"
+                  />
+
+                  <Button
+                    size="sm"
+                    color="danger"
+                    variant="light"
+                    isIconOnly
+                    onPress={() => handleRemoveLine(index)}
+                  >
+                    <TrashIcon className="size-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-end border-t p-3">
+            <p className="text-lg font-semibold">
+              Subtotal: {new Amount({ amount: total }).formatted}
+            </p>
+          </div>
+        </div>
+      )}
       <div className="flex flex-col gap-3 rounded-lg border p-4">
         <p className="font-semibold">Adicionar Produto</p>
 
@@ -193,64 +324,14 @@ export function ProductLinesList({ companyId, lines, onChange }: Props) {
         </Button>
       </div>
 
-      {lines.length > 0 && (
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <p className="font-semibold">Produtos Adicionados</p>
-            <p className="text-small text-default-500">
-              {lines.length} produto(s)
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            {lines.map((line, index) => (
-              <div
-                key={index}
-                className="flex items-center justify-between rounded-lg border p-3"
-              >
-                <div className="flex-1">
-                  <p className="font-semibold">{line.name}</p>
-                  <p className="text-small text-default-500">SKU: {line.sku}</p>
-                  <p className="text-small">
-                    {new Amount({ amount: line.unit_price }).formatted} x{' '}
-                    {line.quantity} ={' '}
-                    {new Amount({ amount: line.subtotal }).formatted}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Input
-                    type="number"
-                    size="sm"
-                    value={String(line.quantity)}
-                    onValueChange={(v) =>
-                      handleUpdateQuantity(index, Number(v) || 0)
-                    }
-                    min="1"
-                    className="w-20"
-                  />
-
-                  <Button
-                    size="sm"
-                    color="danger"
-                    variant="light"
-                    isIconOnly
-                    onPress={() => handleRemoveLine(index)}
-                  >
-                    <TrashIcon className="size-4" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-end border-t p-3">
-            <p className="text-lg font-semibold">
-              Subtotal: {new Amount({ amount: total }).formatted}
-            </p>
-          </div>
-        </div>
-      )}
+      <ModalDelete
+        isOpen={isActivateModalOpen}
+        onOpenChange={onActivateModalOpenChange}
+        status="active"
+        name={pendingInactiveProduct?.name || ''}
+        customMessage={`O produto "${pendingInactiveProduct?.name}" está inativo. Deseja ativá-lo para adicionar ao pedido?`}
+        onConfirm={handleActivateAndAdd}
+      />
     </div>
   )
 }
