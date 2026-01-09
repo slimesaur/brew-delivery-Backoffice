@@ -82,6 +82,7 @@ export function Integrations() {
 
   const [company, setCompany] = useState<Company | null>(null)
   const [isLoadingCompany, setIsLoadingCompany] = useState(true)
+  const [showActive, setShowActive] = useState(true)
 
   const [selectedIntegrationType, setSelectedIntegrationType] = useState<
     string | null
@@ -143,7 +144,9 @@ export function Integrations() {
       if (!confirmed) return
 
       try {
-        await toggleIntegration(integration.id)
+        await toggleIntegration(integration.id, {
+          deleted: showActive ? undefined : 'all'
+        })
         toast.success(
           `Integração ${isInactive ? 'ativada' : 'desativada'} com sucesso!`
         )
@@ -151,14 +154,23 @@ export function Integrations() {
         // Erro já tratado no hook
       }
     },
-    [toggleIntegration]
+    [toggleIntegration, showActive]
   )
 
   // Após salvar, fecha o formulário e recarrega
   const handleSaveIntegration = useCallback(async () => {
     onFormClose()
-    await fetchIntegrations()
-  }, [onFormClose, fetchIntegrations])
+    await fetchIntegrations({ deleted: showActive ? undefined : 'all' })
+  }, [onFormClose, fetchIntegrations, showActive])
+
+  // Alterna entre mostrar apenas ativos ou todos
+  const handleToggleActive = useCallback(
+    async (active: boolean) => {
+      setShowActive(active)
+      await fetchIntegrations({ deleted: active ? undefined : 'all' })
+    },
+    [fetchIntegrations]
+  )
 
   useEffect(() => {
     const getCompany = async () => {
@@ -298,6 +310,7 @@ export function Integrations() {
         onNew={handleNewIntegration}
         onEdit={handleEditIntegration}
         onDelete={handleToggleIntegration}
+        onToggleActive={handleToggleActive}
       />
 
       {/* Modal de seleção de tipo */}

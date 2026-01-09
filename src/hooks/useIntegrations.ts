@@ -41,14 +41,15 @@ export function useIntegrations(companyId: string) {
   const [error, setError] = useState<string | null>(null)
 
   const fetchIntegrations = useCallback(
-    async (provider?: string) => {
+    async (options?: { provider?: string; deleted?: 'true' | 'all' }) => {
       setLoading(true)
       setError(null)
 
       try {
         const service = new GetIntegrations({
           company_id: companyId,
-          provider
+          provider: options?.provider,
+          deleted: options?.deleted
         })
 
         const result = await service.execute()
@@ -153,7 +154,10 @@ export function useIntegrations(companyId: string) {
   )
 
   const toggleIntegration = useCallback(
-    async (integrationId: string) => {
+    async (
+      integrationId: string,
+      fetchOptions?: { deleted?: 'true' | 'all' }
+    ) => {
       setLoading(true)
 
       try {
@@ -165,7 +169,7 @@ export function useIntegrations(companyId: string) {
         const result = await service.execute()
 
         if (result.isRight()) {
-          await fetchIntegrations()
+          await fetchIntegrations(fetchOptions)
 
           return result.value
         } else {
