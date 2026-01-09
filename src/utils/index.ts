@@ -11,6 +11,7 @@ export * from './generateImageUrl'
 export * from './generate-coupon-description'
 
 // formats
+export * from './formatCPF'
 export * from './formatDate'
 export * from './formatDocument'
 export * from './formatPhone'

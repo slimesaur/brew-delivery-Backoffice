@@ -2,13 +2,14 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
-import { ProviderConfiguration } from 'dtos/models/integrations'
+import { IntegrationsResponse } from 'dtos/models/integrations'
 
 export const getIntegrationsSchema = z.object({
-  company_id: z.string().uuid()
+  company_id: z.string().uuid(),
+  provider: z.string().optional()
 })
 
-type GetIntegrationsResponse = ProviderConfiguration[]
+type GetIntegrationsResponse = IntegrationsResponse
 
 type RequestType = Api<
   GetIntegrationsSchema,
@@ -24,8 +25,11 @@ export class GetIntegrations extends Api<
   protected schema = getIntegrationsSchema
 
   protected request: RequestType = async (parsed) => {
+    const { company_id, provider } = parsed
+    const params = provider ? `?provider=${provider}` : ''
+
     const { data } = await this.api.get<GetIntegrationsResponse>(
-      `/companies/${parsed.company_id}/integrations`
+      `/companies/${company_id}/integrations${params}`
     )
 
     return right(data)

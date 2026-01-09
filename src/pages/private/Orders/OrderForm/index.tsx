@@ -1,18 +1,9 @@
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useMemo } from 'react'
 import { toast } from 'react-toastify'
-import {
-  Form,
-  useDisclosure,
-  Button,
-  Divider,
-  Select as HeroSelect,
-  SelectItem,
-  RadioGroup,
-  Radio
-} from '@heroui/react'
+import { Form, useDisclosure, Button } from '@heroui/react'
 import { useNavigate } from 'react-router-dom'
 
-import { Drawer, Input, Checkbox, CustomerSearchModal } from 'components'
+import { Drawer, CustomerSearchModal } from 'components'
 import { useForm, useDebounce } from 'hooks'
 import { Account, Company, DeliveryType } from 'dtos'
 import { Amount } from 'utils'
@@ -24,12 +15,22 @@ import {
   createOrderSchema,
   CreateOrderSchema,
   GetCompanies,
-  GetAccounts
+  GetAccounts,
+  ToggleProductProduct
 } from 'services/api'
+import { AppError } from 'errors'
 
-import { ProductLinesList } from './ProductLinesList'
-import { CouponsList } from './CouponsList'
-import { AddressForm } from './AddressForm'
+import { useOrderWizard } from './useOrderWizard'
+import { StepProgressBar } from './StepProgressBar'
+import { WizardFooter } from './WizardFooter'
+import { StepSection } from './StepSection'
+import {
+  StoreStep,
+  OrderTypeStep,
+  DeliveryStep,
+  ProductsStep,
+  SummaryStep
+} from './steps'
 
 interface Props {
   isOpen: boolean
@@ -47,6 +48,88 @@ interface OrderLine {
 }
 
 type CreateOrderPaymentMethod = 'CREDIT_CARD' | 'PIX' | 'ON_DELIVERY'
+
+interface OrderErrorDetails {
+  code: 'PRODUCT_NOT_FOUND' | 'PRODUCT_DEACTIVATED' | 'OUT_OF_DELIVERY_RANGE'
+  lineId?: string
+  productId?: string
+  productName?: string
+  latitude?: number
+  longitude?: number
+}
+
+const handleOrderError = async (error: AppError): Promise<boolean> => {
+  const details = error.metadata as OrderErrorDetails | undefined
+
+  if (!details?.code) {
+    return false
+  }
+
+  switch (details.code) {
+    case 'PRODUCT_DEACTIVATED':
+      toast.error(
+        `O produto "${details.productName}" está desativado para esta loja.`,
+        {
+          autoClose: false,
+          closeOnClick: false
+        }
+      )
+
+      toast(
+        ({ closeToast }) => (
+          <div className="flex flex-col gap-2">
+            <span>Deseja ativar o produto?</span>
+            <Button
+              size="sm"
+              color="primary"
+              onPress={async () => {
+                const loadingId = toast.loading('Ativando produto...')
+
+                const service = new ToggleProductProduct({
+                  product_product_id: details.productId!
+                })
+
+                const result = await service.execute()
+
+                toast.dismiss(loadingId)
+
+                if (result.isRight()) {
+                  toast.success(
+                    'Produto ativado! Tente criar o pedido novamente.'
+                  )
+                  closeToast?.()
+                } else {
+                  toast.error('Erro ao ativar produto')
+                }
+              }}
+            >
+              Ativar Produto
+            </Button>
+          </div>
+        ),
+        { autoClose: false, type: 'info' }
+      )
+
+      return true
+
+    case 'PRODUCT_NOT_FOUND':
+      toast.error(
+        `O produto "${details.productName}" não foi encontrado. Pode ter sido removido do catálogo.`
+      )
+
+      return true
+
+    case 'OUT_OF_DELIVERY_RANGE':
+      toast.error(
+        'O endereço informado está fora da área de entrega desta loja.'
+      )
+
+      return true
+
+    default:
+      return false
+  }
+}
 
 export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
   const {
@@ -107,10 +190,34 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     CreateOrderPaymentMethod | ''
   >('')
   const [isQuoting, setIsQuoting] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [useCustomDeliveryFee, setUseCustomDeliveryFee] = useState(false)
   const [deliveryType, setDeliveryType] = useState<DeliveryType>('DELIVERY')
   const [isManualCustomer, setIsManualCustomer] = useState(false)
-  const [manualCustomerCPF, setManualCustomerCPF] = useState('')
+
+  // Wizard hook
+  const wizardContext = useMemo(
+    () => ({
+      selectedCompany,
+      hasCompanyContext: !!company,
+      deliveryType,
+      linesCount: values.lines.length,
+      hasCoordinates: !!(values.latitude && values.longitude),
+      paymentMethod
+    }),
+    [
+      selectedCompany,
+      company,
+      deliveryType,
+      values.lines.length,
+      values.latitude,
+      values.longitude,
+      paymentMethod
+    ]
+  )
+
+  const { visibleSteps, completedSteps, isStepAccessible, isStepComplete } =
+    useOrderWizard(wizardContext)
 
   const debouncedPhone = useDebounce(phoneSearch, 500)
 
@@ -124,6 +231,15 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     }),
     500
   )
+
+  // Scroll to step when clicking on progress bar
+  const handleStepClick = useCallback((stepId: string) => {
+    const element = document.getElementById(stepId)
+
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [])
 
   const handleSelectCustomer = useCallback(
     (customer: Account) => {
@@ -276,17 +392,21 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
         }))
         setValue('lines', quotedLines as any, true)
       } else if (result.isLeft()) {
-        const [message, ...infos] = result.value.toFormattedToast()
+        const handled = await handleOrderError(result.value)
 
-        toast.error(message, {
-          data: result.value,
-          onClick: () => {
-            navigator.clipboard.writeText(result.value.toFormattedJSON())
-            toast.info('Erro copiado para a área de transferência')
-          }
-        })
+        if (!handled) {
+          const [message, ...infos] = result.value.toFormattedToast()
 
-        infos.forEach((info) => toast.error(info))
+          toast.error(message, {
+            data: result.value,
+            onClick: () => {
+              navigator.clipboard.writeText(result.value.toFormattedJSON())
+              toast.info('Erro copiado para a área de transferência')
+            }
+          })
+
+          infos.forEach((info) => toast.error(info))
+        }
       }
     } catch (error) {
       console.error('Error quoting order:', error)
@@ -363,6 +483,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       }
     ]
 
+    setIsSubmitting(true)
     const id = toast.loading('Criando pedido...')
 
     const service = new CreateOrder({
@@ -374,6 +495,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
     const result = await service.execute()
 
     toast.dismiss(id)
+    setIsSubmitting(false)
 
     if (result.isRight()) {
       toast.success('Pedido criado com sucesso!')
@@ -384,17 +506,21 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       updateItem(result.value)
       navigate(`/?order=${result.value.id}`)
     } else if (result.isLeft()) {
-      const [message, ...infos] = result.value.toFormattedToast()
+      const handled = await handleOrderError(result.value)
 
-      toast.error(message, {
-        data: result.value,
-        onClick: () => {
-          navigator.clipboard.writeText(result.value.toFormattedJSON())
-          toast.info('Erro copiado para a área de transferência')
-        }
-      })
+      if (!handled) {
+        const [message, ...infos] = result.value.toFormattedToast()
 
-      infos.forEach((info) => toast.error(info))
+        toast.error(message, {
+          data: result.value,
+          onClick: () => {
+            navigator.clipboard.writeText(result.value.toFormattedJSON())
+            toast.info('Erro copiado para a área de transferência')
+          }
+        })
+
+        infos.forEach((info) => toast.error(info))
+      }
     }
   }
 
@@ -409,9 +535,37 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       setUseCustomDeliveryFee(false)
       setDeliveryType('DELIVERY')
       setIsManualCustomer(false)
-      setManualCustomerCPF('')
     }
   }, [isOpen, reset])
+
+  // Handle delivery type change
+  const handleDeliveryTypeChange = (newType: DeliveryType) => {
+    setDeliveryType(newType)
+    setValue('delivery_type', newType)
+
+    if (newType !== 'DELIVERY' && deliveryType === 'DELIVERY') {
+      setValue('delivery_address', '')
+      setValue('delivery_number', '')
+      setValue('delivery_neighborhood', '')
+      setValue('delivery_city', '')
+      setValue('delivery_state', '')
+      setValue('delivery_postal_code', '')
+      setValue('latitude', 0)
+      setValue('longitude', 0)
+    }
+  }
+
+  // Check if all steps are complete for submit
+  const canSubmit = useMemo(() => {
+    return visibleSteps.every((step) => isStepComplete(step.id))
+  }, [visibleSteps, isStepComplete])
+
+  // Get step number for visible steps
+  const getStepNumber = (stepId: string) => {
+    const index = visibleSteps.findIndex((s) => s.id === stepId)
+
+    return index + 1
+  }
 
   return (
     <>
@@ -420,421 +574,203 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
         isOpen={isOpen}
         onOpenChange={onOpenChange}
         onClose={onClose}
-        onSubmit={handleSubmit(onSubmit)}
+        footer={
+          <WizardFooter
+            total={values.total}
+            itemCount={values.lines.length}
+            canSubmit={canSubmit}
+            isSubmitting={isSubmitting}
+            onSubmit={handleSubmit(onSubmit)}
+            deliveryType={deliveryType}
+            selectedCustomer={selectedCustomer}
+            phoneSearch={phoneSearch}
+            searchingPhone={searchingPhone}
+            onPhoneSearchChange={setPhoneSearch}
+            onClearCustomer={() => {
+              if (isManualCustomer) {
+                setIsManualCustomer(false)
+                setValue('client_name', '')
+                setValue('client_id', '')
+                setValue('contact_phone', '')
+                setValue('recipient_name', '')
+                setValue('recipient_phone', '')
+                setValue('recipient_document', '')
+              } else {
+                setSelectedCustomer(null)
+                setPhoneSearch('')
+                setPhoneResults([])
+              }
+            }}
+            onOpenCustomerModal={onCustomerModalOpen}
+            onUseManualCustomer={() => {
+              setIsManualCustomer(true)
+              setValue('client_name', 'Consumidor Final')
+              setValue('client_id', '')
+              setValue('contact_phone', '00000000000')
+              setValue('recipient_name', 'Consumidor Final')
+              setValue('recipient_phone', '00000000000')
+            }}
+            isManualCustomer={isManualCustomer}
+          />
+        }
       >
         <Form
-          className="size-full"
+          className="flex size-full flex-col"
           validationBehavior="native"
           validationErrors={errors}
-          onSubmit={handleSubmit(onSubmit)}
         >
-          <div className="flex w-full flex-col gap-6">
-            {/* Seção Loja */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">Loja</p>
-              {selectedCompany ? (
-                <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
-                  <div>
-                    <p className="font-semibold">{selectedCompany.name}</p>
-                    <p className="text-small text-default-500">
-                      {selectedCompany.cnpj}
-                    </p>
-                    <p className="text-small text-default-400">
-                      {selectedCompany.address},{' '}
-                      {selectedCompany.address_number}
-                    </p>
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="flat"
-                    onPress={() => setSelectedCompany(null)}
-                  >
-                    Alterar
-                  </Button>
-                </div>
-              ) : (
-                <HeroSelect
-                  label="Selecione a loja"
-                  placeholder="Digite o nome da loja"
-                  selectedKeys={[]}
-                  onSelectionChange={(keys) => {
-                    const key = Array.from(keys)[0] as string
-                    const selected = companies.find((c) => c.id === key)
+          {/* Step Progress Bar - Fixed */}
+          <div className="sticky top-0 z-20 -mx-4 border-b bg-content1">
+            <StepProgressBar
+              steps={visibleSteps}
+              currentStepId={
+                visibleSteps.find((s) => !completedSteps.has(s.id))?.id ||
+                visibleSteps[visibleSteps.length - 1]?.id
+              }
+              completedSteps={completedSteps}
+              isStepAccessible={isStepAccessible}
+              onStepClick={handleStepClick}
+            />
+          </div>
 
-                    if (selected) {
-                      setSelectedCompany(selected)
-                      setValue('company_id', selected.id)
-                    }
-                  }}
-                >
-                  {companies.map((c) => (
-                    <SelectItem key={c.id} value={c.id}>
-                      {c.name} - {c.cnpj}
-                    </SelectItem>
-                  ))}
-                </HeroSelect>
-              )}
-            </div>
-
-            <Divider />
-
-            {/* Seção Tipo de Entrega */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">
-                Tipo de Pedido
-              </p>
-              <RadioGroup
-                value={deliveryType}
-                onValueChange={(value) => {
-                  const newType = value as DeliveryType
-                  setDeliveryType(newType)
-                  setValue('delivery_type', newType)
-
-                  // Clear address fields if switching from DELIVERY to other type
-                  if (newType !== 'DELIVERY' && deliveryType === 'DELIVERY') {
-                    setValue('delivery_address', '')
-                    setValue('delivery_number', '')
-                    setValue('delivery_neighborhood', '')
-                    setValue('delivery_city', '')
-                    setValue('delivery_state', '')
-                    setValue('delivery_postal_code', '')
-                    setValue('latitude', 0)
-                    setValue('longitude', 0)
-                  }
-                }}
+          {/* All Steps in Vertical Scroll */}
+          <div className="flex flex-1 flex-col gap-4 py-4">
+            {/* Step 1: Store Selection */}
+            {visibleSteps.some((s) => s.id === 'store') && (
+              <StepSection
+                stepId="store"
+                title="Seleção de Loja"
+                stepNumber={getStepNumber('store')}
+                isComplete={isStepComplete('store')}
+                isAccessible={isStepAccessible('store')}
               >
-                <Radio value={'DELIVERY'}>
-                  <div>
-                    <p className="font-semibold">🚚 Delivery (Entrega)</p>
-                    <p className="text-small text-default-500">
-                      Pedido será entregue no endereço do cliente
-                    </p>
-                  </div>
-                </Radio>
-                <Radio value={'TAKEOUT'}>
-                  <div>
-                    <p className="font-semibold">🏪 Takeout (Retirada)</p>
-                    <p className="text-small text-default-500">
-                      Cliente retira o pedido na loja
-                    </p>
-                  </div>
-                </Radio>
-                {/* Temporariamente desabilitado - INDOOR e DINE_IN */}
-                {/* <Radio value={'INDOOR'}>
-                  <div>
-                    <p className="font-semibold">🍽️ Indoor (Consumo Local)</p>
-                    <p className="text-small text-default-500">
-                      Pedido será consumido no local
-                    </p>
-                  </div>
-                </Radio>
-                <Radio value={'DINE_IN'}>
-                  <div>
-                    <p className="font-semibold">🪑 Dine In (Mesa)</p>
-                    <p className="text-small text-default-500">
-                      Pedido para mesa no restaurante
-                    </p>
-                  </div>
-                </Radio> */}
-              </RadioGroup>
-            </div>
-
-            <Divider />
-
-            {/* Seção Cliente */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">
-                Cliente
-                {deliveryType === 'DELIVERY' && (
-                  <span className="ml-1 text-danger">*</span>
-                )}
-              </p>
-              {!selectedCustomer && !isManualCustomer ? (
-                <div className="flex flex-col gap-3">
-                  <div className="flex gap-2">
-                    <Input
-                      className="flex-1"
-                      label="Telefone do Cliente"
-                      placeholder="Digite o telefone"
-                      value={phoneSearch}
-                      onChange={(e) => setPhoneSearch(e.target.value)}
-                      description="Digite o telefone para buscar o cliente"
-                      isDisabled={isManualCustomer}
-                      endContent={
-                        searchingPhone && (
-                          <div className="pointer-events-none flex items-center">
-                            <span className="text-small text-default-400">
-                              Buscando...
-                            </span>
-                          </div>
-                        )
-                      }
-                    />
-                    <Button
-                      variant="flat"
-                      onPress={onCustomerModalOpen}
-                      className="mt-1"
-                    >
-                      Busca Avançada
-                    </Button>
-                  </div>
-
-                  <div className="flex gap-2">
-                    <Button
-                      variant="flat"
-                      color="secondary"
-                      onPress={() => {
-                        setIsManualCustomer(true)
-                        setValue('client_name', 'Consumidor Final')
-                        setValue('client_id', '')
-                        setValue('contact_phone', '00000000000')
-                        setValue('recipient_name', 'Consumidor Final')
-                        setValue('recipient_phone', '00000000000')
-                      }}
-                      className="w-full"
-                    >
-                      Usar &quot;Consumidor Final&quot;
-                    </Button>
-                  </div>
-
-                  {phoneSearch &&
-                    !searchingPhone &&
-                    phoneResults.length === 0 &&
-                    debouncedPhone.length >= 8 && (
-                      <p className="text-small text-default-500">
-                        Nenhum cliente encontrado com este telefone
-                      </p>
-                    )}
-                </div>
-              ) : isManualCustomer ? (
-                <div className="rounded-lg border bg-default-50 p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <div>
-                      <p className="text-lg font-semibold">Consumidor Final</p>
-                      <p className="text-small text-default-500">
-                        Cliente não identificado
-                      </p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="flat"
-                      onPress={() => {
-                        setIsManualCustomer(false)
-                        setManualCustomerCPF('')
-                        setValue('client_name', '')
-                        setValue('client_id', '')
-                        setValue('contact_phone', '')
-                        setValue('recipient_name', '')
-                        setValue('recipient_phone', '')
-                        setValue('recipient_document', '')
-                      }}
-                    >
-                      Alterar
-                    </Button>
-                  </div>
-                  <Input
-                    label="CPF (opcional)"
-                    placeholder="000.000.000-00"
-                    value={manualCustomerCPF}
-                    onChange={(e) => {
-                      setManualCustomerCPF(e.target.value)
-                      setValue('recipient_document', e.target.value)
-                    }}
-                    description="Informe o CPF caso o cliente queira identificar-se"
-                  />
-                </div>
-              ) : (
-                selectedCustomer && (
-                  <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
-                    <div>
-                      <p className="text-lg font-semibold">
-                        {selectedCustomer.name}
-                      </p>
-                      <p className="text-small text-default-500">
-                        Telefone: {selectedCustomer.phone}
-                      </p>
-                    </div>
-                    <Button
-                      size="sm"
-                      variant="flat"
-                      onPress={() => {
-                        setSelectedCustomer(null)
-                        setPhoneSearch('')
-                        setPhoneResults([])
-                      }}
-                    >
-                      Alterar
-                    </Button>
-                  </div>
-                )
-              )}
-            </div>
-
-            <Divider />
-
-            {/* Seção Produtos */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">Produtos</p>
-              <ProductLinesList
-                companyId={selectedCompany?.id}
-                lines={values.lines.map((l: any) => ({
-                  product_id: l.product_id,
-                  name: l.name || '',
-                  sku: l.sku || '',
-                  quantity: l.quantity,
-                  unit_price: new Amount({
-                    amount: l.unit_price,
-                    isInteger: true
-                  }).float,
-                  subtotal: new Amount({ amount: l.subtotal, isInteger: true })
-                    .float
-                }))}
-                onChange={handleLinesChange}
-              />
-            </div>
-
-            <Divider />
-
-            {/* Seção Cupons */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">
-                Cupons de Desconto
-              </p>
-              <CouponsList
-                companyId={selectedCompany?.id}
-                coupons={values.coupons.map((c: any) => ({
-                  coupon_id: c.coupon_id,
-                  code: c.code || '',
-                  name: c.name || '',
-                  type: c.type,
-                  total: c.total
-                }))}
-                onChange={handleCouponsChange}
-              />
-            </div>
-
-            <Divider />
-
-            {/* Seção Endereço de Entrega - Apenas para DELIVERY */}
-            {deliveryType === 'DELIVERY' && (
-              <>
-                <div>
-                  <p className="mb-3 flex self-start font-semibold">
-                    Endereço de Entrega
-                    <span className="ml-1 text-danger">*</span>
-                  </p>
-                  <AddressForm
-                    values={{
-                      delivery_address: values.delivery_address,
-                      delivery_number: values.delivery_number,
-                      delivery_neighborhood: values.delivery_neighborhood,
-                      delivery_city: values.delivery_city,
-                      delivery_state: values.delivery_state,
-                      delivery_postal_code: values.delivery_postal_code,
-                      latitude: values.latitude,
-                      longitude: values.longitude
-                    }}
-                    onChange={onChange}
-                    setValue={setValue}
-                    errors={errors}
-                    onCoordinatesChange={(lat, lng) => {
-                      setValue('latitude', lat, true)
-                      setValue('longitude', lng, true)
-                    }}
-                    isRequired={true}
-                  />
-                </div>
-
-                <Divider />
-              </>
+                <StoreStep
+                  selectedCompany={selectedCompany}
+                  companies={companies}
+                  onSelectCompany={(comp) => {
+                    setSelectedCompany(comp)
+                    setValue('company_id', comp.id)
+                  }}
+                  onClearCompany={() => setSelectedCompany(null)}
+                />
+              </StepSection>
             )}
 
-            {/* Seção Valores */}
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <p className="flex self-start font-semibold">Valores</p>
-                {isQuoting && (
-                  <span className="text-small text-default-400">
-                    Calculando frete...
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-col gap-3">
-                <div className="flex w-full flex-row gap-3">
-                  {/* Taxa de Entrega - Apenas para DELIVERY */}
-                  {deliveryType === 'DELIVERY' && (
-                    <div className="flex flex-1 flex-col gap-2">
-                      <Input
-                        type="number"
-                        name="delivery_fee"
-                        label="Taxa de Entrega"
-                        value={String(values.delivery_fee || 0)}
-                        onChange={onChange('delivery_fee')}
-                        startContent={<span className="text-small">R$</span>}
-                        isDisabled={isQuoting}
-                      />
-                      <Checkbox
-                        isSelected={useCustomDeliveryFee}
-                        onValueChange={(checked) => {
-                          setUseCustomDeliveryFee(checked)
-                          setValue('use_custom_delivery_fee', checked)
-                        }}
-                      >
-                        Editar frete manualmente
-                      </Checkbox>
-                    </div>
-                  )}
-
-                  <Input
-                    type="number"
-                    name="discount"
-                    label="Desconto"
-                    value={String(values.discount || 0)}
-                    onChange={onChange('discount')}
-                    startContent={<span className="text-small">R$</span>}
-                    className="flex-1"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between rounded-lg border bg-default-50 p-4">
-                  <span className="font-semibold">Total</span>
-                  <span className="text-xl font-bold">
-                    {new Amount({ amount: values.total }).formatted}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <Divider />
-
-            {/* Seção Pagamento */}
-            <div>
-              <p className="mb-3 flex self-start font-semibold">
-                Forma de Pagamento
-              </p>
-              <HeroSelect
-                isRequired
-                label="Método de Pagamento"
-                placeholder="Selecione o método"
-                selectedKeys={paymentMethod ? [paymentMethod] : []}
-                onSelectionChange={(keys) => {
-                  const selected = Array.from(
-                    keys
-                  )[0] as CreateOrderPaymentMethod
-                  setPaymentMethod(selected)
-                }}
+            {/* Step 2: Order Type */}
+            {visibleSteps.some((s) => s.id === 'type') && (
+              <StepSection
+                stepId="type"
+                title="Tipo de Pedido"
+                stepNumber={getStepNumber('type')}
+                isComplete={isStepComplete('type')}
+                isAccessible={isStepAccessible('type')}
               >
-                <SelectItem key="CREDIT_CARD" value="CREDIT_CARD">
-                  Cartão de Crédito
-                </SelectItem>
-                <SelectItem key="PIX" value="PIX">
-                  PIX
-                </SelectItem>
-                <SelectItem key="ON_DELIVERY" value="ON_DELIVERY">
-                  Pagar na Entrega
-                </SelectItem>
-              </HeroSelect>
-            </div>
+                <OrderTypeStep
+                  deliveryType={deliveryType}
+                  onDeliveryTypeChange={handleDeliveryTypeChange}
+                />
+              </StepSection>
+            )}
+
+            {/* Step 3: Delivery Data (only for DELIVERY) */}
+            {visibleSteps.some((s) => s.id === 'delivery') && (
+              <StepSection
+                stepId="delivery"
+                title="Endereço de Entrega"
+                stepNumber={getStepNumber('delivery')}
+                isComplete={isStepComplete('delivery')}
+                isAccessible={isStepAccessible('delivery')}
+              >
+                <DeliveryStep
+                  addressValues={{
+                    delivery_address: values.delivery_address,
+                    delivery_number: values.delivery_number,
+                    delivery_neighborhood: values.delivery_neighborhood,
+                    delivery_city: values.delivery_city,
+                    delivery_state: values.delivery_state,
+                    delivery_postal_code: values.delivery_postal_code,
+                    latitude: values.latitude,
+                    longitude: values.longitude
+                  }}
+                  addressErrors={errors}
+                  onAddressChange={onChange}
+                  onAddressSetValue={setValue}
+                  onCoordinatesChange={(lat, lng) => {
+                    setValue('latitude', lat, true)
+                    setValue('longitude', lng, true)
+                  }}
+                />
+              </StepSection>
+            )}
+
+            {/* Step 4: Products */}
+            {visibleSteps.some((s) => s.id === 'products') && (
+              <StepSection
+                stepId="products"
+                title="Produtos"
+                stepNumber={getStepNumber('products')}
+                isComplete={isStepComplete('products')}
+                isAccessible={isStepAccessible('products')}
+              >
+                <ProductsStep
+                  companyId={selectedCompany?.id}
+                  lines={values.lines.map((l: any) => ({
+                    product_id: l.product_id,
+                    name: l.name || '',
+                    sku: l.sku || '',
+                    quantity: l.quantity,
+                    unit_price: new Amount({
+                      amount: l.unit_price,
+                      isInteger: true
+                    }).float,
+                    subtotal: new Amount({
+                      amount: l.subtotal,
+                      isInteger: true
+                    }).float
+                  }))}
+                  onChange={handleLinesChange}
+                  isQuoting={isQuoting}
+                />
+              </StepSection>
+            )}
+
+            {/* Step 5: Summary (Coupons + Totals + Payment) */}
+            {visibleSteps.some((s) => s.id === 'summary') && (
+              <StepSection
+                stepId="summary"
+                title="Resumo e Pagamento"
+                stepNumber={getStepNumber('summary')}
+                isComplete={isStepComplete('summary')}
+                isAccessible={isStepAccessible('summary')}
+              >
+                <SummaryStep
+                  companyId={selectedCompany?.id}
+                  coupons={values.coupons.map((c: any) => ({
+                    coupon_id: c.coupon_id,
+                    code: c.code || '',
+                    name: c.name || '',
+                    type: c.type,
+                    total: c.total
+                  }))}
+                  onCouponsChange={handleCouponsChange}
+                  deliveryType={deliveryType}
+                  deliveryFee={values.delivery_fee}
+                  discount={values.discount}
+                  subtotal={values.subtotal}
+                  total={values.total}
+                  useCustomDeliveryFee={useCustomDeliveryFee}
+                  isQuoting={isQuoting}
+                  onDeliveryFeeChange={onChange('delivery_fee')}
+                  onDiscountChange={onChange('discount')}
+                  onCustomDeliveryFeeChange={(checked) => {
+                    setUseCustomDeliveryFee(checked)
+                    setValue('use_custom_delivery_fee', checked)
+                  }}
+                  paymentMethod={paymentMethod}
+                  onPaymentMethodChange={setPaymentMethod}
+                />
+              </StepSection>
+            )}
           </div>
         </Form>
       </Drawer>

@@ -2,23 +2,18 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
+import { IntegrationRequestResponse } from 'dtos/models/integrations'
 
 export const triggerIntegrationActionSchema = z.object({
   company_id: z.string().uuid(),
-  provider: z.string(),
+  integration_id: z.string().uuid(),
   action: z.string(),
-  data: z.record(z.any()).optional()
+  params: z.record(z.any()).optional()
 })
-
-type TriggerIntegrationActionResponse = {
-  success: boolean
-  message?: string
-  data?: any
-}
 
 type RequestType = Api<
   TriggerIntegrationActionSchema,
-  TriggerIntegrationActionResponse
+  IntegrationRequestResponse
 >['request']
 
 export type TriggerIntegrationActionSchema = z.infer<
@@ -27,16 +22,16 @@ export type TriggerIntegrationActionSchema = z.infer<
 
 export class TriggerIntegrationAction extends Api<
   TriggerIntegrationActionSchema,
-  TriggerIntegrationActionResponse
+  IntegrationRequestResponse
 > {
   protected schema = triggerIntegrationActionSchema
 
   protected request: RequestType = async (parsed) => {
-    const { company_id, provider, ...body } = parsed
+    const { company_id, integration_id, action, params } = parsed
 
-    const { data } = await this.api.post<TriggerIntegrationActionResponse>(
-      `/companies/${company_id}/integrations/${provider}`,
-      body
+    const { data } = await this.api.post<IntegrationRequestResponse>(
+      `/companies/${company_id}/integrations/${integration_id}/request`,
+      { action, params }
     )
 
     return right(data)

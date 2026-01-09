@@ -1,3 +1,71 @@
+// Status da integração
+export type IntegrationStatus = 'ACTIVE' | 'INACTIVE' | 'EXPIRED' | 'ERROR'
+
+// Interface principal de integração (nova API)
+export interface Integration {
+  id: string
+  name: string
+  provider: string
+  status: IntegrationStatus
+  external_id: string | null
+  credentials: Record<string, unknown>
+  is_active: boolean
+  expires_at: string | null
+  created_at: string
+  updated_at: string
+}
+
+// Resposta de listagem
+export interface IntegrationsResponse {
+  integrations: Integration[]
+}
+
+// Resposta de autenticação OAuth
+export interface AuthResponse {
+  success: boolean
+  metadata?: Record<string, unknown>
+}
+
+// Status do provider
+export interface ProviderStatus {
+  provider: string
+  is_connected: boolean
+  connection_status?: string
+  configuration: Record<string, unknown>
+}
+
+// Resposta de request de integração
+export interface IntegrationRequestResponse {
+  success: boolean
+  data?: unknown
+  error?: string
+}
+
+// Tipos de módulos do Bling
+export type BlingModule = 'orders' | 'inventory' | 'invoice'
+
+// Credenciais específicas do Bling
+export interface BlingCredentials {
+  clientId: string
+  clientSecret: string
+  modules: BlingModule[]
+  sellerId?: number
+  sellerName?: string
+  paymentId?: number
+  paymentName?: string
+  depositId?: number
+  depositName?: string
+  blingId?: string
+}
+
+// Credenciais específicas do iFood
+export interface IFoodCredentials {
+  ifoodId: string
+  storeType: 'food' | 'grocery'
+  useIfoodDelivery?: boolean
+}
+
+// @deprecated Use Integration ao invés - mantido para compatibilidade
 export interface ProviderConfiguration {
   provider: string
   is_connected: boolean
@@ -8,9 +76,7 @@ export interface ProviderConfiguration {
 export type IntegrationType =
   | 'ifood'
   | 'foody-delivery'
-  | 'bling-orders'
-  | 'bling-inventory'
-  | 'bling-invoice'
+  | 'bling'
   | 'ubereats'
   | 'rappi'
 
@@ -37,30 +103,19 @@ export interface FoodyConfig extends BaseIntegrationConfig {
   }
 }
 
-export interface BlingOrdersConfig extends BaseIntegrationConfig {
-  type: 'bling-orders'
+export interface BlingConfig extends BaseIntegrationConfig {
+  type: 'bling'
   configuration: {
     client_id: string
     client_secret: string
+    modules: BlingModule[]
     blingId?: string
-  }
-}
-
-export interface BlingInventoryConfig extends BaseIntegrationConfig {
-  type: 'bling-inventory'
-  configuration: {
-    client_id: string
-    client_secret: string
-    blingId?: string
-  }
-}
-
-export interface BlingInvoiceConfig extends BaseIntegrationConfig {
-  type: 'bling-invoice'
-  configuration: {
-    client_id: string
-    client_secret: string
-    blingId?: string
+    sellerId?: number
+    sellerName?: string
+    paymentId?: number
+    paymentName?: string
+    depositId?: number
+    depositName?: string
   }
 }
 
@@ -83,9 +138,7 @@ export interface RappiConfig extends BaseIntegrationConfig {
 export type IntegrationConfig =
   | IFoodConfig
   | FoodyConfig
-  | BlingOrdersConfig
-  | BlingInventoryConfig
-  | BlingInvoiceConfig
+  | BlingConfig
   | UberEatsConfig
   | RappiConfig
 

@@ -5,7 +5,7 @@ import { Api } from 'services/api/api'
 
 export const getOAuthUrlSchema = z.object({
   company_id: z.string().uuid(),
-  provider: z.string()
+  integration_id: z.string().uuid()
 })
 
 type GetOAuthUrlResponse = {
@@ -20,10 +20,10 @@ export class GetOAuthUrl extends Api<GetOAuthUrlSchema, GetOAuthUrlResponse> {
   protected schema = getOAuthUrlSchema
 
   protected request: RequestType = async (parsed) => {
-    const { company_id, provider } = parsed
+    const { company_id, integration_id } = parsed
 
     const { data } = await this.api.get<GetOAuthUrlResponse>(
-      `/companies/${company_id}/integrations/${provider}/authorize`
+      `/companies/${company_id}/integrations/${integration_id}/auth-url`
     )
 
     return right(data)

@@ -2,7 +2,8 @@ import { useEffect, useState, useRef } from 'react'
 import { toast } from 'react-toastify'
 
 import { useAuth } from 'context/auth'
-import { GetIntegrationsByProvider } from 'services/api/routers/integrations/get-integrations-by-provider'
+import { GetIntegrations } from 'services/api/routers/integrations'
+import { IFoodCredentials } from 'dtos/models/integrations'
 
 declare global {
   interface Window {
@@ -16,7 +17,7 @@ declare global {
 }
 
 export function IFoodWidget() {
-  const { loggedIn } = useAuth()
+  const { loggedIn, user } = useAuth()
   const [loading, setLoading] = useState(true)
   const [merchantIds, setMerchantIds] = useState<string[]>([])
   const initTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -69,14 +70,15 @@ export function IFoodWidget() {
 
   useEffect(() => {
     const fetchMerchantIds = async () => {
-      if (!loggedIn) {
+      if (!loggedIn || !user?.company_id) {
         setLoading(false)
 
         return
       }
 
       try {
-        const service = new GetIntegrationsByProvider<'ifood'>({
+        const service = new GetIntegrations({
+          company_id: user.company_id,
           provider: 'ifood'
         })
 
@@ -86,9 +88,15 @@ export function IFoodWidget() {
           const ids = result.value.integrations
             .filter(
               (integration) =>
-                integration.is_connected && integration.configuration.ifoodId
+                integration.is_active &&
+                integration.status === 'ACTIVE' &&
+                (integration.credentials as unknown as IFoodCredentials)
+                  ?.ifoodId
             )
-            .map((integration) => integration.configuration.ifoodId)
+            .map(
+              (integration) =>
+                (integration.credentials as unknown as IFoodCredentials).ifoodId
+            )
             .slice(0, 10) // Máximo de 10 merchant IDs
 
           setMerchantIds(ids)
@@ -105,7 +113,7 @@ export function IFoodWidget() {
     }
 
     void fetchMerchantIds()
-  }, [loggedIn])
+  }, [loggedIn, user?.company_id])
 
   // Initialize/reinitialize widget when merchantIds change
   useEffect(() => {

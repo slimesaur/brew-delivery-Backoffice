@@ -1,99 +1,165 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Card,
   CardBody,
   CardHeader,
-  Button,
   Chip,
   useDisclosure,
   Spinner
 } from '@heroui/react'
-import { PlusIcon, CogIcon } from '@heroicons/react/24/outline'
 import { useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
-import { ProviderConfiguration } from 'dtos/models/integrations'
-import { getAllIntegrations } from 'dtos/models/integrations/registry'
+import { Table, Column, FormatRow } from 'components'
+import { Integration, IntegrationStatus } from 'dtos/models/integrations'
+import { getIntegrationConfig } from 'dtos/models/integrations/registry'
 import { Company } from 'dtos'
 
 import { IntegrationForm } from './IntegrationForm'
-import { GetIntegrations, GetCompanies } from 'services/api'
+import { NewIntegrationModal } from './NewIntegrationModal'
+import { useIntegrations } from 'hooks/useIntegrations'
+import { GetCompanies } from 'services/api'
+
+const statusColorMap: Record<
+  IntegrationStatus,
+  'success' | 'default' | 'warning' | 'danger'
+> = {
+  ACTIVE: 'success',
+  INACTIVE: 'default',
+  EXPIRED: 'warning',
+  ERROR: 'danger'
+}
+
+const statusLabelMap: Record<IntegrationStatus, string> = {
+  ACTIVE: 'Ativo',
+  INACTIVE: 'Inativo',
+  EXPIRED: 'Expirado',
+  ERROR: 'Erro'
+}
+
+// Tipo para a linha da tabela (integração do banco + ícone do registry)
+interface IntegrationRow extends Integration {
+  icon: string
+}
+
+type IntegrationColumnKey =
+  | 'icon'
+  | 'name'
+  | 'provider'
+  | 'status'
+  | 'expires_at'
+  | 'actions'
+
+const columns: Column<IntegrationColumnKey>[] = [
+  { uid: 'icon', name: '', isNotSortable: true },
+  { uid: 'name', name: 'Nome' },
+  { uid: 'provider', name: 'Tipo' },
+  { uid: 'status', name: 'Status' },
+  { uid: 'expires_at', name: 'Expira em' },
+  { uid: 'actions', name: 'Ações', isNotSortable: true }
+]
+
+const initialColumns: IntegrationColumnKey[] = [
+  'icon',
+  'name',
+  'provider',
+  'status',
+  'expires_at',
+  'actions'
+]
 
 export function Integrations() {
   const params = useParams()
+  const companyId = params!.id as string
 
-  const availableIntegrations = getAllIntegrations()
+  const {
+    integrations,
+    loading: isLoadingIntegrations,
+    fetchIntegrations,
+    deleteIntegration
+  } = useIntegrations(companyId)
 
-  const [activeIntegrations, setActiveIntegrations] = useState<
-    ProviderConfiguration[]
-  >([])
   const [company, setCompany] = useState<Company | null>(null)
   const [isLoadingCompany, setIsLoadingCompany] = useState(true)
 
-  const [selectedIntegration, setSelectedIntegration] = useState<string | null>(
-    null
-  )
+  const [selectedIntegrationType, setSelectedIntegrationType] = useState<
+    string | null
+  >(null)
 
-  const { isOpen, onOpen, onClose, onOpenChange } = useDisclosure()
+  const [selectedIntegrationData, setSelectedIntegrationData] =
+    useState<Integration | null>(null)
 
-  const handleConfigureIntegration = useCallback(
-    (provider: string) => {
-      setSelectedIntegration(provider)
-      onOpen()
+  // Modal de seleção de tipo (para nova integração)
+  const {
+    isOpen: isNewModalOpen,
+    onOpen: onNewModalOpen,
+    onClose: onNewModalClose
+  } = useDisclosure()
+
+  // Modal/Drawer do formulário de configuração
+  const {
+    isOpen: isFormOpen,
+    onOpen: onFormOpen,
+    onClose: onFormClose,
+    onOpenChange: onFormOpenChange
+  } = useDisclosure()
+
+  // Abre modal de seleção de tipo para nova integração
+  const handleNewIntegration = useCallback(() => {
+    onNewModalOpen()
+  }, [onNewModalOpen])
+
+  // Após selecionar tipo no modal, abre o formulário
+  const handleSelectType = useCallback(
+    (type: string) => {
+      setSelectedIntegrationType(type)
+      setSelectedIntegrationData(null)
+      onFormOpen()
     },
-    [onOpen]
+    [onFormOpen]
   )
 
+  // Edita uma integração existente
+  const handleEditIntegration = useCallback(
+    (integration: IntegrationRow) => {
+      setSelectedIntegrationType(integration.provider)
+      setSelectedIntegrationData(integration)
+      onFormOpen()
+    },
+    [onFormOpen]
+  )
+
+  // Exclui uma integração
+  const handleDeleteIntegration = useCallback(
+    async (integration: IntegrationRow) => {
+      const confirmed = window.confirm(
+        `Deseja realmente excluir a integração "${integration.name}"?`
+      )
+
+      if (!confirmed) return
+
+      try {
+        await deleteIntegration(integration.id)
+        toast.success('Integração excluída com sucesso!')
+      } catch {
+        // Erro já tratado no hook
+      }
+    },
+    [deleteIntegration]
+  )
+
+  // Após salvar, fecha o formulário e recarrega
   const handleSaveIntegration = useCallback(async () => {
-    onClose()
-
-    const service = new GetIntegrations({
-      company_id: params!.id as string
-    })
-    const result = await service.execute()
-
-    if (result.isRight()) setActiveIntegrations(result.value)
-  }, [onClose, params])
-
-  const getIntegrationStatus = useCallback(
-    (provider: string) => {
-      return activeIntegrations.find((i) => i.provider === provider)
-    },
-    [activeIntegrations]
-  )
+    onFormClose()
+    await fetchIntegrations()
+  }, [onFormClose, fetchIntegrations])
 
   useEffect(() => {
-    const getIntegrations = async () => {
-      const service = new GetIntegrations({
-        company_id: params!.id as string
-      })
-
-      const result = await service.execute()
-
-      if (result.isRight()) {
-        setActiveIntegrations(result.value)
-      } else if (result.isLeft()) {
-        const [message, ...infos] = result.value.toFormattedToast()
-
-        toast.error(message, {
-          data: result.value,
-          onClick: () => {
-            navigator.clipboard.writeText(result.value.toFormattedJSON())
-            toast.info('Erro copiado para a área de transferência')
-          }
-        })
-
-        infos.forEach((info) => {
-          toast.error(info)
-        })
-      }
-    }
-
     const getCompany = async () => {
       setIsLoadingCompany(true)
 
       const service = new GetCompanies({
-        filter: { id: params!.id as string }
+        filter: { id: companyId }
       })
 
       const result = await service.execute()
@@ -119,9 +185,40 @@ export function Integrations() {
       setIsLoadingCompany(false)
     }
 
-    void getIntegrations()
+    void fetchIntegrations()
     void getCompany()
-  }, [params])
+  }, [companyId, fetchIntegrations])
+
+  // Dados da tabela: integrações do banco + lookup do ícone
+  const tableData: IntegrationRow[] = useMemo(() => {
+    return integrations.map((integration) => ({
+      ...integration,
+      icon: getIntegrationConfig(integration.provider as any)?.icon || '📦'
+    }))
+  }, [integrations])
+
+  const format: FormatRow<IntegrationRow> = useMemo(
+    () => ({
+      icon: (value) => <span className="text-2xl">{value}</span>,
+      provider: (value) => {
+        const config = getIntegrationConfig(value as any)
+
+        return config?.name || value
+      },
+      status: (value) => (
+        <Chip
+          color={statusColorMap[value as IntegrationStatus]}
+          size="sm"
+          variant="flat"
+        >
+          {statusLabelMap[value as IntegrationStatus]}
+        </Chip>
+      ),
+      expires_at: (value) =>
+        value ? new Date(value).toLocaleDateString('pt-BR') : '-'
+    }),
+    []
+  )
 
   return (
     <div className="space-y-6 p-6">
@@ -177,73 +274,39 @@ export function Integrations() {
         </Card>
       )}
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {availableIntegrations.map((integration) => {
-          const status = getIntegrationStatus(integration.type)
+      {/* Tabela de Integrações */}
+      <Table<IntegrationRow, IntegrationColumnKey>
+        columns={columns}
+        initialColumns={initialColumns}
+        items={tableData}
+        format={format}
+        isLoading={isLoadingIntegrations}
+        onSearchChange={() => {}}
+        searchPlaceholder="Pesquisar integração..."
+        ariaLabel="Lista de integrações configuradas"
+        emptyContent="Nenhuma integração configurada. Clique em 'Novo' para adicionar."
+        hideColumns
+        onNew={handleNewIntegration}
+        onEdit={handleEditIntegration}
+        onDelete={handleDeleteIntegration}
+      />
 
-          return (
-            <Card
-              key={integration.type}
-              className="transition-shadow hover:shadow-lg"
-            >
-              <CardHeader className="flex gap-3">
-                <div className="text-2xl">{integration.icon}</div>
-                <div className="flex flex-1 flex-col">
-                  <p className="text-medium font-semibold">
-                    {integration.name}
-                  </p>
-                  <p className="text-small text-default-500">
-                    {integration.description}
-                  </p>
-                </div>
-                <Chip
-                  color={status?.is_connected ? 'success' : 'default'}
-                  size="sm"
-                  variant="flat"
-                >
-                  {status?.is_connected ? 'Conectado' : 'Desconectado'}
-                </Chip>
-              </CardHeader>
-              <CardBody className="pt-0">
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    color={status?.is_connected ? 'primary' : 'default'}
-                    variant={status?.is_connected ? 'flat' : 'solid'}
-                    onPress={() => handleConfigureIntegration(integration.type)}
-                    startContent={
-                      status?.is_connected ? (
-                        <CogIcon className="size-4" />
-                      ) : (
-                        <PlusIcon className="size-4" />
-                      )
-                    }
-                  >
-                    {status?.is_connected ? 'Configurar' : 'Conectar'}
-                  </Button>
-                </div>
+      {/* Modal de seleção de tipo */}
+      <NewIntegrationModal
+        isOpen={isNewModalOpen}
+        onClose={onNewModalClose}
+        onSelect={handleSelectType}
+      />
 
-                {status?.connection_status && (
-                  <div className="mt-2">
-                    <p className="text-tiny text-default-400">
-                      Status: {status.connection_status}
-                    </p>
-                  </div>
-                )}
-              </CardBody>
-            </Card>
-          )
-        })}
-      </div>
-
-      {isOpen && selectedIntegration && (
+      {/* Formulário de configuração */}
+      {isFormOpen && selectedIntegrationType && (
         <IntegrationForm
-          companyId={params!.id as string}
-          isOpen={isOpen}
-          onOpenChange={onOpenChange}
-          onClose={onClose}
-          integrationType={selectedIntegration}
-          config={getIntegrationStatus(selectedIntegration)}
+          companyId={companyId}
+          isOpen={isFormOpen}
+          onOpenChange={onFormOpenChange}
+          onClose={onFormClose}
+          integrationType={selectedIntegrationType}
+          integration={selectedIntegrationData}
           onSave={handleSaveIntegration}
         />
       )}

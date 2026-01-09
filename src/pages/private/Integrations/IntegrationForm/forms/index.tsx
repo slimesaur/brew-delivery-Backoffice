@@ -1,15 +1,15 @@
 import { ComponentType } from 'react'
-import { ProviderConfiguration } from 'dtos/models/integrations'
 
-import { BlingOrdersForm } from './BlingOrdersForm'
-import { BlingInvoiceForm } from './BlingInvoiceForm'
-import { BlingInventoryForm } from './BlingInventoryForm'
+import { Integration } from 'dtos/models/integrations'
+
+import { BlingForm } from './BlingForm'
 import { DefaultIntegrationForm } from './DefaultIntegrationForm'
 
 export interface IntegrationFormProps {
   companyId: string
+  integrationId: string
   integrationType: string
-  config?: ProviderConfiguration
+  integration?: Integration | null
   onSave: () => void
   handleTriggerAction: (action: string) => Promise<void>
 }
@@ -19,9 +19,7 @@ const INTEGRATION_FORMS_MAP: Record<
   string,
   ComponentType<IntegrationFormProps>
 > = {
-  'bling-orders': BlingOrdersForm as ComponentType<IntegrationFormProps>,
-  'bling-invoice': BlingInvoiceForm as ComponentType<IntegrationFormProps>,
-  'bling-inventory': BlingInventoryForm as ComponentType<IntegrationFormProps>,
+  bling: BlingForm as ComponentType<IntegrationFormProps>,
   default: DefaultIntegrationForm
 }
 
@@ -37,6 +35,5 @@ export function getIntegrationFormComponent(
   )
 }
 
-export { BlingOrdersForm } from './BlingOrdersForm'
-export { BlingInventoryForm } from './BlingInventoryForm'
+export { BlingForm } from './BlingForm'
 export { DefaultIntegrationForm } from './DefaultIntegrationForm'

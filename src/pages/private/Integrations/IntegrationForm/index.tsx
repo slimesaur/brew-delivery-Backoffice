@@ -5,15 +5,10 @@ import { z } from 'zod'
 
 import { Drawer, Select } from 'components'
 import { useForm } from 'hooks'
+import { useIntegrations } from 'hooks/useIntegrations'
 
-import { ProviderConfiguration } from 'dtos/models/integrations'
+import { Integration } from 'dtos/models/integrations'
 import { getIntegrationConfig } from 'dtos/models/integrations/registry'
-
-import {
-  SaveIntegration,
-  GetOAuthUrl,
-  TriggerIntegrationAction
-} from 'services/api'
 
 import { getIntegrationFormComponent } from './forms'
 
@@ -24,7 +19,7 @@ interface IntegrationFormProps {
   onSave: () => void
   integrationType: string
   companyId: string
-  config?: ProviderConfiguration
+  integration?: Integration | null
 }
 
 export function IntegrationForm({
@@ -32,13 +27,30 @@ export function IntegrationForm({
   onClose,
   integrationType,
   companyId,
-  config,
+  integration,
   onSave
 }: IntegrationFormProps) {
   const integrationInfo = getIntegrationConfig(integrationType as any)
+
+  const {
+    createIntegration,
+    updateIntegration,
+    getAuthUrl,
+    authenticate,
+    executeRequest
+  } = useIntegrations(companyId)
+
   const [currentStep, setCurrentStep] = useState(1)
-  const [isConnected, setIsConnected] = useState(config?.is_connected || false)
+
+  const [currentIntegrationId, setCurrentIntegrationId] = useState<
+    string | null
+  >(integration?.id || null)
+
+  const [isConnected, setIsConnected] = useState(
+    integration?.is_active || false
+  )
   const [isLoadingOAuth, setIsLoadingOAuth] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
 
   const integrationSchema = z.object(
@@ -60,19 +72,21 @@ export function IntegrationForm({
 
   const { values, errors, onChange, handleSubmit, setValue, reset } = useForm({
     schema: integrationSchema,
-    initialValues: config?.configuration ?? {}
+    initialValues: (integration?.credentials as Record<string, any>) ?? {}
   })
 
-  // Function to check if OAuth credentials have changed
   const hasCredentialsChanged = useCallback(() => {
-    if (!integrationInfo.requiresOAuth || !config?.configuration) {
-      return true // Always consider changed if no existing config
+    if (!integrationInfo.requiresOAuth || !integration?.credentials) {
+      return true
     }
 
     const currentClientId = values.clientId || ''
     const currentClientSecret = values.clientSecret || ''
-    const existingClientId = config.configuration.clientId || ''
-    const existingClientSecret = config.configuration.clientSecret || ''
+
+    const existingClientId = (integration.credentials as any).clientId || ''
+
+    const existingClientSecret =
+      (integration.credentials as any).clientSecret || ''
 
     return (
       currentClientId !== existingClientId ||
@@ -80,27 +94,20 @@ export function IntegrationForm({
     )
   }, [
     integrationInfo.requiresOAuth,
-    config?.configuration,
+    integration?.credentials,
     values.clientId,
     values.clientSecret
   ])
 
   const onSubmit = useCallback(async () => {
-    // For OAuth integrations, check if credentials have changed
     if (integrationInfo.requiresOAuth && !hasCredentialsChanged()) {
-      // No changes detected, just advance to next step
       toast.success('Avançando para próxima etapa')
       setCurrentStep(2)
 
       return
     }
 
-    const configuration: ProviderConfiguration = {
-      provider: integrationType,
-      is_connected: Boolean(config?.is_connected),
-      configuration: values,
-      connection_status: config?.is_connected ? 'Ativo' : 'Inativo'
-    }
+    setIsSaving(true)
 
     const id = toast.loading(
       integrationInfo.requiresOAuth
@@ -108,97 +115,113 @@ export function IntegrationForm({
         : 'Atualizando integração...'
     )
 
-    const service = new SaveIntegration({
-      ...configuration,
-      company_id: companyId
-    })
+    try {
+      if (integration?.id) {
+        await updateIntegration(integration.id, {
+          name: values.name,
+          credentials: values
+        })
+        setCurrentIntegrationId(integration.id)
+      } else {
+        const newIntegration = await createIntegration({
+          name:
+            values.name ||
+            `${integrationInfo.name} - ${new Date().toLocaleDateString(
+              'pt-BR'
+            )}`,
+          provider: integrationType,
+          credentials: values
+        })
+        setCurrentIntegrationId(newIntegration.id)
+      }
 
-    const result = await service.execute()
+      toast.dismiss(id)
 
-    toast.dismiss(id)
-
-    if (result.isRight()) {
       if (integrationInfo.requiresOAuth) {
         toast.success('Credenciais salvas com sucesso!')
         setCurrentStep(2)
       } else {
-        toast.success('Empresa atualizada com sucesso!')
+        toast.success('Integração atualizada com sucesso!')
         onSave()
       }
-    } else if (result.isLeft()) {
-      const [message, ...infos] = result.value.toFormattedToast()
-
-      toast.error(message, {
-        data: result.value,
-        onClick: () => {
-          navigator.clipboard.writeText(result.value.toFormattedJSON())
-          toast.info('Erro copiado para a área de transferência')
-        }
-      })
-
-      infos.forEach((info) => {
-        toast.error(info)
-      })
+    } catch {
+      toast.dismiss(id)
+    } finally {
+      setIsSaving(false)
     }
   }, [
     integrationType,
-    config?.is_connected,
+    integration?.id,
     values,
-    companyId,
     onSave,
     integrationInfo.requiresOAuth,
-    hasCredentialsChanged
+    integrationInfo.name,
+    hasCredentialsChanged,
+    createIntegration,
+    updateIntegration
   ])
 
   const handleConnectOAuth = useCallback(async () => {
-    if (!integrationInfo.requiresOAuth) return
+    if (!integrationInfo.requiresOAuth || !currentIntegrationId) return
 
     setIsLoadingOAuth(true)
     const id = toast.loading('Obtendo URL de conexão...')
 
-    const service = new GetOAuthUrl({
-      company_id: companyId,
-      provider: integrationType
-    })
+    try {
+      const oauthUrl = await getAuthUrl(currentIntegrationId)
+      toast.dismiss(id)
 
-    const result = await service.execute()
-    toast.dismiss(id)
-
-    if (result.isRight()) {
-      window.open(result.value.oauth_url, '_blank')
-      setCurrentStep(3)
-    } else if (result.isLeft()) {
-      const [message] = result.value.toFormattedToast()
-      toast.error(message)
+      if (oauthUrl) {
+        window.open(oauthUrl, '_blank')
+        setCurrentStep(3)
+      }
+    } finally {
+      toast.dismiss(id)
+      setIsLoadingOAuth(false)
     }
+  }, [integrationInfo.requiresOAuth, currentIntegrationId, getAuthUrl])
 
-    setIsLoadingOAuth(false)
-  }, [integrationInfo.requiresOAuth, companyId, integrationType])
+  const handleConfirmOAuth = useCallback(async () => {
+    if (!currentIntegrationId) return
+
+    const id = toast.loading('Verificando autenticação...')
+
+    try {
+      const result = await authenticate(currentIntegrationId)
+      toast.dismiss(id)
+
+      if (result?.success) {
+        toast.success('Autenticação confirmada!')
+        setIsConnected(true)
+        setCurrentStep(4)
+      } else {
+        toast.error('Falha na autenticação. Tente novamente.')
+      }
+    } finally {
+      toast.dismiss(id)
+    }
+  }, [currentIntegrationId, authenticate])
 
   const handleTriggerAction = useCallback(
     async (action: string) => {
+      if (!currentIntegrationId) return
+
       const id = toast.loading('Executando ação...')
 
-      const service = new TriggerIntegrationAction({
-        company_id: companyId,
-        provider: integrationType,
-        action
-      })
+      try {
+        const result = await executeRequest(currentIntegrationId, action)
+        toast.dismiss(id)
 
-      const result = await service.execute()
-      toast.dismiss(id)
-
-      if (result.isRight()) {
-        toast.success(result.value.message || 'Ação executada com sucesso!')
-      } else if (result.isLeft()) {
-        const [message] = result.value.toFormattedToast()
-        toast.error(message)
+        if (result?.success) {
+          toast.success('Ação executada com sucesso!')
+        }
+      } finally {
+        toast.dismiss(id)
       }
     },
-    [companyId, integrationType]
+    [currentIntegrationId, executeRequest]
   )
 
-  // Track unsaved changes for OAuth integrations
   useEffect(() => {
     if (integrationInfo.requiresOAuth) {
       setHasUnsavedChanges(hasCredentialsChanged())
@@ -206,10 +229,11 @@ export function IntegrationForm({
   }, [integrationInfo.requiresOAuth, hasCredentialsChanged])
 
   useEffect(() => {
-    reset(config?.configuration || {})
-    setIsConnected(config?.is_connected || false)
-    setCurrentStep(config?.is_connected ? 4 : 1)
-  }, [config, reset])
+    reset((integration?.credentials as Record<string, any>) || {})
+    setIsConnected(integration?.is_active || false)
+    setCurrentIntegrationId(integration?.id || null)
+    setCurrentStep(integration?.is_active ? 4 : 1)
+  }, [integration, reset])
 
   return (
     <Drawer
@@ -238,6 +262,7 @@ export function IntegrationForm({
                 <Button
                   color="primary"
                   onPress={() => handleSubmit(onSubmit)()}
+                  isLoading={isSaving}
                 >
                   {hasUnsavedChanges ? 'Salvar Credenciais' : 'Avançar'}
                 </Button>
@@ -250,12 +275,16 @@ export function IntegrationForm({
                   Conectar via OAuth
                 </Button>
               ) : currentStep === 3 ? (
-                <Button color="success" onPress={() => setCurrentStep(4)}>
+                <Button color="success" onPress={handleConfirmOAuth}>
                   Confirmar Conexão
                 </Button>
               ) : null
             ) : (
-              <Button color="primary" onPress={() => handleSubmit(onSubmit)()}>
+              <Button
+                color="primary"
+                onPress={() => handleSubmit(onSubmit)()}
+                isLoading={isSaving}
+              >
                 Salvar Configuração
               </Button>
             )}
@@ -265,7 +294,6 @@ export function IntegrationForm({
     >
       <div className="flex h-full flex-col">
         <div className="flex-1 space-y-6 p-1">
-          {/* Header da integração */}
           <div className="flex items-center gap-3 rounded-lg bg-content2 p-4">
             <div className="text-3xl">{integrationInfo.icon}</div>
             <div>
@@ -278,7 +306,6 @@ export function IntegrationForm({
             </div>
           </div>
 
-          {/* Status e Steps */}
           <div className="flex items-center justify-between rounded-lg bg-content1 p-4">
             <div>
               <p>Status da Integração</p>
@@ -314,7 +341,26 @@ export function IntegrationForm({
 
           <Divider />
 
-          {/* Conteúdo baseado no step */}
+          <div className="space-y-4">
+            <p className="flex self-start">Nome da integração</p>
+            <div className="mb-4">
+              <Input
+                name="name"
+                label="Nome da integração"
+                placeholder="Ex: iFood loja 2"
+                type="text"
+                variant="bordered"
+                isRequired={false}
+                value={values.name}
+                onChange={onChange('name')}
+                errorMessage={errors['name']}
+                isInvalid={!!errors['name']}
+              />
+            </div>
+          </div>
+
+          <Divider />
+
           <div className="space-y-4">
             {integrationInfo.requiresOAuth ? (
               <div>
@@ -363,6 +409,7 @@ export function IntegrationForm({
                   </div>
                 )}
                 {currentStep === 4 &&
+                  currentIntegrationId &&
                   (() => {
                     const IntegrationFormComponent =
                       getIntegrationFormComponent(integrationType)
@@ -370,8 +417,9 @@ export function IntegrationForm({
                     return (
                       <IntegrationFormComponent
                         companyId={companyId}
+                        integrationId={currentIntegrationId}
                         integrationType={integrationType}
-                        config={config}
+                        integration={integration}
                         onSave={onSave}
                         handleTriggerAction={handleTriggerAction}
                       />
@@ -399,7 +447,9 @@ export function IntegrationForm({
                         options={field.options}
                         label={field.label}
                         description={field.placeholder}
-                        defaultInputValue={config?.configuration[field.key]}
+                        defaultInputValue={
+                          (integration?.credentials as any)?.[field.key]
+                        }
                         onSelectionChange={(key) =>
                           setValue(field.key, String(key || ''))
                         }

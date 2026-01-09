@@ -1,19 +1,17 @@
 import { useCallback } from 'react'
 import { Button } from '@heroui/react'
-import { toast } from 'react-toastify'
 
-import { ProviderConfiguration } from 'dtos/models/integrations'
-import { TriggerIntegrationAction } from 'services/api'
+import { Integration } from 'dtos/models/integrations'
 
 interface DefaultIntegrationFormProps {
   companyId: string
+  integrationId: string
   integrationType: string
-  config?: ProviderConfiguration
+  integration?: Integration | null
   handleTriggerAction: (action: string) => Promise<void>
 }
 
 export function DefaultIntegrationForm({
-  companyId,
   integrationType,
   handleTriggerAction
 }: DefaultIntegrationFormProps) {
@@ -25,7 +23,6 @@ export function DefaultIntegrationForm({
     await handleTriggerAction('list-sellers')
   }, [handleTriggerAction])
 
-  // Generic sync action based on integration type
   const handleSync = useCallback(async () => {
     const actionMap: Record<string, string> = {
       ifood: 'sync-orders',
@@ -37,25 +34,9 @@ export function DefaultIntegrationForm({
     const action = actionMap[integrationType]
 
     if (action) {
-      const id = toast.loading('Sincronizando...')
-
-      const service = new TriggerIntegrationAction({
-        company_id: companyId,
-        provider: integrationType,
-        action
-      })
-
-      const result = await service.execute()
-      toast.dismiss(id)
-
-      if (result.isRight()) {
-        toast.success(result.value.message || 'Sincronizado com sucesso!')
-      } else if (result.isLeft()) {
-        const [message] = result.value.toFormattedToast()
-        toast.error(message)
-      }
+      await handleTriggerAction(action)
     }
-  }, [companyId, integrationType])
+  }, [integrationType, handleTriggerAction])
 
   return (
     <div>
@@ -74,7 +55,6 @@ export function DefaultIntegrationForm({
         <div className="space-y-2">
           <p className="font-medium">Ações disponíveis:</p>
           <div className="flex flex-wrap gap-2">
-            {/* Common actions for OAuth integrations */}
             <Button size="sm" variant="flat" onPress={handleListUsers}>
               Listar Usuários
             </Button>
@@ -82,7 +62,6 @@ export function DefaultIntegrationForm({
               Listar Vendedores
             </Button>
 
-            {/* Integration-specific sync actions */}
             {['ifood', 'foody-delivery', 'ubereats', 'rappi'].includes(
               integrationType
             ) && (
