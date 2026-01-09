@@ -35,6 +35,11 @@ interface Deposit {
   name: string
 }
 
+interface Customer {
+  id: string
+  name: string
+}
+
 export function BlingForm({
   companyId,
   integrationId,
@@ -56,6 +61,7 @@ export function BlingForm({
   const [sellers, setSellers] = useState<Seller[]>([])
   const [payments, setPayments] = useState<Payment[]>([])
   const [deposits, setDeposits] = useState<Deposit[]>([])
+  const [customers, setCustomers] = useState<Customer[]>([])
 
   // Seleções do usuário
   const [selectedSeller, setSelectedSeller] = useState<
@@ -70,12 +76,17 @@ export function BlingForm({
     string | number | undefined
   >(credentials?.depositId ? String(credentials.depositId) : undefined)
 
+  const [selectedCustomer, setSelectedCustomer] = useState<
+    string | number | undefined
+  >(credentials?.customerId ? String(credentials.customerId) : undefined)
+
   const [blingId, setBlingId] = useState<string>(credentials?.blingId || '')
 
   // Loading states
   const [isLoadingSellers, setIsLoadingSellers] = useState(false)
   const [isLoadingPayments, setIsLoadingPayments] = useState(false)
   const [isLoadingDeposits, setIsLoadingDeposits] = useState(false)
+  const [isLoadingCustomers, setIsLoadingCustomers] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
 
   const itemsPerPage = 80
@@ -180,13 +191,51 @@ export function BlingForm({
     }
   }, [integrationId, executeRequest, needsDeposit])
 
+  const loadCustomers = useCallback(async () => {
+    if (!needsSellerPayment) return
+
+    setIsLoadingCustomers(true)
+
+    const id = toast.loading('Carregando clientes...')
+
+    try {
+      const result = await executeRequest(integrationId, 'list-customers', {
+        page: 1,
+        limit: itemsPerPage
+      })
+
+      toast.dismiss(id)
+
+      if (result?.success) {
+        const customersData = (result.data as Customer[]) || []
+        setCustomers(customersData)
+
+        if (customersData.length === 0) {
+          toast.warning('Nenhum cliente encontrado')
+        }
+      }
+    } catch {
+      toast.dismiss(id)
+      toast.error('Erro ao carregar clientes')
+    } finally {
+      setIsLoadingCustomers(false)
+    }
+  }, [integrationId, executeRequest, needsSellerPayment])
+
   // Carrega dados quando módulos mudam
   useEffect(() => {
     if (needsSellerPayment && sellers.length === 0) {
       loadSellers()
       loadPayments()
+      loadCustomers()
     }
-  }, [needsSellerPayment, sellers.length, loadSellers, loadPayments])
+  }, [
+    needsSellerPayment,
+    sellers.length,
+    loadSellers,
+    loadPayments,
+    loadCustomers
+  ])
 
   useEffect(() => {
     if (needsDeposit && deposits.length === 0) {
@@ -220,6 +269,12 @@ export function BlingForm({
 
         return
       }
+
+      if (!selectedCustomer) {
+        toast.error('Selecione um cliente padrão')
+
+        return
+      }
     }
 
     if (needsDeposit && !selectedDeposit) {
@@ -239,14 +294,23 @@ export function BlingForm({
         blingId: blingId.trim().toUpperCase()
       }
 
-      // Adiciona dados de vendedor/pagamento se necessário
-      if (needsSellerPayment && selectedSeller && selectedPayment) {
+      // Adiciona dados de vendedor/pagamento/cliente se necessário
+      if (
+        needsSellerPayment &&
+        selectedSeller &&
+        selectedPayment &&
+        selectedCustomer
+      ) {
         const seller = sellers.find(
           (s) => String(s.id) === String(selectedSeller)
         )
 
         const payment = payments.find(
           (p) => String(p.id) === String(selectedPayment)
+        )
+
+        const customer = customers.find(
+          (c) => String(c.id) === String(selectedCustomer)
         )
 
         if (seller) {
@@ -257,6 +321,11 @@ export function BlingForm({
         if (payment) {
           newCredentials.paymentId = payment.id
           newCredentials.paymentName = payment.name
+        }
+
+        if (customer) {
+          newCredentials.customerId = customer.id
+          newCredentials.customerName = customer.name
         }
       }
 
@@ -299,9 +368,11 @@ export function BlingForm({
     selectedSeller,
     selectedPayment,
     selectedDeposit,
+    selectedCustomer,
     sellers,
     payments,
     deposits,
+    customers,
     credentials,
     integrationId,
     updateIntegration,
@@ -323,7 +394,16 @@ export function BlingForm({
     label: deposit.name
   }))
 
-  const isLoading = isLoadingSellers || isLoadingPayments || isLoadingDeposits
+  const customerOptions = customers.map((customer) => ({
+    key: customer.id,
+    label: customer.name
+  }))
+
+  const isLoading =
+    isLoadingSellers ||
+    isLoadingPayments ||
+    isLoadingDeposits ||
+    isLoadingCustomers
 
   return (
     <div>
@@ -441,6 +521,35 @@ export function BlingForm({
                     />
                   )}
                 </div>
+
+                <div>
+                  <label className="mb-2 block text-small font-medium">
+                    Cliente Padrão (Consumidor Final) *
+                  </label>
+                  {isLoadingCustomers ? (
+                    <div className="flex items-center justify-center p-8">
+                      <Spinner size="lg" />
+                    </div>
+                  ) : (
+                    <Select
+                      label="Selecione o cliente padrão"
+                      placeholder="Escolha um cliente"
+                      defaultSelectedKey={
+                        credentials?.customerId
+                          ? String(credentials.customerId)
+                          : undefined
+                      }
+                      selectedKey={
+                        selectedCustomer ? String(selectedCustomer) : undefined
+                      }
+                      options={customerOptions}
+                      onSelectionChange={(key) => {
+                        setSelectedCustomer(key || undefined)
+                      }}
+                      description="Cliente usado para pedidos de consumidores não identificados"
+                    />
+                  )}
+                </div>
               </>
             )}
 
@@ -512,6 +621,14 @@ export function BlingForm({
                 isLoading={isLoadingPayments}
               >
                 Recarregar Pagamentos
+              </Button>
+
+              <Button
+                variant="flat"
+                onPress={() => loadCustomers()}
+                isLoading={isLoadingCustomers}
+              >
+                Recarregar Clientes
               </Button>
             </>
           )}
