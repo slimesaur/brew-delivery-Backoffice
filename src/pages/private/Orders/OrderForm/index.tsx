@@ -196,6 +196,8 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
   const [isManualCustomer, setIsManualCustomer] = useState(false)
 
   // Wizard hook
+  const hasCustomer = !!selectedCustomer || isManualCustomer
+
   const wizardContext = useMemo(
     () => ({
       selectedCompany,
@@ -203,7 +205,8 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       deliveryType,
       linesCount: values.lines.length,
       hasCoordinates: !!(values.latitude && values.longitude),
-      paymentMethod
+      paymentMethod,
+      hasCustomer
     }),
     [
       selectedCompany,
@@ -212,7 +215,8 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       values.lines.length,
       values.latitude,
       values.longitude,
-      paymentMethod
+      paymentMethod,
+      hasCustomer
     ]
   )
 
@@ -457,7 +461,7 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
       return
     }
 
-    if (deliveryType === 'DELIVERY' && !selectedCustomer && !isManualCustomer) {
+    if (!selectedCustomer && !isManualCustomer) {
       toast.error('Selecione um cliente ou use "Consumidor Final"')
 
       return
@@ -581,7 +585,6 @@ export function OrderForm({ isOpen, onClose, onOpenChange }: Props) {
             canSubmit={canSubmit}
             isSubmitting={isSubmitting}
             onSubmit={handleSubmit(onSubmit)}
-            deliveryType={deliveryType}
             selectedCustomer={selectedCustomer}
             phoneSearch={phoneSearch}
             searchingPhone={searchingPhone}

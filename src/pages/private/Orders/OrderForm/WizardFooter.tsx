@@ -1,7 +1,7 @@
 import { Button, Spinner } from '@heroui/react'
 import { PhoneIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { Amount } from 'utils'
-import { Account, DeliveryType } from 'dtos'
+import { Account } from 'dtos'
 import { Input } from 'components'
 
 interface WizardFooterProps {
@@ -11,7 +11,6 @@ interface WizardFooterProps {
   isSubmitting: boolean
   onSubmit: () => void
   // Customer fields
-  deliveryType: DeliveryType
   selectedCustomer: Account | null
   phoneSearch: string
   searchingPhone: boolean
@@ -31,7 +30,6 @@ export function WizardFooter({
   canSubmit,
   isSubmitting,
   onSubmit,
-  deliveryType,
   selectedCustomer,
   phoneSearch,
   searchingPhone,
@@ -44,7 +42,6 @@ export function WizardFooter({
   onRecipientDocumentChange
 }: WizardFooterProps) {
   const hasCustomer = selectedCustomer || isManualCustomer
-  const isPhoneRequired = deliveryType === 'DELIVERY'
 
   return (
     <div className="flex flex-col gap-3">
@@ -85,10 +82,7 @@ export function WizardFooter({
               onChange={(e) => onPhoneSearchChange(e.target.value)}
               startContent={<PhoneIcon className="size-4 text-default-400" />}
               endContent={searchingPhone && <Spinner size="sm" />}
-              isRequired={isPhoneRequired}
-              description={
-                !isPhoneRequired ? 'Opcional para retirada' : undefined
-              }
+              isRequired
             />
             <Button
               size="md"

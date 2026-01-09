@@ -24,6 +24,7 @@ interface WizardContext {
   linesCount: number
   hasCoordinates: boolean
   paymentMethod: string
+  hasCustomer: boolean
 }
 
 interface UseOrderWizardReturn {
@@ -48,7 +49,8 @@ export function useOrderWizard(context: WizardContext): UseOrderWizardReturn {
     deliveryType,
     linesCount,
     hasCoordinates,
-    paymentMethod
+    paymentMethod,
+    hasCustomer
   } = context
 
   // Determine initial step based on context
@@ -86,13 +88,20 @@ export function useOrderWizard(context: WizardContext): UseOrderWizardReturn {
           return linesCount > 0
 
         case 'summary':
-          return !!paymentMethod
+          return !!paymentMethod && hasCustomer
 
         default:
           return false
       }
     },
-    [selectedCompany, deliveryType, hasCoordinates, linesCount, paymentMethod]
+    [
+      selectedCompany,
+      deliveryType,
+      hasCoordinates,
+      linesCount,
+      paymentMethod,
+      hasCustomer
+    ]
   )
 
   // Calculate completed steps
