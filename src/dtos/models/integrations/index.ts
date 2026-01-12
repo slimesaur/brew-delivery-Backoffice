@@ -65,6 +65,19 @@ export interface IFoodCredentials {
   useIfoodDelivery?: boolean
 }
 
+// Tipos de código OpenDelivery
+export type OpenDeliveryCode = 'keeta' | 'opendelivery'
+
+// Credenciais específicas do OpenDelivery
+export interface OpenDeliveryCredentials {
+  merchantId: string
+  code: OpenDeliveryCode
+  useProviderDelivery?: boolean
+  clientId?: string // obrigatório se code='opendelivery'
+  clientSecret?: string // obrigatório se code='opendelivery'
+  baseUrl?: string // obrigatório se code='opendelivery'
+}
+
 // @deprecated Use Integration ao invés - mantido para compatibilidade
 export interface ProviderConfiguration {
   provider: string
@@ -79,6 +92,7 @@ export type IntegrationType =
   | 'bling'
   | 'ubereats'
   | 'rappi'
+  | 'opendelivery'
 
 export interface BaseIntegrationConfig {
   type: IntegrationType
@@ -135,12 +149,25 @@ export interface RappiConfig extends BaseIntegrationConfig {
   }
 }
 
+export interface OpenDeliveryConfig extends BaseIntegrationConfig {
+  type: 'opendelivery'
+  configuration: {
+    merchant_id: string
+    code: OpenDeliveryCode
+    use_provider_delivery: boolean
+    client_id?: string
+    client_secret?: string
+    base_url?: string
+  }
+}
+
 export type IntegrationConfig =
   | IFoodConfig
   | FoodyConfig
   | BlingConfig
   | UberEatsConfig
   | RappiConfig
+  | OpenDeliveryConfig
 
 export interface IntegrationRegistryField {
   key: string

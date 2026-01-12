@@ -13,6 +13,8 @@ import { ReleaseStockButton } from './ReleaseStockButton'
 // Events
 
 import { Dispute } from './Dispute'
+import { OrderCancellationRequest } from './OrderCancellationRequest'
+import { UserRefundRequest } from './UserRefundRequest'
 
 interface Props {
   order: Order
@@ -35,6 +37,8 @@ export function Actions({ order, onUpdate }: Props) {
         <CompleteOrderButton order={order} onUpdate={onUpdate} />
         <RequestOrderCancellationButton order={order} onUpdate={onUpdate} />
         <Dispute order={order} onUpdate={onUpdate} />
+        <OrderCancellationRequest order={order} onUpdate={onUpdate} />
+        <UserRefundRequest order={order} onUpdate={onUpdate} />
       </div>
     </div>
   )

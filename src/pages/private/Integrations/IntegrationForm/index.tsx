@@ -10,7 +10,7 @@ import { useIntegrations } from 'hooks/useIntegrations'
 import { Integration } from 'dtos/models/integrations'
 import { getIntegrationConfig } from 'dtos/models/integrations/registry'
 
-import { getIntegrationFormComponent } from './forms'
+import { getIntegrationFormComponent, OpenDeliveryForm } from './forms'
 
 interface IntegrationFormProps {
   isOpen: boolean
@@ -426,6 +426,14 @@ export function IntegrationForm({
                     )
                   })()}
               </div>
+            ) : integrationType === 'opendelivery' ? (
+              <OpenDeliveryForm
+                companyId={companyId}
+                integrationId={currentIntegrationId || ''}
+                integration={integration}
+                onSave={onSave}
+                handleTriggerAction={handleTriggerAction}
+              />
             ) : (
               <div>
                 <p className="flex self-start">Configurações</p>

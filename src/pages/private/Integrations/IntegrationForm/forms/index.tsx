@@ -4,6 +4,7 @@ import { Integration } from 'dtos/models/integrations'
 
 import { BlingForm } from './BlingForm'
 import { DefaultIntegrationForm } from './DefaultIntegrationForm'
+import { OpenDeliveryForm } from './OpenDeliveryForm'
 
 export interface IntegrationFormProps {
   companyId: string
@@ -20,6 +21,7 @@ const INTEGRATION_FORMS_MAP: Record<
   ComponentType<IntegrationFormProps>
 > = {
   bling: BlingForm as ComponentType<IntegrationFormProps>,
+  opendelivery: OpenDeliveryForm,
   default: DefaultIntegrationForm
 }
 
@@ -37,3 +39,4 @@ export function getIntegrationFormComponent(
 
 export { BlingForm } from './BlingForm'
 export { DefaultIntegrationForm } from './DefaultIntegrationForm'
+export { OpenDeliveryForm } from './OpenDeliveryForm'

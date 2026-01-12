@@ -125,6 +125,58 @@ export const INTEGRATION_REGISTRY: Record<
         placeholder: 'Digite o token de acesso da API'
       }
     ]
+  },
+  opendelivery: {
+    type: 'opendelivery',
+    name: 'OpenDelivery',
+    description: 'Integração OpenDelivery para Keeta e outros',
+    icon: '📱',
+    configFields: [
+      {
+        key: 'merchantId',
+        label: 'ID da Loja',
+        type: 'text',
+        required: true,
+        placeholder: 'Digite o ID da sua loja'
+      },
+      {
+        key: 'code',
+        label: 'Tipo de Integração',
+        type: 'select',
+        required: true,
+        options: [
+          { key: 'keeta', label: 'Keeta' },
+          { key: 'opendelivery', label: 'OpenDelivery' }
+        ]
+      },
+      {
+        key: 'useProviderDelivery',
+        label: 'Usar entrega do provedor',
+        type: 'boolean',
+        required: false
+      },
+      {
+        key: 'clientId',
+        label: 'Client ID',
+        type: 'text',
+        required: false,
+        placeholder: 'Digite o Client ID (apenas para OpenDelivery)'
+      },
+      {
+        key: 'clientSecret',
+        label: 'Client Secret',
+        type: 'password',
+        required: false,
+        placeholder: 'Digite o Client Secret (apenas para OpenDelivery)'
+      },
+      {
+        key: 'baseUrl',
+        label: 'URL Base da API',
+        type: 'url',
+        required: false,
+        placeholder: 'https://api.provider.com (apenas para OpenDelivery)'
+      }
+    ]
   }
 }
 
