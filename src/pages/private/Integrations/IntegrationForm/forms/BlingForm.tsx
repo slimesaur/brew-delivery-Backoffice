@@ -41,7 +41,10 @@ export function BlingForm({
   integration,
   onSave
 }: BlingFormProps) {
-  const { executeRequest, updateIntegration } = useIntegrations(companyId)
+  const { executeRequest, updateIntegration, createIntegration } =
+    useIntegrations(companyId)
+
+  const [currentId, setCurrentId] = useState<string>(integrationId)
 
   const credentials = integration?.credentials as
     | Record<string, any>
@@ -291,10 +294,19 @@ export function BlingForm({
         delete newCredentials[key]
       })
 
-      await updateIntegration(integrationId, {
-        credentials: newCredentials,
-        status: 'ACTIVE'
-      })
+      if (!currentId) {
+        const newIntegration = await createIntegration({
+          name: `Bling - ${blingId.trim().toUpperCase()}`,
+          provider: 'bling',
+          credentials: newCredentials
+        })
+        setCurrentId(newIntegration.id)
+      } else {
+        await updateIntegration(currentId, {
+          credentials: newCredentials,
+          status: 'ACTIVE'
+        })
+      }
 
       toast.dismiss(id)
       toast.success('Configuração salva com sucesso!')
@@ -318,7 +330,8 @@ export function BlingForm({
     payments,
     deposits,
     credentials,
-    integrationId,
+    currentId,
+    createIntegration,
     updateIntegration,
     onSave
   ])

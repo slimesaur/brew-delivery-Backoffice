@@ -129,7 +129,7 @@ export const INTEGRATION_REGISTRY: Record<
   opendelivery: {
     type: 'opendelivery',
     name: 'OpenDelivery',
-    description: 'Integração OpenDelivery para Keeta e outros',
+    description: 'Integração OpenDelivery para Keeta, 99 e outros',
     icon: '📱',
     configFields: [
       {
@@ -146,6 +146,7 @@ export const INTEGRATION_REGISTRY: Record<
         required: true,
         options: [
           { key: 'keeta', label: 'Keeta' },
+          { key: '99', label: '99 Food' },
           { key: 'opendelivery', label: 'OpenDelivery' }
         ]
       },

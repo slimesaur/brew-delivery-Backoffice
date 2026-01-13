@@ -66,7 +66,7 @@ export interface IFoodCredentials {
 }
 
 // Tipos de código OpenDelivery
-export type OpenDeliveryCode = 'keeta' | 'opendelivery'
+export type OpenDeliveryCode = '99' | 'keeta' | 'opendelivery'
 
 // Credenciais específicas do OpenDelivery
 export interface OpenDeliveryCredentials {

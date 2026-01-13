@@ -16,6 +16,7 @@ interface OpenDeliveryFormProps {
 
 const CODE_OPTIONS = [
   { key: 'keeta', label: 'Keeta' },
+  { key: '99', label: '99 Food' },
   { key: 'opendelivery', label: 'OpenDelivery' }
 ]
 
@@ -26,7 +27,9 @@ export function OpenDeliveryForm({
   onSave,
   handleTriggerAction
 }: OpenDeliveryFormProps) {
-  const { updateIntegration } = useIntegrations(companyId)
+  const { updateIntegration, createIntegration } = useIntegrations(companyId)
+
+  const [currentId, setCurrentId] = useState<string>(integrationId)
 
   const credentials = integration?.credentials as
     | Record<string, any>
@@ -34,7 +37,7 @@ export function OpenDeliveryForm({
 
   // Estados dos campos
   const [code, setCode] = useState<OpenDeliveryCode>(
-    credentials?.code || 'keeta'
+    credentials?.code || 'opendelivery'
   )
 
   const [merchantId, setMerchantId] = useState<string>(
@@ -99,14 +102,23 @@ export function OpenDeliveryForm({
         newCredentials.baseUrl = baseUrl.trim()
       }
 
-      await updateIntegration(integrationId, {
-        credentials: newCredentials
-      })
+      if (!currentId) {
+        const newIntegration = await createIntegration({
+          name: `OpenDelivery - ${code}`,
+          provider: 'opendelivery',
+          credentials: newCredentials
+        })
+        setCurrentId(newIntegration.id)
+      } else {
+        await updateIntegration(currentId, {
+          credentials: newCredentials
+        })
+      }
 
       toast.dismiss(id)
       toast.success('Configuração salva com sucesso!')
       onSave()
-    } catch {
+    } catch (err) {
       toast.dismiss(id)
       toast.error('Erro ao salvar configuração')
     } finally {
@@ -120,7 +132,8 @@ export function OpenDeliveryForm({
     clientId,
     clientSecret,
     baseUrl,
-    integrationId,
+    currentId,
+    createIntegration,
     updateIntegration,
     onSave
   ])
