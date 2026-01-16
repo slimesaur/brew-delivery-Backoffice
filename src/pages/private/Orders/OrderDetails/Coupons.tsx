@@ -1,5 +1,6 @@
 import { Order, OrderCoupon } from 'dtos'
 import { IFoodBagMetadata, IFoodDetailMetadata } from 'dtos/models/ifood'
+import { IDiscount } from 'dtos/models/opendelivery'
 import { useCallback, useMemo } from 'react'
 import { Amount } from 'utils'
 
@@ -12,7 +13,8 @@ const Target: Record<string, string> = {
   DELIVERY: 'Entrega',
   DELIVERY_FEE: 'Taxa de entrega',
   DELIVERY_FEE_FREE: 'Taxa de entrega grátis',
-  DELIVERY_FEE_FREE_CART: 'Taxa de entrega grátis no carrinho'
+  DELIVERY_FEE_FREE_CART: 'Taxa de entrega grátis no carrinho',
+  ITEM: 'Item'
 }
 
 export function Coupons({ order }: Props) {
@@ -21,12 +23,14 @@ export function Coupons({ order }: Props) {
       coupon:
         | OrderCoupon
         | IFoodDetailMetadata['benefits'][0]
-        | IFoodBagMetadata['benefits'][0],
+        | IFoodBagMetadata['benefits'][0]
+        | IDiscount,
       index: number
     ) => {
       const lines: Array<{ texts: string[]; value: Amount }> = []
 
       if ('coupon_id' in coupon) {
+        // OrderCoupon interno
         const value = new Amount({ amount: coupon.total })
         const texts = [coupon.coupon_code || 'Cupom', coupon.type]
 
@@ -34,7 +38,45 @@ export function Coupons({ order }: Props) {
           texts,
           value
         })
+      } else if (
+        'amount' in coupon &&
+        'target' in coupon &&
+        !('sponsorships' in coupon)
+      ) {
+        // Open Delivery IDiscount - usa 'amount' ao invés de 'value'
+        const parsed = coupon as IDiscount
+        const textBase = `Desconto ${Target[parsed.target] ?? parsed.target}`
+
+        if (parsed.sponsorshipValues && parsed.sponsorshipValues.length > 0) {
+          parsed.sponsorshipValues.forEach((sponsorship) => {
+            const value = new Amount({ amount: sponsorship.amount.value })
+
+            if (!value.float) return
+
+            const texts = [
+              textBase,
+              sponsorship.name,
+              sponsorship.discountCode
+            ].filter(Boolean) as string[]
+
+            lines.push({
+              texts,
+              value
+            })
+          })
+        } else {
+          // Desconto sem sponsorship
+          const value = new Amount({ amount: parsed.amount.value })
+
+          if (value.float) {
+            lines.push({
+              texts: [textBase],
+              value
+            })
+          }
+        }
       } else {
+        // iFood benefits
         if (
           order.metadata?.type === 'GROCERY' &&
           (coupon as any)?.sponsorships
@@ -105,12 +147,18 @@ export function Coupons({ order }: Props) {
   )
 
   const coupons = useMemo(() => {
+    // Open Delivery discounts
+    if (order.provider === 'OPENDELIVERY' && order.metadata?.discounts) {
+      return order.metadata.discounts as IDiscount[]
+    }
+
+    // iFood benefits
     if (order.metadata?.benefits) {
       return (order.metadata as IFoodBagMetadata | IFoodDetailMetadata).benefits
     }
 
     return order.coupons
-  }, [order.coupons, order.metadata])
+  }, [order.coupons, order.metadata, order.provider])
 
   return (
     <div>

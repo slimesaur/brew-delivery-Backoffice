@@ -1,5 +1,10 @@
 export type PaymentStatus = 'PENDING' | 'FINISHED' | 'CANCELLED' | 'FAILED'
-export type PaymentMethod = 'CREDIT_CARD' | 'PIX' | 'ON_DELIVERY' | 'IFOOD'
+export type PaymentMethod =
+  | 'CREDIT_CARD'
+  | 'PIX'
+  | 'ON_DELIVERY'
+  | 'IFOOD'
+  | 'OPENDELIVERY'
 
 export interface Payment {
   id: string

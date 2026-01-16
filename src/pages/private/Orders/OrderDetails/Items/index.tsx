@@ -26,6 +26,8 @@ import { EditItem } from 'services/api'
 
 import { EditForm } from './EditForm'
 
+const OPENDELIVERY_PROVIDERS = ['KEETA', '99', 'OPENDELIVERY']
+
 interface Item {
   id: string
   name: string
@@ -138,7 +140,12 @@ export function Items({ order, onUpdate }: Props) {
       }
 
       if (columnKey === 'action') {
-        if (order.provider === 'IFOOD' && order.metadata?.allowEdit) {
+        const canEdit =
+          (order.provider === 'IFOOD' ||
+            OPENDELIVERY_PROVIDERS.includes(order.provider)) &&
+          order.metadata?.allowEdit
+
+        if (canEdit) {
           return (
             <>
               <button
@@ -237,11 +244,13 @@ export function Items({ order, onUpdate }: Props) {
       { key: 'status', label: '#' }
     ]
 
-    if (
-      order.provider === 'IFOOD' &&
+    const canEdit =
+      (order.provider === 'IFOOD' ||
+        OPENDELIVERY_PROVIDERS.includes(order.provider)) &&
       order.metadata?.allowEdit &&
       order.status === 'APPROVED'
-    ) {
+
+    if (canEdit) {
       current.push({ key: 'action', label: 'ações' })
     }
 

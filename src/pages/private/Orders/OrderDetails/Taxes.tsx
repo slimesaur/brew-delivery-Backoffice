@@ -1,7 +1,15 @@
 import { Order } from 'dtos'
 import { IFoodBagMetadata, IFoodDetailMetadata } from 'dtos/models/ifood'
+import { IOtherFee } from 'dtos/models/opendelivery'
 import { useMemo } from 'react'
 import { Amount } from 'utils'
+
+const OtherFeeTypeText: Record<IOtherFee['type'], string> = {
+  DELIVERY_FEE: 'Taxa de entrega',
+  SERVICE_FEE: 'Taxa de serviço',
+  TIP: 'Gorjeta',
+  OTHER: 'Outra taxa'
+}
 
 type Tax = {
   text: string
@@ -46,6 +54,24 @@ export function Taxes({ order }: Props) {
         taxes.push({
           text: 'Total de taxas',
           value: new Amount({ amount: metadata.additionalFees }).formatted
+        })
+      }
+    } else if (order.provider === 'OPENDELIVERY') {
+      const fees = (order.metadata?.fees as IOtherFee[]) || []
+      let totalFees = 0
+
+      fees.forEach((fee) => {
+        taxes.push({
+          text: fee.name || OtherFeeTypeText[fee.type] || fee.type,
+          value: new Amount({ amount: fee.price.value }).formatted
+        })
+        totalFees += fee.price.value
+      })
+
+      if (totalFees > 0) {
+        taxes.push({
+          text: 'Total de taxas',
+          value: new Amount({ amount: totalFees }).formatted
         })
       }
     }

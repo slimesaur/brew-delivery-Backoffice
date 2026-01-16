@@ -4,7 +4,8 @@ export const PaymentMethodText: Record<PaymentMethod, string> = {
   CREDIT_CARD: 'Cartão de crédito',
   ON_DELIVERY: 'Cobrar na entrega',
   PIX: 'PIX',
-  IFOOD: 'VIA IFOOD'
+  IFOOD: 'VIA IFOOD',
+  OPENDELIVERY: 'VIA MARKETPLACE'
 }
 
 export const IfoodPaymentMethod: Record<string, string> = {

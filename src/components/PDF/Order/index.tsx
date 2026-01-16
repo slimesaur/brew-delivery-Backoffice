@@ -3,8 +3,9 @@ import { useReactToPrint } from 'react-to-print'
 
 import { Order } from 'dtos'
 
-import { IfoodPDF } from './Ifood'
 import { BackofficePDF } from './Backoffice'
+import { IfoodPDF } from './Ifood'
+import { OpenDeliveryPDF } from './OpenDelivery'
 
 interface Props {
   order: Order
@@ -21,6 +22,10 @@ export function OrderPDF({ order, children }: Props) {
   const PDF = useMemo(() => {
     if (order.provider === 'IFOOD') {
       return IfoodPDF
+    }
+
+    if (order.provider === 'OPENDELIVERY') {
+      return OpenDeliveryPDF
     }
 
     return BackofficePDF

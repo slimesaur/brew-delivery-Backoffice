@@ -21,9 +21,12 @@ import { ClipboardDocumentIcon, CheckIcon } from '@heroicons/react/24/solid'
 import { toast } from 'react-toastify'
 
 import { Order, OrderEvent } from 'dtos'
+import { EventMapping } from 'dtos/models/opendelivery'
 import { GetOrderEvents } from 'services/api'
 import { Loading } from 'components'
 import { DateFormats, formatDate } from 'utils'
+
+const openDeliveryEventCodes = Object.values(EventMapping)
 
 interface Props extends Omit<ModalProps, 'children'> {
   order: Order
@@ -58,24 +61,41 @@ export function OrderEventsModal({ order, ...props }: Props) {
       return event.code.includes('ERROR') ? 'danger' : 'secondary'
     }
 
+    if (openDeliveryEventCodes.includes(event.code)) {
+      return 'success'
+    }
+
     return 'primary'
   }
+
+  const isOpenDeliveryEvent = (code: string) =>
+    openDeliveryEventCodes.includes(code)
+
+  const isBlingEvent = (code: string) => code.startsWith('BLING_')
+
+  const isIfoodEvent = (code: string) =>
+    !isBlingEvent(code) && !isOpenDeliveryEvent(code)
 
   const filteredEvents = events?.filter((event) => {
     if (selectedTab === 'all') return true
 
-    if (selectedTab === 'bling') return event.code.startsWith('BLING_')
+    if (selectedTab === 'bling') return isBlingEvent(event.code)
 
-    if (selectedTab === 'ifood') return !event.code.startsWith('BLING_')
+    if (selectedTab === 'ifood') return isIfoodEvent(event.code)
+
+    if (selectedTab === 'opendelivery') return isOpenDeliveryEvent(event.code)
 
     return true
   })
 
   const blingEventsCount =
-    events?.filter((e) => e.code.startsWith('BLING_')).length || 0
+    events?.filter((e) => isBlingEvent(e.code)).length || 0
 
   const ifoodEventsCount =
-    events?.filter((e) => !e.code.startsWith('BLING_')).length || 0
+    events?.filter((e) => isIfoodEvent(e.code)).length || 0
+
+  const openDeliveryEventsCount =
+    events?.filter((e) => isOpenDeliveryEvent(e.code)).length || 0
 
   useEffect(() => {
     const get = async () => {
@@ -148,6 +168,12 @@ export function OrderEventsModal({ order, ...props }: Props) {
                     {ifoodEventsCount > 0 && (
                       <Tab key="ifood" title={`iFood (${ifoodEventsCount})`} />
                     )}
+                    {openDeliveryEventsCount > 0 && (
+                      <Tab
+                        key="opendelivery"
+                        title={`Open Delivery (${openDeliveryEventsCount})`}
+                      />
+                    )}
                   </Tabs>
 
                   {filteredEvents?.map((event) => (
@@ -163,7 +189,7 @@ export function OrderEventsModal({ order, ...props }: Props) {
                               {event.code}
                             </Code>
                             {getProcessedChip(event.processed)}
-                            {event.code.startsWith('BLING_') && (
+                            {isBlingEvent(event.code) && (
                               <Chip
                                 size="sm"
                                 variant="flat"
@@ -174,6 +200,11 @@ export function OrderEventsModal({ order, ...props }: Props) {
                                 }
                               >
                                 Bling
+                              </Chip>
+                            )}
+                            {isOpenDeliveryEvent(event.code) && (
+                              <Chip size="sm" variant="flat" color="success">
+                                Open Delivery
                               </Chip>
                             )}
                           </div>
