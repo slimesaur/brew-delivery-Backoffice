@@ -1,5 +1,7 @@
 export * from './User'
 export * from './Company'
+export * from './company-settings'
+export * from './Menu'
 export * from './Freight'
 export * from './OrderEvent'
 export * from './ProductTemplate'

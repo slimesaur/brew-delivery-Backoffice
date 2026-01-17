@@ -134,8 +134,7 @@ export function Stores() {
   const onHandle = useCallback(
     (action: 'edit' | 'view' | 'delete') => {
       return (item: Company) => {
-        if (action === 'view')
-          return navigate(`/lojas/${item.id}/integracoes`, { state: item })
+        if (action === 'view') return navigate(`/lojas/${item.id}`)
         const index = data.findIndex((c) => c.id === item.id)
         setItem({
           item,

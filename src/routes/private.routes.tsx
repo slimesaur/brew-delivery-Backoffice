@@ -12,6 +12,7 @@ import {
   Accounts,
   Freights,
   Stores,
+  StoreView,
   Settings,
   Profile,
   Integrations
@@ -88,6 +89,13 @@ export const groupLinks: GroupLink[] = [
       },
       { name: 'FRETES', path: '/fretes', element: Freights, need_admin: true },
       { name: 'LOJAS', path: '/lojas', element: Stores, need_admin: true },
+      {
+        name: 'LOJA',
+        path: '/lojas/:id',
+        element: StoreView,
+        need_admin: true,
+        hidden: true
+      },
       {
         name: 'INTEGRAÇÕES',
         path: '/lojas/:id/integracoes',
