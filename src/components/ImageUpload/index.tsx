@@ -33,8 +33,6 @@ export function ImageUpload({
     return null
   }, [previewUrl || currentUrl])
 
-  console.log(displayUrl)
-
   const validateFile = useCallback((file: File): string | null => {
     if (!ALLOWED_TYPES.includes(file.type)) {
       return 'Formato inválido. Use PNG, JPG ou JPEG.'
