@@ -15,6 +15,8 @@ export interface StorefrontTheme {
 export interface Storefront {
   id: string
   company_id?: string | null
+  slug: string
+  domain?: string | null
   multiStoreEnabled?: boolean
   theme?: StorefrontTheme
   logo_url?: string | null
@@ -39,6 +41,8 @@ export const storefrontThemeSchema = z.object({
 export const storefrontSchema = z.object({
   id: z.string(),
   company_id: z.string().nullable().optional(),
+  slug: z.string(),
+  domain: z.string().nullable().optional(),
   multiStoreEnabled: z.boolean().optional(),
   theme: storefrontThemeSchema.optional(),
   logo_url: z.string().nullable().optional(),

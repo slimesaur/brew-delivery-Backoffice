@@ -48,6 +48,9 @@ export function StorefrontSettingsForm({
 
   const [theme, setTheme] = useState<StorefrontTheme>(initialTheme)
 
+  const [slug, setSlug] = useState(storefront?.slug || '')
+  const [domain, setDomain] = useState(storefront?.domain || '')
+
   const [multiStoreEnabled, setMultiStoreEnabled] = useState(
     storefront?.multiStoreEnabled || false
   )
@@ -140,12 +143,20 @@ export function StorefrontSettingsForm({
   }
 
   const handleSave = useCallback(async () => {
+    if (!slug.trim()) {
+      toast.error('O slug é obrigatório')
+
+      return
+    }
+
     setSaving(true)
     const id = toast.loading('Salvando configurações do app...')
 
     try {
       const service = new CreateStorefront({
         company_id: companyId,
+        slug: slug.trim(),
+        domain: domain.trim() || null,
         multiStoreEnabled,
         theme
       })
@@ -247,6 +258,8 @@ export function StorefrontSettingsForm({
       setSaving(false)
     }
   }, [
+    slug,
+    domain,
     multiStoreEnabled,
     theme,
     logo.file,
@@ -327,6 +340,21 @@ export function StorefrontSettingsForm({
               value={theme.name || ''}
               onChange={handleThemeChange('name')}
               description="Nome exibido no app"
+            />
+
+            <Input
+              label="Slug"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              description="Identificador único na URL (obrigatório)"
+              isRequired
+            />
+
+            <Input
+              label="Domínio Personalizado"
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+              description="Domínio próprio (opcional)"
             />
 
             <TextArea

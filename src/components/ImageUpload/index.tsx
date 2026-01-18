@@ -31,7 +31,7 @@ export function ImageUpload({
     if (currentUrl) return generateImageUrl(currentUrl)
 
     return null
-  }, [previewUrl || currentUrl])
+  }, [previewUrl, currentUrl])
 
   const validateFile = useCallback((file: File): string | null => {
     if (!ALLOWED_TYPES.includes(file.type)) {

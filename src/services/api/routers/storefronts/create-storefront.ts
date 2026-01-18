@@ -6,6 +6,8 @@ import { Storefront, storefrontThemeSchema } from 'dtos'
 
 export const createStorefrontSchema = z.object({
   company_id: z.string().optional(),
+  slug: z.string().optional(),
+  domain: z.string().optional().nullable(),
   multiStoreEnabled: z.boolean().optional(),
   theme: storefrontThemeSchema.optional(),
   logo_id: z.string().uuid().optional().nullable(),
