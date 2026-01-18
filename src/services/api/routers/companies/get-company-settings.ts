@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
-import { Company, Menu } from 'dtos'
+import { Company, Storefront } from 'dtos'
 
 export const getCompanySettingsSchema = z.object({
   company_id: z.string()
@@ -10,7 +10,7 @@ export const getCompanySettingsSchema = z.object({
 
 type GetCompanySettingsResponse = {
   company: Company
-  menu: Menu | null
+  storefront: Storefront | null
 }
 
 type RequestType = Api<

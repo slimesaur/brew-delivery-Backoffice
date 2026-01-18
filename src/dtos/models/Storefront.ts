@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export interface MenuTheme {
+export interface StorefrontTheme {
   name?: string
   primaryColor?: string
   secondaryColor?: string
@@ -12,11 +12,11 @@ export interface MenuTheme {
   description?: string
 }
 
-export interface Menu {
+export interface Storefront {
   id: string
-  company_id: string
+  company_id?: string | null
   multiStoreEnabled?: boolean
-  theme?: MenuTheme
+  theme?: StorefrontTheme
   logo_url?: string | null
   small_logo_url?: string | null
   favicon_url?: string | null
@@ -24,7 +24,7 @@ export interface Menu {
   updated_at: Date
 }
 
-export const menuThemeSchema = z.object({
+export const storefrontThemeSchema = z.object({
   name: z.string().optional(),
   primaryColor: z.string().optional(),
   secondaryColor: z.string().optional(),
@@ -36,11 +36,11 @@ export const menuThemeSchema = z.object({
   description: z.string().optional()
 })
 
-export const menuSchema = z.object({
+export const storefrontSchema = z.object({
   id: z.string(),
-  company_id: z.string(),
+  company_id: z.string().nullable().optional(),
   multiStoreEnabled: z.boolean().optional(),
-  theme: menuThemeSchema.optional(),
+  theme: storefrontThemeSchema.optional(),
   logo_url: z.string().nullable().optional(),
   small_logo_url: z.string().nullable().optional(),
   favicon_url: z.string().nullable().optional(),
@@ -48,4 +48,4 @@ export const menuSchema = z.object({
   updated_at: z.coerce.date()
 })
 
-export type MenuThemeSchema = z.infer<typeof menuThemeSchema>
+export type StorefrontThemeSchema = z.infer<typeof storefrontThemeSchema>

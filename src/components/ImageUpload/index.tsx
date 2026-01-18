@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { Button, Spinner } from '@heroui/react'
+import { generateImageUrl } from 'utils'
 
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/jpg']
 const MAX_SIZE_MB = 2
@@ -24,7 +25,15 @@ export function ImageUpload({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
-  const displayUrl = previewUrl || currentUrl
+  const displayUrl = useMemo(() => {
+    if (previewUrl) return previewUrl
+
+    if (currentUrl) return generateImageUrl(currentUrl)
+
+    return null
+  }, [previewUrl || currentUrl])
+
+  console.log(displayUrl)
 
   const validateFile = useCallback((file: File): string | null => {
     if (!ALLOWED_TYPES.includes(file.type)) {

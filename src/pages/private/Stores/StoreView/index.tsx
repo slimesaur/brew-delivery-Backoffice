@@ -9,7 +9,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { toast } from 'react-toastify'
 
-import { Company, Menu } from 'dtos'
+import { Company, Storefront } from 'dtos'
 import { GetCompanySettings } from 'services/api'
 
 import { BasicDataSection } from './sections/BasicDataSection'
@@ -43,7 +43,7 @@ export function StoreView() {
   const companyId = params.id as string
 
   const [company, setCompany] = useState<Company | null>(null)
-  const [menu, setMenu] = useState<Menu | null>(null)
+  const [storefront, setStorefront] = useState<Storefront | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeSection, setActiveSection] = useState('basic-data')
 
@@ -56,9 +56,9 @@ export function StoreView() {
     const result = await service.execute()
 
     if (result.isRight()) {
-      const { company, menu } = result.value
+      const { company, storefront } = result.value
       setCompany(company)
-      setMenu(menu || null)
+      setStorefront(storefront || null)
     } else {
       const [message, ...infos] = result.value.toFormattedToast()
 
@@ -128,9 +128,12 @@ export function StoreView() {
     setCompany(updatedCompany)
   }, [])
 
-  const handleMenuUpdate = useCallback((updatedMenu: Menu) => {
-    setMenu(updatedMenu)
-  }, [])
+  const handleStorefrontUpdate = useCallback(
+    (updatedStorefront: Storefront) => {
+      setStorefront(updatedStorefront)
+    },
+    []
+  )
 
   if (loading) {
     return (
@@ -205,9 +208,9 @@ export function StoreView() {
         <div id="app-data" ref={(el) => (sectionRefs.current['app-data'] = el)}>
           <AppDataSection
             company={company}
-            menu={menu}
+            storefront={storefront}
             onCompanyUpdate={handleCompanyUpdate}
-            onMenuUpdate={handleMenuUpdate}
+            onStorefrontUpdate={handleStorefrontUpdate}
           />
         </div>
 

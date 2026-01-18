@@ -15,7 +15,8 @@ import {
   StoreView,
   Settings,
   Profile,
-  Integrations
+  Integrations,
+  Storefront
 } from 'pages/private'
 import { useAuth } from 'context/auth'
 
@@ -113,6 +114,13 @@ export const groupLinks: GroupLink[] = [
         name: 'PERFIL',
         path: '/perfil',
         element: Profile,
+        hidden: true
+      },
+      {
+        name: 'CONFIGURAÇÕES DO APP',
+        path: '/storefronts/default',
+        element: Storefront,
+        need_admin: true,
         hidden: true
       }
     ]

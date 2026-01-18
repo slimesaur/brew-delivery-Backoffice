@@ -11,9 +11,6 @@ export const uploadAttachmentSchema = z.object({
 export interface UploadAttachmentResponse {
   id: string
   url: string
-  filename: string
-  content_type: string
-  size: number
 }
 
 type RequestType = Api<
