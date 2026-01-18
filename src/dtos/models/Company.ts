@@ -18,8 +18,8 @@ export interface Company {
   longitude: number
   tax: number
   is_open?: boolean
-  operatingHours?: OperatingHours | null
-  paymentSettings?: PaymentSettings | null
+  operating_hours?: OperatingHours | null
+  payment_settings?: PaymentSettings | null
   created_at: Date
   updated_at: Date
   deleted_at?: Date | null

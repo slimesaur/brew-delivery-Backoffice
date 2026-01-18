@@ -2,14 +2,14 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
-import { operatingHoursSchema, OperatingHours } from 'dtos'
+import { operatingHoursSchema, Company } from 'dtos'
 
 export const updateOperatingHoursSchema = z.object({
   company_id: z.string(),
-  operatingHours: operatingHoursSchema
+  operating_hours: operatingHoursSchema
 })
 
-type UpdateOperatingHoursResponse = OperatingHours
+type UpdateOperatingHoursResponse = Company
 
 type RequestType = Api<
   UpdateOperatingHoursSchema,
@@ -27,11 +27,11 @@ export class UpdateOperatingHours extends Api<
   protected schema = updateOperatingHoursSchema
 
   protected request: RequestType = async (parsed) => {
-    const { company_id, operatingHours } = parsed
+    const { company_id, operating_hours } = parsed
 
     const { data } = await this.api.put<UpdateOperatingHoursResponse>(
       `/companies/${company_id}/operating-hours`,
-      operatingHours
+      operating_hours
     )
 
     return right(data)

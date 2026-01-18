@@ -1,4 +1,5 @@
 export * from './account'
+export * from './attachments'
 export * from './auth'
 export * from './companies'
 export * from './coupons'

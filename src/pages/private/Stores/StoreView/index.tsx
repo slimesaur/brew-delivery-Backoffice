@@ -10,7 +10,7 @@ import {
 import { toast } from 'react-toastify'
 
 import { Company, Menu } from 'dtos'
-import { GetCompanies, GetMenu } from 'services/api'
+import { GetCompanySettings } from 'services/api'
 
 import { BasicDataSection } from './sections/BasicDataSection'
 import { AppDataSection } from './sections/AppDataSection'
@@ -52,31 +52,20 @@ export function StoreView() {
   const fetchData = useCallback(async () => {
     setLoading(true)
 
-    const companyService = new GetCompanies({
-      filter: { id: companyId }
-    })
+    const service = new GetCompanySettings({ company_id: companyId })
+    const result = await service.execute()
 
-    const companyResult = await companyService.execute()
-
-    if (companyResult.isRight()) {
-      const companyData = companyResult.value.data[0] || null
-      setCompany(companyData)
-
-      if (companyData) {
-        const menuService = new GetMenu({ company_id: companyId })
-        const menuResult = await menuService.execute()
-
-        if (menuResult.isRight()) {
-          setMenu(menuResult.value)
-        }
-      }
-    } else if (companyResult.isLeft()) {
-      const [message, ...infos] = companyResult.value.toFormattedToast()
+    if (result.isRight()) {
+      const { company, menu } = result.value
+      setCompany(company)
+      setMenu(menu || null)
+    } else {
+      const [message, ...infos] = result.value.toFormattedToast()
 
       toast.error(message, {
-        data: companyResult.value,
+        data: result.value,
         onClick: () => {
-          navigator.clipboard.writeText(companyResult.value.toFormattedJSON())
+          navigator.clipboard.writeText(result.value.toFormattedJSON())
           toast.info('Erro copiado para a área de transferência')
         }
       })

@@ -17,6 +17,9 @@ export interface Menu {
   company_id: string
   multiStoreEnabled?: boolean
   theme?: MenuTheme
+  logo_url?: string | null
+  small_logo_url?: string | null
+  favicon_url?: string | null
   created_at: Date
   updated_at: Date
 }
@@ -38,6 +41,9 @@ export const menuSchema = z.object({
   company_id: z.string(),
   multiStoreEnabled: z.boolean().optional(),
   theme: menuThemeSchema.optional(),
+  logo_url: z.string().nullable().optional(),
+  small_logo_url: z.string().nullable().optional(),
+  favicon_url: z.string().nullable().optional(),
   created_at: z.coerce.date(),
   updated_at: z.coerce.date()
 })

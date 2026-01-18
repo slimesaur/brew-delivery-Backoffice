@@ -82,8 +82,8 @@ export function OperatingHoursForm({
   onUpdate
 }: OperatingHoursFormProps) {
   const initialHours = useMemo<OperatingHours>(() => {
-    return normalizeOperatingHours(company.operatingHours)
-  }, [company.operatingHours])
+    return normalizeOperatingHours(company.operating_hours)
+  }, [company.operating_hours])
 
   const [hours, setHours] = useState<OperatingHours>(initialHours)
   const [saving, setSaving] = useState(false)
@@ -202,7 +202,7 @@ export function OperatingHoursForm({
 
     const service = new UpdateOperatingHours({
       company_id: company.id,
-      operatingHours: hours
+      operating_hours: hours
     })
 
     const result = await service.execute()
@@ -212,10 +212,7 @@ export function OperatingHoursForm({
 
     if (result.isRight()) {
       toast.success('Horários atualizados com sucesso!')
-      onUpdate({
-        ...company,
-        operatingHours: result.value
-      })
+      onUpdate(result.value)
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
 

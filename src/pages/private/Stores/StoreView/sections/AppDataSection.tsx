@@ -27,7 +27,11 @@ export function AppDataSection({
       <div className="space-y-4 p-4 pt-0">
         <OperatingHoursForm company={company} onUpdate={onCompanyUpdate} />
         <PaymentSettingsForm company={company} onUpdate={onCompanyUpdate} />
-        <MenuSettingsForm menu={menu} onUpdate={onMenuUpdate} />
+        <MenuSettingsForm
+          menu={menu}
+          companyId={company.id}
+          onUpdate={onMenuUpdate}
+        />
       </div>
     </Card>
   )

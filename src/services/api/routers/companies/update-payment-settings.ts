@@ -2,14 +2,14 @@ import { z } from 'zod'
 import { right } from 'utils/either'
 
 import { Api } from 'services/api/api'
-import { paymentSettingsSchema, PaymentSettings } from 'dtos'
+import { paymentSettingsSchema, Company } from 'dtos'
 
 export const updatePaymentSettingsSchema = z.object({
   company_id: z.string(),
-  paymentSettings: paymentSettingsSchema
+  payment_settings: paymentSettingsSchema
 })
 
-type UpdatePaymentSettingsResponse = PaymentSettings
+type UpdatePaymentSettingsResponse = Company
 
 type RequestType = Api<
   UpdatePaymentSettingsSchema,
@@ -27,11 +27,11 @@ export class UpdatePaymentSettings extends Api<
   protected schema = updatePaymentSettingsSchema
 
   protected request: RequestType = async (parsed) => {
-    const { company_id, paymentSettings } = parsed
+    const { company_id, payment_settings } = parsed
 
     const { data } = await this.api.put<UpdatePaymentSettingsResponse>(
       `/companies/${company_id}/payment-settings`,
-      paymentSettings
+      payment_settings
     )
 
     return right(data)

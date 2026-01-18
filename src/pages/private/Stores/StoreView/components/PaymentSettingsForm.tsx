@@ -30,12 +30,12 @@ export function PaymentSettingsForm({
 }: PaymentSettingsFormProps) {
   const initialSettings = useMemo<PaymentSettings>(() => {
     return (
-      company.paymentSettings || {
+      company.payment_settings || {
         methods: {},
         defaultMethod: undefined
       }
     )
-  }, [company.paymentSettings])
+  }, [company.payment_settings])
 
   const [settings, setSettings] = useState<PaymentSettings>(initialSettings)
   const [saving, setSaving] = useState(false)
@@ -104,7 +104,7 @@ export function PaymentSettingsForm({
 
     const service = new UpdatePaymentSettings({
       company_id: company.id,
-      paymentSettings: settings
+      payment_settings: settings
     })
 
     const result = await service.execute()
@@ -114,10 +114,7 @@ export function PaymentSettingsForm({
 
     if (result.isRight()) {
       toast.success('Métodos de pagamento atualizados com sucesso!')
-      onUpdate({
-        ...company,
-        paymentSettings: result.value
-      })
+      onUpdate(result.value)
     } else if (result.isLeft()) {
       const [message, ...infos] = result.value.toFormattedToast()
 
