@@ -45,7 +45,7 @@ export function OrderEventsModal({ order, ...props }: Props) {
       toast.success('Evento copiado para a área de transferência!')
 
       setTimeout(() => setCopiedEventId(null), 2000)
-    } catch (error) {
+    } catch {
       toast.error('Erro ao copiar evento')
     }
   }
