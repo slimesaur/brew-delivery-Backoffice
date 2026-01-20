@@ -12,7 +12,7 @@ export const signInPasswordSchema = z.object({
   password: z.string()
 })
 
-interface SignInPasswordResponse extends Token {}
+type SignInPasswordResponse = Token
 
 export type SignInPasswordSchema = z.infer<typeof signInPasswordSchema>
 

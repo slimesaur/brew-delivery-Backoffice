@@ -11,7 +11,7 @@ export const signInCodeSchema = z.object({
   code: z.string()
 })
 
-interface SignInCodeResponse extends Token {}
+type SignInCodeResponse = Token
 
 export type SignInCodeSchema = z.infer<typeof signInCodeSchema>
 

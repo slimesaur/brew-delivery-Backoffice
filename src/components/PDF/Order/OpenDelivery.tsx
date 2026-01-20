@@ -12,7 +12,7 @@ import {
   OrderTiming,
   DeliveryBy
 } from 'dtos/models/opendelivery'
-import { formatDate, DateFormats } from 'utils'
+import { formatDate, DateFormats, formatText } from 'utils'
 
 import logo from 'assets/logo.png'
 
@@ -464,6 +464,13 @@ const OpenDeliveryPDF = forwardRef<HTMLDivElement, NFeProps>(
             <p className="font-bold">Pedido: #{order.display_id}</p>
             <p>{OrderTypeText[metadata?.type as OrderType] || 'Entrega'}</p>
           </div>
+          <p>
+            Localizador:{' '}
+            {formatText(
+              order.localizer || order?.metadata?.localizer || '',
+              '#### ####'
+            )}
+          </p>
           <p>
             Data: {formatDate(order.created_at, DateFormats.FULL_DATE_TIME)}
           </p>

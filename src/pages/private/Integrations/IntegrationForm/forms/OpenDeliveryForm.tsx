@@ -118,7 +118,7 @@ export function OpenDeliveryForm({
       toast.dismiss(id)
       toast.success('Configuração salva com sucesso!')
       onSave()
-    } catch (err) {
+    } catch {
       toast.dismiss(id)
       toast.error('Erro ao salvar configuração')
     } finally {

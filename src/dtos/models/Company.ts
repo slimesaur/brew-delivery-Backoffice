@@ -1,3 +1,5 @@
+import { OperatingHours, PaymentSettings } from './company-settings'
+
 export interface Company {
   id: string
   short_name: string
@@ -16,6 +18,8 @@ export interface Company {
   longitude: number
   tax: number
   is_open?: boolean
+  operating_hours?: OperatingHours | null
+  payment_settings?: PaymentSettings | null
   created_at: Date
   updated_at: Date
   deleted_at?: Date | null

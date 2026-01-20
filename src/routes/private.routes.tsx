@@ -12,9 +12,11 @@ import {
   Accounts,
   Freights,
   Stores,
+  StoreView,
   Settings,
   Profile,
-  Integrations
+  Integrations,
+  Storefront
 } from 'pages/private'
 import { useAuth } from 'context/auth'
 
@@ -89,6 +91,13 @@ export const groupLinks: GroupLink[] = [
       { name: 'FRETES', path: '/fretes', element: Freights, need_admin: true },
       { name: 'LOJAS', path: '/lojas', element: Stores, need_admin: true },
       {
+        name: 'LOJA',
+        path: '/lojas/:id',
+        element: StoreView,
+        need_admin: true,
+        hidden: true
+      },
+      {
         name: 'INTEGRAÇÕES',
         path: '/lojas/:id/integracoes',
         element: Integrations,
@@ -105,6 +114,13 @@ export const groupLinks: GroupLink[] = [
         name: 'PERFIL',
         path: '/perfil',
         element: Profile,
+        hidden: true
+      },
+      {
+        name: 'CONFIGURAÇÕES DO APP',
+        path: '/storefronts/default',
+        element: Storefront,
+        need_admin: true,
         hidden: true
       }
     ]
