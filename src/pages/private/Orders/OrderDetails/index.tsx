@@ -75,7 +75,7 @@ export function OrderDetails({
   }
 
   return (
-    <div className="top-4 flex h-full flex-1 flex-col rounded-lg bg-content1 shadow-md">
+    <div className="sticky top-4 flex flex-1 flex-col max-h-[calc(100vh-2rem)] overflow-y-auto rounded-lg bg-content1 shadow-md">
       <div
         className={`flex flex-row justify-between rounded-t-lg ${color.bg} ${color.color} p-4`}
       >
